@@ -1,0 +1,45 @@
+[
+ {
+  "slug": "index",
+  "title": "Home",
+  "ptitle": "Algo.guide · algorithms, simply",
+  "desc": "A free study guide to design and analysis of algorithms: one page per topic, step-by-step visualizers, practice and a glossary.",
+  "wide": true
+ },
+ {
+  "slug": "glossary",
+  "title": "Glossary",
+  "ptitle": "Glossary · Algo.guide",
+  "desc": "Every term in the course, A to Z, with a link to the page that explains it."
+ },
+ {
+  "slug": "complexities",
+  "title": "Complexities",
+  "ptitle": "Every bound on one page · Algo.guide",
+  "desc": "Running times, ratios and bounds for every algorithm and problem in the course."
+ },
+ {
+  "slug": "practice",
+  "title": "Practice",
+  "ptitle": "Practice · Algo.guide",
+  "desc": "Worked problems from every topic with answers, and a random mixed quiz."
+ },
+ {
+  "slug": "flashcards",
+  "title": "Flashcards",
+  "ptitle": "Flashcards · Algo.guide",
+  "desc": "One flashcard per glossary term, grouped by part."
+ },
+ {
+  "slug": "class-presentations",
+  "title": "Class presentations",
+  "ptitle": "Class presentations · Algo.guide",
+  "desc": "The fifteen student presentations, grouped by topic, with links to the pages that use them."
+ },
+ {
+  "slug": "about",
+  "title": "About",
+  "ptitle": "About · Algo.guide",
+  "desc": "What this guide is, how it was built, and how to use it."
+ }
+]

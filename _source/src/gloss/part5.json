@@ -1,0 +1,58 @@
+{
+"g-randomized-algorithm": {
+"t": "Randomized algorithm",
+"d": "An algorithm that receives the input and a string of random bits; two runs on the same input may behave differently."
+},
+"g-las-vegas": {
+"t": "Las Vegas algorithm",
+"d": "Always gives the correct answer, or no answer at all."
+},
+"g-monte-carlo": {
+"t": "Monte Carlo algorithm",
+"d": "Always gives an answer, correct most of the time; the error probability can be made negligible."
+},
+"g-expected-time": {
+"t": "Expected running time",
+"d": "For a randomized algorithm: the input is fixed and we average over its random choices. Contrast with average time over inputs."
+},
+"g-sample": {
+"t": "sample(A)",
+"d": "A[j] with j chosen uniformly at random from 1..n: every element has probability 1/n."
+},
+"g-randomized-quicksort": {
+"t": "Randomized quicksort",
+"d": "Quicksort with a random pivot. Expected Θ(n log n); worst case Θ(n²), but no input forces it."
+},
+"g-fingerprint": {
+"t": "Fingerprint",
+"d": "A short value h(x) standing for a long string x, such as I(x) mod p. Different fingerprints prove x ≠ y."
+},
+"g-false-match": {
+"t": "False match",
+"d": "x ≠ y but h(x) = h(y): the failure case of fingerprint tests."
+},
+"g-quickselect": {
+"t": "QuickSelect",
+"d": "Find the k-th smallest by partitioning around a random pivot and recursing into one side. Expected Θ(n), worst Θ(n²)."
+},
+"g-flt": {
+"t": "Fermat's Little Theorem",
+"d": "If p is prime and 1 ≤ a < p, then a^(p−1) ≡ 1 (mod p)."
+},
+"g-modexp": {
+"t": "Repeated squaring (ModExp)",
+"d": "Compute aᵐ mod n with Θ(log m) multiplications by squaring and multiplying in the powers for the 1-bits of m. Θ(log³ n) bit time."
+},
+"g-pseudoprime": {
+"t": "Pseudoprime to base b",
+"d": "A composite n with b^(n−1) ≡ 1 (mod n), such as 341 to base 2."
+},
+"g-carmichael": {
+"t": "Carmichael number",
+"d": "A composite that is a pseudoprime to every base sharing no factor with it, such as 561 = 3·11·17."
+},
+"g-prime-test": {
+"t": "Prime-Test",
+"d": "Pick a random base a; if a^(n−1) ≡ 1 (mod n) say probably prime, else definitely composite. Monte Carlo."
+}
+}

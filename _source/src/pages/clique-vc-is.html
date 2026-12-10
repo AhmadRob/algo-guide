@@ -1,0 +1,57 @@
+<!--meta {"ghost":"K","lede":"Three NP-complete graph problems that are really one: a <b>clique</b> in G is an <b>independent set</b> in the complement of G, and S is independent exactly when V − S is a <b>vertex cover</b>. SAT reduces to Clique and to VC.","meta":["Notes: Clique, IS, VC"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>These are the reductions the exams build on: SAT ∝ Clique, VC ↔ IS, Clique ∝ IS, SAT ∝ VC and 3SAT ∝ VC.</span></li><li><span>Vertex cover comes back in Part 4 as the first approximation algorithm.</span></li></ul>
+</sec>
+<sec id="clique" t="Clique is NP-complete">
+<p><b>Clique:</b> given a graph G and k, does G have k vertices that are all joined to each other?</p>
+<p><b>Clique ∈ NP.</b> The witness is a set of k vertices. Check that every pair is joined by an edge, in O(n²).</p>
+<p><b>Clique is NP-hard (SAT ∝ Clique).</b> Given f = C₁ ∧ … ∧ C<sub>m</sub>, build G with <b>one vertex per literal occurrence</b>. Join two vertices if and only if they are in <b>different clauses</b> and are <b>not complements</b> (not x and x̄). Set <b>k = m</b>. Comparing every pair of vertices takes O(n²).</p>
+<p><b>Correctness.</b> If f is satisfiable, pick one true literal from each clause. They are in different clauses and can't be complements (both are true), so they are pairwise joined: a clique of size m. Conversely, a clique of size m has exactly one vertex per clause (vertices in the same clause are never joined) and no complementary pair, so setting its literals true is a consistent assignment that satisfies every clause.</p>
+<p><b>Example.</b> f = (x ∨ ¬y ∨ z) ∧ (¬x ∨ y) ∧ (¬x ∨ ¬y ∨ z), so m = 3 and k = 3. The assignment x = 0, y = 1, z = 1 makes z true in C₁, y true in C₂ and z true in C₃; these three vertices form the clique.</p>
+<figure><div data-widget="fig" data-fig="cliqueFig"></div><figcaption>The notes' example: z in C₁, y in C₂ and z in C₃ form a clique of size 3.</figcaption></figure>
+<redcard id="red-clique"/>
+</sec>
+<sec id="is-and-vc" t="Independent set and vertex cover">
+<p>An <g k="g-independent-set">independent set</g> is a set S of vertices with no edge between any two of them; IS asks whether one of size k exists. A <g k="g-vertex-cover">vertex cover</g> is a set of vertices that touches every edge.</p>
+<div class="thm"><span class="mono">Theorem</span><p><b>S is an independent set in G if and only if V − S is a vertex cover of G.</b></p></div>
+<div class="proof"><b>Reason.</b> S is independent when no edge has both ends in S, which means every edge has an end outside S, which means V − S covers every edge.</div>
+<p><b>VC ∝ IS.</b> Given (G, k) for VC, ask IS on the same graph with k′ = |V| − k. The theorem works both ways, so IS ∝ VC too. Example: with |V| = 11, S = {7, 3, 2, 8, 9, 5} has size 6, and its cover V − S = {1, 4, 6, 10, 11} has size 11 − 6 = 5.</p>
+<redcard id="red-vcis"/>
+</sec>
+<sec id="clique-to-is" t="Clique ∝ IS">
+<p>A clique in G is exactly an independent set in the <b>complement graph</b> (edges where G has none). So complement the graph and keep k.</p>
+<redcard id="red-cliqueis"/>
+</sec>
+<sec id="vc-np-complete" t="Vertex cover is NP-complete">
+<p><b>VC:</b> given an undirected graph G = (V, E) and k, is there a set C ⊆ V of size k such that every edge (x, y) has x ∈ C or y ∈ C?</p>
+<p><b>VC ∈ NP.</b> The witness is the set C. Check that every edge has an end in C, in O(n²).</p>
+<p><b>VC is NP-hard (SAT ∝ VC).</b> Given f with n variables and m clauses, build G:</p>
+<ol><li>For each variable x<sub>i</sub>, add two vertices x<sub>i</sub> and ¬x<sub>i</sub> joined by an edge.</li><li>For each clause c, add a clique on |c| new vertices, one per literal.</li><li>Join each clause vertex to the variable vertex with the same literal.</li></ol>
+<div class="rule"><div class="eq"><span><var class="r">k</var> = <var>n</var> + Σ(|<var>c</var>| − 1)</span></div><div class="terms"><div><var>n</var>variables</div><div><var>|c|</var>size of clause c</div><div><var>3SAT</var>k = n + 2m</div></div></div>
+<p>The construction is polynomial (the professor wrote O(n)). For f = (x ∨ ¬y ∨ ¬z) ∧ (¬x ∨ y): n = 3 and k = 3 + (2 + 1) = 6. For 3SAT every clause gadget is a triangle, so k = n + 2m.</p>
+<p><b>Correctness.</b> A cover needs at least one end of every variable edge (n vertices) and at least |c| − 1 vertices of every clause clique. So a cover of size exactly k takes one end of each variable edge and all but one vertex of each clique.</p>
+<ul><li><b>(⇒)</b> If f is satisfiable, take the true literal of each variable, and in each clique leave out one vertex whose literal is true. Every edge is covered, because the left-out vertex's connecting edge ends at a true variable vertex, which is in the cover.</li><li><b>(⇐)</b> Given a cover of size k, call a literal true when its variable vertex is in the cover. In each clique, the left-out vertex has a connecting edge that must be covered from the other end, so its literal is true and the clause is satisfied.</li></ul>
+<p>So f is satisfiable iff G has a vertex cover of size k. Since VC ∈ NP, VC is NP-complete.</p>
+<figure><div data-widget="fig" data-fig="vcFig"></div><figcaption>Under x = F, y = T, z = F the true literals are ¬x, y and ¬z. In each clause the left-out vertex is a true literal.</figcaption></figure>
+<redcard id="red-vc"/>
+</sec>
+<sec id="3sat-to-vc" t="3SAT ∝ VC (homework)">
+<redcard id="red-vc3"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Joining vertices in the same clause</b> in SAT ∝ Clique. Same-clause vertices are never joined; that forces one vertex per clause.</p></div><div><p><b>Changing the graph in VC ↔ IS.</b> The graph stays the same; only the bound changes to |V| − k.</p></div><div><p><b>Wrong k in SAT ∝ VC.</b> It is n + Σ(|c| − 1), not n + m.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">SAT ∝ Clique</span><p>For f = (x ∨ y) ∧ (¬x ∨ y), list the vertices and edges of G and give k.</p>
+<details><summary>Answer</summary><div class="ans"><p>Vertices x₁, y₁, ¬x₂, y₂. Edges across clauses unless complementary: x₁–y₂, y₁–¬x₂, y₁–y₂ (x₁–¬x₂ is missing).</p><p class="final">k = 2; {y₁, y₂} is a clique, so f is satisfiable (y = true)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">VC ↔ IS</span><p>A graph has 9 vertices and a vertex cover of size 4. What independent set size is guaranteed?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">9 − 4 = 5 (the complement of the cover)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">SAT ∝ VC</span><p>A 3CNF formula has 4 variables and 5 clauses. How many vertices does G have, and what is k?</p>
+<details><summary>Answer</summary><div class="ans"><p>2n + 3m vertices; k = n + 2m.</p><p class="final">23 vertices, k = 14</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In SAT ∝ Clique, k equals…","o":["the number of variables","the number of clauses m","the number of literals"],"a":1,"w":"One vertex per clause in the clique."},{"q":"S is independent iff…","o":["S is a clique","V − S is a vertex cover","S is a vertex cover"],"a":1,"w":"No edge inside S means every edge touches V − S."},{"q":"Clique ∝ IS uses…","o":["the same graph","the complement graph","a bipartite graph"],"a":1,"w":"Complement the graph and keep k."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Clique, IS and VC; VC is NP-complete.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): reductions 4, 5, 6, 8 and 10.</li></ul>
+</sec>

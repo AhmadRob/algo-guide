@@ -1,0 +1,142 @@
+{
+"g-graph": {
+"t": "Graph",
+"d": "G = (V, E): a set of vertices V and a set of edges E between them."
+},
+"g-tree": {
+"t": "Tree",
+"d": "A connected graph with no cycles."
+},
+"g-degree": {
+"t": "Degree",
+"d": "The number of edges touching a vertex; a self-loop counts twice."
+},
+"g-handshaking": {
+"t": "Handshaking theorem",
+"d": "In an undirected graph the degrees add up to 2|E|, since each edge adds 1 at both ends."
+},
+"g-simple-graph": {
+"t": "Simple graph",
+"d": "A graph with no self-loops and no multiple edges between the same pair."
+},
+"g-rooted-tree": {
+"t": "Rooted tree",
+"d": "A tree with one vertex chosen as the root. Its height is the longest root-to-leaf path."
+},
+"g-isomorphic": {
+"t": "Isomorphic graphs",
+"d": "The same graph with the vertices renamed: a bijection θ keeps every edge and every non-edge."
+},
+"g-coloring": {
+"t": "Graph coloring",
+"d": "A color C(x) for each vertex so that every edge joins two different colors."
+},
+"g-chromatic-number": {
+"t": "Chromatic number χ(G)",
+"d": "The fewest colors that properly color G. At least the size of the largest clique."
+},
+"g-clique": {
+"t": "Clique",
+"d": "A set of vertices that are all joined to each other."
+},
+"g-decision-problem": {
+"t": "Decision problem",
+"d": "A question with a yes/no answer, such as \"Is G 3-colorable?\""
+},
+"g-optimization-problem": {
+"t": "Optimization problem",
+"d": "A question asking for a best value, such as \"Find χ(G)\"."
+},
+"g-tractable": {
+"t": "Tractable",
+"d": "Solvable in O(nᵏ) time for some constant k, where n is the input size."
+},
+"g-class-p": {
+"t": "P",
+"d": "Decision problems solvable in polynomial time by a deterministic algorithm."
+},
+"g-class-np": {
+"t": "NP",
+"d": "Decision problems solvable in polynomial time by a nondeterministic algorithm: guess a witness, then verify it in polynomial time."
+},
+"g-witness": {
+"t": "Witness (certificate)",
+"d": "A short, quickly checkable proof that the answer is Yes."
+},
+"g-reduction": {
+"t": "Polynomial-time reduction A ∝ B",
+"d": "A polynomial-time conversion of every A instance into a B instance with the same answer. B is at least as hard as A."
+},
+"g-np-hard": {
+"t": "NP-hard",
+"d": "Every problem in NP reduces to it in polynomial time. It need not be in NP."
+},
+"g-np-complete": {
+"t": "NP-complete",
+"d": "In NP and NP-hard: the hardest problems in NP."
+},
+"g-sat": {
+"t": "SAT",
+"d": "Is there a truth assignment that makes a CNF formula true?"
+},
+"g-3sat": {
+"t": "3SAT",
+"d": "SAT where every clause has exactly 3 literals."
+},
+"g-circuit-sat": {
+"t": "Circuit-SAT",
+"d": "Does a Boolean circuit of AND, OR and NOT gates have an input that makes its output true? The first NP-complete problem."
+},
+"g-cnf": {
+"t": "CNF formula",
+"d": "An AND of clauses, where each clause is an OR of literals."
+},
+"g-literal": {
+"t": "Literal",
+"d": "A variable x or its negation ¬x."
+},
+"g-hamiltonian-cycle": {
+"t": "Hamiltonian cycle (HC)",
+"d": "A cycle that visits every vertex exactly once using edges of the graph."
+},
+"g-tsp": {
+"t": "Traveling salesman (TS)",
+"d": "Given distances and k, is there a tour visiting every city once with total length ≤ k?"
+},
+"g-vertex-cover": {
+"t": "Vertex cover (VC)",
+"d": "A set of vertices that touches every edge."
+},
+"g-independent-set": {
+"t": "Independent set (IS)",
+"d": "A set of vertices with no edge between any two of them."
+},
+"g-gadget": {
+"t": "Gadget",
+"d": "A small group of clauses or vertices that stands for one part of the original problem in a reduction."
+},
+"g-complement-problem": {
+"t": "Complement of a problem",
+"d": "The same question with the answer flipped: Co-π is True exactly when π is False."
+},
+"g-co-np": {
+"t": "Co-NP",
+"d": "Problems whose complements are in NP: a No answer has a short witness."
+},
+"g-npi": {
+"t": "NP-intermediate (NPI)",
+"d": "Problems in NP that are neither in P nor NP-complete. They exist only if P ≠ NP."
+},
+"g-tautology": {
+"t": "Tautology (TAUT)",
+"d": "Is a formula true under every assignment? Co-NP-complete."
+},
+"g-unsat": {
+"t": "UNSAT",
+"d": "Does a formula have no satisfying assignment? The complement of SAT; Co-NP-complete."
+},
+"g-cooks-theorem": {
+"t": "Cook's theorem",
+"d": "SAT is NP-complete: every problem in NP reduces to it in polynomial time."
+}
+}

@@ -1,0 +1,50 @@
+{
+"g-network": {
+"t": "Network",
+"d": "A directed graph with a source s, a sink t and a capacity c(u, v) ≥ 0 on every edge: (G, s, t, c)."
+},
+"g-flow": {
+"t": "Flow",
+"d": "An amount f(u, v) on each edge that respects capacity (f ≤ c), skew symmetry and conservation. Its value |f| is the net flow out of s."
+},
+"g-skew-symmetry": {
+"t": "Skew symmetry",
+"d": "f(u, v) = −f(v, u): sending flow one way counts as negative flow the other way."
+},
+"g-saturated-edge": {
+"t": "Saturated edge",
+"d": "An edge whose flow equals its capacity, f(u, v) = c(u, v). It has no room left."
+},
+"g-residual-capacity": {
+"t": "Residual capacity",
+"d": "r(u, v) = c(u, v) − f(u, v): the room left on u → v. If there is no edge u → v, it equals f(v, u), the flow that can be undone."
+},
+"g-residual-graph": {
+"t": "Residual graph",
+"d": "R = (V, E_f) with E_f = {(u, v) | r(u, v) > 0}: every pair that still has room, forward or backward. |E_f| ≤ 2·|E|."
+},
+"g-undo-edge": {
+"t": "Undo edge",
+"d": "The backward edge v → u in R with capacity f(u, v). Pushing flow on it cancels flow already sent from u to v."
+},
+"g-augmenting-path": {
+"t": "Augmenting path",
+"d": "A directed path from s to t in the residual graph. Pushing B-cap(p) along it increases |f|."
+},
+"g-bottleneck-capacity": {
+"t": "Bottleneck capacity",
+"d": "B-cap(p): the smallest residual capacity on the path p, so the most flow p can carry."
+},
+"g-cut": {
+"t": "Cut",
+"d": "A split of V into S (with s) and T (with t). Its capacity c(S, T) is the total capacity of edges from S to T."
+},
+"g-max-flow": {
+"t": "Maximum flow",
+"d": "A flow f* with the largest value |f*|. It exists exactly when no augmenting path is left."
+},
+"g-min-cut": {
+"t": "Minimum cut",
+"d": "A cut with the smallest capacity. Its capacity equals the max-flow value."
+}
+}

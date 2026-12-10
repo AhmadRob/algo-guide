@@ -1,0 +1,76 @@
+<!--meta {"ghost":"V[i,j]","lede":"Three ways to fill one bag. <b>Dynamic programming</b> is always right but pseudo-polynomial. <b>Fractional greedy</b> is optimal when items can be cut. <b>XKS</b> is a fast greedy for whole items that is never worse than half the optimum.","meta":["Lecture 14 Oct 2026","§6.6, §7.1"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 4"><p>The Fox has one bag of capacity C, and every piece of loot has a size and a value. Which pieces should go in? Tonight the Fox tries two plans: a careful planning table that is always right (dynamic programming), and a quick greedy grab that is at most 2 times worse.</p></story>
+<ul class="why"><li><span>Knapsack shows the gap between pseudo-polynomial and polynomial time.</span></li><li><span>The XKS proof is a model ratio-2 argument for a maximization problem.</span></li></ul>
+</sec>
+<sec id="dp" t="Dynamic programming (§6.6)">
+<p><b>Subproblem:</b> V[i, j] = the max value from filling a knapsack of capacity j with items {u₁, …, u<sub>i</sub>}.</p>
+<div class="tbl-wrap"><table><thead><tr><th>V[i, j] =</th><th>when</th></tr></thead><tbody>
+<tr><td>0</td><td>i = 0 or j = 0</td></tr>
+<tr><td>V[i − 1, j]</td><td>j &lt; s<sub>i</sub> (u<sub>i</sub> does not fit)</td></tr>
+<tr><td>max{ V[i − 1, j], V[i − 1, j − s<sub>i</sub>] + v<sub>i</sub> }</td><td>otherwise: skip u<sub>i</sub>, or take it</td></tr>
+</tbody></table></div>
+<p>Fill an (n + 1) × (C + 1) table row by row. Row 0 and column 0 are all 0, and the answer is in the last cell, V[n, C]. For a walkthrough of how such a table is filled (a different example), see this <a href="https://www.youtube.com/watch?v=qxWu-SeAqe4">knapsack DP video</a>.</p>
+<p><b>Time: Θ(nC)</b>, which is <g k="g-pseudo-polynomial">pseudo-polynomial</g>: it grows with the number C, not with the input size (C takes only log C bits). <b>Space: O(nC)</b>, reducible to <b>Θ(C)</b>, since each row only needs the row above it.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="knapdp" data-c="9" data-items="[[3,2],[4,3],[5,1],[2,7]]"></div><p class="mono">The notes' example: C = 9, items u₁ … u₄ as (value, size). The two amber cells are the ones each new cell reads.</p>
+</sec>
+<sec id="example-table" t="The example, filled in">
+<div class="tbl-wrap"><table class="dp"><thead><tr><th>i \ j</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody>
+<tr><th>0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>1 (3, 2)</th><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><th>2 (4, 3)</th><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><th>3 (5, 1)</th><td>0</td><td>5</td><td>5</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+<tr><th>4 (2, 7)</th><td>0</td><td>5</td><td>5</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+</tbody></table></div>
+<p>V[4, 9] = <b>12</b>: take u₁, u₂ and u₃ (size 6).</p>
+</sec>
+<sec id="fractional" t="Fractional knapsack (§7.1)">
+<p>In <g k="g-fractional-knapsack">fractional knapsack</g> items can be cut, so any part of an item may be taken. Sort by v<sub>i</sub>/s<sub>i</sub> in decreasing order, take whole items while they fit, then take just the fraction of the next item that fills the bag. This greedy is <b>optimal</b>, in Θ(n log n) for the sort.</p>
+<p><b>On the C = 9 example:</b> take u₃, u₁ and u₂ (size 6, value 12), then 3/7 of u₄ (value 2 · 3/7 ≈ 0.86). Total ≈ <b>12.86</b>, a little more than the 0/1 optimum of 12.</p>
+</sec>
+<sec id="xks" t="XKS: a ratio-2 greedy">
+<div class="algo"><div class="algo-h"><span class="mono">XKS</span>approximate 0/1 knapsack</div><ol class="code wrap"><li>Sort the items by v<sub>i</sub>/s<sub>i</sub> (value per unit of size) in decreasing order.</li><li>Consider the items one by one, and add u<sub>i</sub> to S if it fits in the space left.</li><li>Return the better of the greedy bag G and the single most valuable item v<sub>max</sub>.</li></ol></div>
+<p>On the example the ratios are u₃ = 5, u₁ = 1.5, u₂ ≈ 1.33 and u₄ ≈ 0.29. <g k="g-xks">XKS</g> takes u₃, u₁ and u₂ (size 6), and u₄ does not fit: value 12, optimal here.</p>
+<div class="trap"><p><b>Steps 1–2 alone are not enough.</b> With C = 100, item A (value 2, size 1) and item B (value 100, size 100), greedy takes A first and then B does not fit: 2 instead of 100. That is why step 3 also considers the single best item (assume every s<sub>i</sub> ≤ C).</p></div>
+<div class="thm"><span class="mono">Theorem (HW)</span><p><b>R(XKS) ≤ 2.</b></p></div>
+<div class="proof"><b>Proof.</b> If greedy fits every item, it is optimal. Otherwise let u<sub>k</sub> be the first item, in ratio order, that does not fit. Greedy already took u₁, …, u<sub>k−1</sub>, so G ≥ v₁ + … + v<sub>k−1</sub>.<ol><li>Opt ≤ Frac, because every 0/1 bag is also a fractional bag.</li><li>Frac ≤ v₁ + … + v<sub>k−1</sub> + v<sub>k</sub>, because fractional greedy takes u₁, …, u<sub>k−1</sub> whole and only part of u<sub>k</sub>.</li><li>So Opt ≤ G + v<sub>k</sub> ≤ G + v<sub>max</sub> ≤ 2·max(G, v<sub>max</sub>) = 2·XKS(I).</li></ol>For maximization R = Opt(I)/XKS(I), so R(XKS) ≤ 2.</div>
+</sec>
+<sec id="reviews" t="HW and quiz review" deep>
+<p><b>3-SAT ∝ 3-Color</b> (CLRS §34, Exercise 34-3, parts c and d–f). <a href="co-np.html#3sat-to-3color">The full reduction →</a></p>
+<h4>Quiz Q1: complexity of each problem</h4>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Problem</th><th>Complexity</th><th>Why</th></tr></thead><tbody>
+<tr><td>a</td><td>sorted array of n integers: find the average</td><td>Θ(n)</td><td>every number must be added; sorting does not help</td></tr>
+<tr><td>b</td><td>n distinct integers: find one that is neither the max nor the min</td><td>Θ(1)</td><td>look at any 3 elements; the middle one works</td></tr>
+<tr><td>c</td><td>n integers: is the list sorted?</td><td>Θ(n)</td><td>one pass comparing neighbours</td></tr>
+<tr><td>d</td><td>two arrays of size n: a common element, if any</td><td>Θ(n log n)</td><td>sort one (n log n), binary search each item of the other (n log n)</td></tr>
+</tbody></table></div>
+<p><b>Q2.</b> T(n) = 9T(n/3) + 3n². log₃ 9 = 2 and 3n² = Θ(n²): Master Theorem case 2, <b>T(n) = Θ(n² log n)</b>.</p>
+<h4>Q3: True, False or Unknown</h4>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Statement</th><th>Answer</th></tr></thead><tbody>
+<tr><td>a</td><td>P ≠ NP</td><td>Unknown</td></tr>
+<tr><td>b</td><td>If A is NP-complete and A ∝ B, then B is NP-hard.</td><td>True</td></tr>
+<tr><td>c</td><td>If a problem is in P, its complement is also in P.</td><td>True</td></tr>
+<tr><td>d</td><td>If a problem is NP-complete, it is reduced to every problem in NP.</td><td>False (the notes mark both F and U)</td></tr>
+</tbody></table></div>
+<p>For (d) the direction is backwards: every problem in NP reduces to an NP-complete problem, not the other way round.</p>
+<p><b>HW: P, NP and co-NP.</b> The notes show the four possible relationships (see <a href="co-np.html#class-picture">the class picture</a>). HW marks: (a) F if P ≠ NP, since (a) needs P = NP. (c): P ≠ NP ⇔ co-P ≠ co-NP, and co-P = P because P is closed under complement. (d) T.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling Θ(nC) polynomial.</b> It is pseudo-polynomial: exponential in the number of bits of C.</p></div><div><p><b>Using fractional greedy for 0/1 knapsack.</b> It is only optimal when items can be cut.</p></div><div><p><b>Forgetting v<sub>max</sub> in XKS.</b> Without it the ratio is unbounded.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">DP</span><p>Items (value, size): (6, 2), (10, 3), (12, 4); C = 5. Fill the last row of the DP table and give the answer.</p>
+<details><summary>Answer</summary><div class="ans"><p>Row 1: 0 0 6 6 6 6. Row 2: 0 0 6 10 10 16. Row 3: j = 4: max(10, 0 + 12) = 12; j = 5: max(16, V[2, 1] + 12 = 12) = 16.</p><p class="final">Row 3: 0 0 6 10 12 16; answer 16 (take items 1 and 2)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">fractional</span><p>Same items, C = 5, fractional. What is the optimum?</p>
+<details><summary>Answer</summary><div class="ans"><p>Ratios: 3, 3.33, 3. Take item 2 (size 3, value 10), then item 1 (size 2, value 6): the bag is full.</p><p class="final">16 (no cut needed here)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">XKS</span><p>C = 10. Items (value, size): (3, 1), (20, 10). What do steps 1–2 return, and what does XKS return?</p>
+<details><summary>Answer</summary><div class="ans"><p>Ratios 3 and 2. Greedy takes (3, 1), then (20, 10) does not fit: G = 3. v<sub>max</sub> = 20.</p><p class="final">Steps 1–2: 3. XKS: max(3, 20) = 20 (optimal)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Knapsack DP runs in Θ(nC). This is…","o":["polynomial","pseudo-polynomial","exponential in n"],"a":1,"w":"Polynomial in the value of C, not in its bit size."},{"q":"Fractional knapsack is solved optimally by…","o":["DP only","greedy by value/size","XKS"],"a":1,"w":"Sort by vᵢ/sᵢ and cut the last item."},{"q":"Why does XKS also look at v_max?","o":["to speed it up","without it the ratio is unbounded","to handle ties"],"a":1,"w":"The C = 100 example."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Knapsack Problem: The Heist Edition</i>, lecture of 14 Oct 2026 (online).</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §6.6 and §7.1.</li></ul>
+</sec>

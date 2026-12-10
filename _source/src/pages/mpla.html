@@ -1,0 +1,60 @@
+<!--meta {"ghost":"L₀…L₃","lede":"MCA is polynomial but depends on log C*. <b>MPLA</b> always augments along a <b>shortest</b> path, phase by phase in <b>level graphs</b>, and runs in O(n·m²) whatever the capacities. Dinic's and MPM go faster with blocking flows.","meta":["Lecture 25 Nov 2026","§15.5–15.7"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 11"><p>Instead of the widest route, the Fox now always sends loot along a <b>shortest</b> route, the one through the fewest tunnels. That turns out to be fast no matter how big the capacities are.</p></story>
+<ul class="why"><li><span>MPLA's bound does not depend on the capacity values at all: strongly polynomial.</span></li><li><span>Level graphs are the base of Dinic's algorithm and MPM.</span></li></ul>
+</sec>
+<sec id="mca-time" t="MCA: two theorems and its running time">
+<div class="thm"><span class="mono">Theorem</span><ol><li>Starting from zero flow, there is a sequence of <b>at most m augmentations</b> that leads to a max flow.</li><li>MCA needs <b>O(m log C*)</b> augmentation steps, where C* is the maximum edge capacity in G.</li></ol></div>
+<p>Finding a path with the maximum bottleneck takes O(n²) with a version of Dijkstra's algorithm (§7.2). So MCA runs in <b>O(m·n²·log C*)</b>: polynomial in the input size, since log C* is about the number of bits of the largest capacity. Compare FF's O(m·|f*|).</p>
+</sec>
+<sec id="level-graph" t="The level graph (§15.5)">
+<div class="defn"><span class="mono">Definition</span><p><b>Level(u)</b> = the minimum number of edges in a path from s to u. The <g k="g-level-graph">level graph</g> is L = (V, E<sub>L</sub>) with E<sub>L</sub> = {(u, v) ∈ E | Level(v) = Level(u) + 1}: only edges that go exactly one level forward are kept.</p></div>
+</sec>
+<sec id="mpla" t="Min path length augmentation">
+<p><g k="g-mpla">MPLA</g>, by Edmonds and Karp: <b>choose an augmenting path p of minimum length |p|</b> (fewest edges), and increase the flow by B-cap(p).</p>
+<div class="algo"><div class="algo-h"><span class="mono">Alg. MPLA</span></div><ol class="code wrap"><li>f ← 0 for every e ∈ E</li><li>R ← G</li><li>repeat</li><li>    compute the level graph L from R by BFS, in O(m)</li><li>    while there is a path p from s to t in L: augment(p), so f ← f + B-cap(p), and remove the saturated edges from L and R</li><li>until t ∉ L</li></ol></div>
+<p>Each round of the outer loop is a <b>phase</b>.</p>
+</sec>
+<sec id="example" t="MPLA example">
+<p>Input: s→a 16, s→b 13, a→b 10, b→a 4, a→c 12, c→b 9, b→d 14, d→c 7, c→t 20, d→t 4.</p>
+<ul><li><b>Phase 1:</b> the level graph is s→a→c→t and s→b→d→t. Augment s, a, c, t by 12, then s, b, d, t by 4. <b>|f| = 16.</b></li><li><b>Phase 2:</b> rebuild the level graph from R. Augment s, b, d, c, t by 7. <b>|f| = 23.</b></li><li><b>Phase 3:</b> the level graph has no path to t, so t ∉ L and MPLA stops. <b>|f*| = 23.</b></li></ul>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="maxflow" data-modes="mpla,mca,ff" data-nets="clrs,notes"></div><p class="mono">L0, L1, … above each vertex are its levels in the current phase.</p>
+</sec>
+<sec id="running-time" t="Running time and faster algorithms">
+<ul><li>At most m augmentations per level graph.</li><li>At most n level graphs are computed.</li><li>Finding a shortest path takes O(m) by BFS.</li></ul>
+<p>So MPLA runs in <b>O(n·m²)</b>. It does not depend on the capacity values at all.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Time</th><th>Idea</th></tr></thead><tbody>
+<tr><td><g k="g-dinic">Dinic's</g></td><td>O(m·n²)</td><td>uses blocking flows (§15.6)</td></tr>
+<tr><td><g k="g-mpm">MPM</g> (Malhotra, Pramodh-Kumar, Maheshwari)</td><td>O(n³)</td><td>§15.7</td></tr>
+</tbody></table></div>
+<div class="defn"><span class="mono">Definition</span><p>Let H ⊆ G with s, t ∈ H. A flow f in H is a <g k="g-blocking-flow">blocking flow</g> if every path from s to t in H has at least one saturated edge: every route to the hideout has a tunnel that is completely full.</p></div>
+<div class="tip"><p><b>Dinic's algorithm, explained by Ahmed Abu Alrob</b> (class presentation): <a href="https://drive.google.com/file/d/1JM0n629AVwlyxX2SSS7IVfiOIKmwilnT/view?usp=sharing">video</a> · <a href="https://docs.google.com/presentation/d/1Qn-i7h70oSIgfHzon4TISCD-wUc4oJIJ/edit?usp=sharing&amp;ouid=116273018115798969771&amp;rtpof=true&amp;sd=true">slides</a>. MPM was presented by Abdullah Hashim. <a href="class-presentations.html">All presentations →</a></p></div>
+</sec>
+<sec id="all-maxflow" t="All max-flow algorithms">
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Path rule</th><th>Time</th></tr></thead><tbody>
+<tr><td>Ford–Fulkerson</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
+<tr><td>MCA</td><td>widest bottleneck</td><td>O(m·n²·log C*)</td></tr>
+<tr><td>MPLA</td><td>shortest path, by phases</td><td>O(n·m²)</td></tr>
+<tr><td>Dinic's</td><td>blocking flow per level graph</td><td>O(m·n²)</td></tr>
+<tr><td>MPM</td><td>§15.7</td><td>O(n³)</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Keeping sideways edges in L.</b> Only edges from level i to level i + 1 stay.</p></div><div><p><b>Not rebuilding L each phase.</b> After the phase's paths are used, levels change: recompute by BFS on the new R.</p></div><div><p><b>Mixing up O(n·m²) and O(m·n²).</b> MPLA is n·m²; Dinic's is m·n².</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">levels</span><p>In the MPLA example's first phase, give Level of every vertex.</p>
+<details><summary>Answer</summary><div class="ans"><p>s = 0; a, b = 1; c, d = 2; t = 3.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">compare</span><p>n = 100, m = 1000, C* = 2³⁰. Compare MCA's and MPLA's bounds.</p>
+<details><summary>Answer</summary><div class="ans"><p>MCA: m·n²·log C* = 1000 · 10⁴ · 30 = 3 × 10⁸. MPLA: n·m² = 100 · 10⁶ = 10⁸.</p><p class="final">MPLA's bound is smaller here</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">blocking flow</span><p>Is the flow after MPLA's phase 1 in the example a blocking flow in the first level graph?</p>
+<details><summary>Answer</summary><div class="ans"><p>Yes: a→c (12/12) and d→t (4/4) are saturated, so both level-graph paths s→a→c→t and s→b→d→t contain a full edge.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"MPLA augments along…","o":["the widest path","a shortest path","any path"],"a":1,"w":"Minimum path length."},{"q":"MPLA’s running time:","o":["O(n·m²)","O(m·|f*|)","O(n³)"],"a":0,"w":"At most n phases, m augmentations each, O(m) BFS."},{"q":"Which runs in O(n³)?","o":["Dinic’s","MPM","MCA"],"a":1,"w":"Malhotra, Pramodh-Kumar, Maheshwari."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 – MPLA: The Heist Edition</i>, lecture of 25 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.4–15.7.</li></ul>
+</sec>

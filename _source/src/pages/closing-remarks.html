@@ -1,0 +1,41 @@
+<!--meta {"ghost":"n^2.5","lede":"The Hungarian tree method written as one loop, <b>BIMATCH2</b>: grow a tree from a free vertex by BFS, then augment or remove the tree. It runs in O(n³). General graphs need a different algorithm, and Hopcroft–Karp is faster for bipartite ones.","meta":["Lecture 3 Dec 2026","§16.4–16.6","Algorithm 16.2"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, finale"><p>The Fox's team-pairing plan, written as one clean loop, and a last look at which method to use for which crew.</p></story>
+<ul class="why"><li><span>BIMATCH2 is the algorithm to write in an exam answer for bipartite matching.</span></li><li><span>Knowing which algorithm fits which graph is the last step of the course.</span></li></ul>
+</sec>
+<sec id="bimatch2" t="BIMATCH2">
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 16.2</span>BIMATCH2 · input bipartite G = (X ∪ Y, E), output a maximum matching M</div><ol class="code wrap"><li>Initialize M to any (possibly empty) matching.</li><li>while there is a free x-vertex and a free y-vertex:</li><li>    let r be a free x-vertex; grow an alternating path tree T rooted at r by breadth-first search</li><li>    if T is a Hungarian tree then G ← G − T (remove T)</li><li>    else find an augmenting path p in T and let M ← M ⊕ p</li><li>end while</li></ol></div>
+<p>The Fox tries to pair each driver who has no partner. If the search tree gets stuck, that whole group is set aside for good.</p>
+<div class="thm"><span class="mono">Note</span><p>If a Hungarian tree is found while searching for an augmenting path, it can be <b>removed</b> without affecting the search: no augmenting path can ever pass through it.</p></div>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="bimatch" data-g="notes"></div><p class="mono">Watch the second tree become a Hungarian tree and get removed.</p>
+</sec>
+<sec id="time" t="Time complexity">
+<ol><li>Constructing an alternating path tree by BFS takes O(m).</li><li>There are at most |X| = O(n) trees, so the <b>total time is O(n·m) = O(n³)</b>.</li></ol>
+<div class="trap"><p><b>General graphs.</b> BIMATCH2 does <b>not</b> work for general (non-bipartite) graphs.</p></div>
+</sec>
+<sec id="remarks" t="Closing remarks on chapter 16">
+<ol><li><b>Alg. GMatching</b> (for general graphs) finds a max matching in <b>O(n·m) = O(n³)</b> (§16.5).</li><li><b>Alg. BIMATCH3</b>, by <g k="g-hopcroft-karp">Hopcroft and Karp</g>, finds a max matching in bipartite graphs in <b>O(n<sup>2.5</sup>)</b> (§16.6). (The notes spell the name "Hoperfort"; it is Hopcroft.)</li></ol>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Graph</th><th>Time</th><th>Idea</th></tr></thead><tbody>
+<tr><td><a href="matching-algorithms.html#bimatch1">BIMATCH1</a></td><td>bipartite</td><td>O(n³) with MPM</td><td>max flow with every capacity 1</td></tr>
+<tr><td>BIMATCH2 (Hungarian tree)</td><td>bipartite</td><td>O(n·m) = O(n³)</td><td>grow alternating path trees by BFS; augment or remove</td></tr>
+<tr><td>BIMATCH3 (Hopcroft–Karp)</td><td>bipartite</td><td>O(n<sup>2.5</sup>)</td><td>§16.6</td></tr>
+<tr><td>GMatching</td><td>general</td><td>O(n·m) = O(n³)</td><td>§16.5</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Using BIMATCH2 on a non-bipartite graph.</b> Odd cycles break the outer/inner labels; use GMatching.</p></div><div><p><b>Searching a Hungarian tree again.</b> Once removed, it never helps; that is what keeps BIMATCH2 at O(n·m).</p></div><div><p><b>Stopping when only free x-vertices are left.</b> The loop also needs a free y-vertex; without one, no augmenting path can exist.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">choose</span><p>Which algorithm would you use for a maximum matching in (a) a bipartite graph with n = 10⁴, and (b) a general graph?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">(a) Hopcroft–Karp, O(n<sup>2.5</sup>). (b) GMatching, O(n³).</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">time</span><p>Why is BIMATCH2 O(n·m)?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each tree is grown by BFS in O(m), and each free x-vertex roots at most one tree before it is matched or removed: at most |X| = O(n) trees.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"BIMATCH2 grows trees by…","o":["depth-first search","breadth-first search","Dijkstra"],"a":1,"w":"BFS from a free x-vertex."},{"q":"Hopcroft–Karp runs in…","o":["O(n³)","O(n^2.5)","O(n·m)"],"a":1,"w":"BIMATCH3, §16.6."},{"q":"For general graphs use…","o":["BIMATCH2","GMatching","BIMATCH1"],"a":1,"w":"BIMATCH2 needs a bipartite graph."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Closing Remarks: The Heist Edition</i>, lecture of 3 Dec 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §16.4–16.6, Algorithm 16.2.</li></ul>
+</sec>

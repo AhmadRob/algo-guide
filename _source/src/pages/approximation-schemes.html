@@ -1,0 +1,55 @@
+<!--meta {"ghost":"1+ε","lede":"Knapsack can have no difference bound, but it does have a <b>precision dial</b>: for any ε, an algorithm within 1 + ε of the optimum. A <b>PAS</b> pays for precision with a bigger power of n; an <b>FPAS</b> stays polynomial in 1/ε too.","meta":["Lecture 26 Oct 2026"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 5"><p>The Fox hires a planner with a precision dial. Ask for a plan within 1 + ε of perfect, and the planner delivers, but a finer dial setting costs more planning time. Tonight's question: how fast does that cost grow?</p></story>
+<ul class="why"><li><span>Some NP-hard problems can be approximated as closely as you like; others cannot.</span></li><li><span>The difference between PAS and FPAS decides whether "as closely as you like" is affordable.</span></li></ul>
+</sec>
+<sec id="no-difference-bound" t="Knapsack has no difference bound">
+<p>A difference bound means |A(I) − Opt(I)| ≤ k for a constant k. It may not be possible for every problem, and knapsack is an example (textbook p. 386).</p>
+<div class="proof"><b>Proof by contradiction.</b> Suppose A solves knapsack with |A(I) − Opt(I)| ≤ k. From any instance I, build I′ with the same sizes, s′<sub>j</sub> = s<sub>j</sub>, and values v′<sub>j</sub> = (k + 1)·v<sub>j</sub>. A solution of I′ is also a solution of I with (k + 1) times the value, so A(I′) = (k + 1)·A(I) and Opt(I′) = (k + 1)·Opt(I).<br>Since |A(I′) − Opt(I′)| ≤ k, we get |(k + 1)·A(I) − (k + 1)·Opt(I)| ≤ k. Dividing by k + 1:<br><b>|A(I) − Opt(I)| ≤ ⌊k / (k + 1)⌋ = 0.</b><br>The floor is there because values are integers: a whole-number gap below 1 must be 0. So A is optimal, and it would solve an NP-complete problem exactly in polynomial time. No such A exists unless P = NP.</div>
+<p class="view">In the heist: a planner who promises "at most $99 off" is useless if the Fox counts prices in cents. The 99-cent error is less than a dollar, and whole-dollar prices can't differ by less than a dollar, so the error must be 0.</p>
+</sec>
+<sec id="pas" t="Polynomial approximation scheme (PAS)">
+<div class="defn"><span class="mono">Definition</span><p>A <g k="g-pas">PAS</g> is a family of algorithms {A<sub>ε</sub>, ε &gt; 0} such that <b>R(A<sub>ε</sub>) ≤ 1 + ε</b>. You choose ε, and you get an algorithm within 1 + ε of the optimum.</p></div>
+<p><b>Example:</b> knapsack has a PAS A<sub>ε</sub> with ε = 1/k that runs in <b>O(k·n<sup>k+1</sup>)</b>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>A<sub>ε</sub></th><th>R</th><th>k</th><th>Run time</th><th>At n = 10</th></tr></thead><tbody>
+<tr><td>A₁</td><td>2</td><td>1</td><td>O(n²)</td><td>100</td></tr>
+<tr><td>A₀.₅</td><td>1.5</td><td>2</td><td>O(2n³)</td><td>2,000</td></tr>
+<tr><td>A<sub>1/5</sub></td><td>1.2</td><td>5</td><td>O(5n⁶)</td><td>5 million</td></tr>
+</tbody></table></div>
+<p>For a fixed ε the time is polynomial in n, but the power of n grows with 1/ε. A finer dial gets expensive fast.</p>
+</sec>
+<sec id="subset-sum" t="Subset sum">
+<p><g k="g-subset-sum">Subset sum</g> (SS): given integers {a₁, …, a<sub>n</sub>} and a capacity C, find a subset with the largest sum ≤ C. It is knapsack where each item's value equals its size: the Fox just wants the bag as full as possible. <b>SS ∈ NPC.</b></p>
+</sec>
+<sec id="fpas" t="Fully polynomial approximation scheme (FPAS)">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Polynomial in |I|?</th><th>Polynomial in 1/ε?</th></tr></thead><tbody>
+<tr><td>PAS</td><td>yes</td><td>not required (may be exponential)</td></tr>
+<tr><td><g k="g-fpas">FPAS</g></td><td>yes</td><td>yes</td></tr>
+</tbody></table></div>
+<p><b>Example:</b> SS has an FPAS A<sub>ε</sub> that runs in <b>Θ(n²/ε)</b> with R(A<sub>ε</sub>) = 1 + ε.</p>
+<ul><li>ε = 1/10: A<sub>ε</sub> = Θ(10n²) = Θ(n²), with R = 1.1.</li><li>ε = 1/n<sup>r</sup>: A<sub>ε</sub> = Θ(n<sup>r+2</sup>), still <b>polynomial</b>, with R = 1 + 1/n<sup>r</sup>, which is negligible.</li></ul>
+<p>With an FPAS the Fox can turn the dial almost to perfect and still plan in polynomial time. Compare the knapsack PAS above: going from R = 1.5 to R = 1.2 took the work from 2,000 to 5 million steps at n = 10.</p>
+</sec>
+<sec id="absolute-vs-asymptotic" t="Absolute vs asymptotic ratios">
+<div class="defn"><span class="mono">Absolute ratio</span><p>R(A) = inf{ r | R<sub>A</sub>(I) ≤ r for all instances I ∈ D(Π) }. A's solutions are within R(A)·Opt(I) for <b>all</b> instances.</p></div>
+<div class="defn"><span class="mono">Asymptotic ratio</span><p>R<sub>∞</sub>(A) = inf{ r ≥ 1 | for some integer N, R<sub>A</sub>(I) ≤ r for all I ∈ D(Π) with Opt(I) ≥ N }. The bound holds for instances with <b>large</b> optimal values; small ones are ignored.</p></div>
+<p><b>Example:</b> FF(I) ≤ 1.7·Opt(I) + 2. Dividing by Opt(I), the ratio is at most 1.7 + 2/Opt(I). The + 2 matters for tiny instances but fades for big ones, so FF has <g k="g-asymptotic-ratio">asymptotic ratio</g> 1.7. Small heists can go badly; big heists stay close to the plan.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Opt(I)</th><th>1</th><th>2</th><th>5</th><th>10</th><th>20</th><th>30</th></tr></thead><tbody><tr><td>1.7 + 2/Opt</td><td>3.70</td><td>2.70</td><td>2.10</td><td>1.90</td><td>1.80</td><td>1.77</td></tr></tbody></table></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling every PAS fast.</b> O(k·n<sup>k+1</sup>) is polynomial for each fixed k, but useless for small ε.</p></div><div><p><b>Forgetting the integer argument</b> in the no-difference-bound proof: the gap is below 1, and values are integers.</p></div><div><p><b>Mixing absolute and asymptotic ratios.</b> FF's 1.7 is asymptotic; its absolute bound needs the + 2.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">PAS</span><p>For the knapsack PAS with ε = 1/k, what is the running time for R = 1.25, and how many steps at n = 10?</p>
+<details><summary>Answer</summary><div class="ans"><p>R = 1 + 1/k = 1.25 gives k = 4. O(4·n⁵) = 4·10⁵.</p><p class="final">k = 4, O(4n⁵), 400,000 steps</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">FPAS</span><p>With the SS FPAS, what running time gives R = 1.01?</p>
+<details><summary>Answer</summary><div class="ans"><p>ε = 1/100, so Θ(n²/ε) = Θ(100n²).</p><p class="final">Θ(n²) with a constant of 100</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">asymptotic</span><p>An algorithm satisfies A(I) ≤ 1.5·Opt(I) + 3. What is its asymptotic ratio? Its ratio bound when Opt = 3?</p>
+<details><summary>Answer</summary><div class="ans"><p>The + 3 fades: R<sub>∞</sub> = 1.5. At Opt = 3: 1.5 + 3/3 = 2.5.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"An FPAS is polynomial in…","o":["|I| only","|I| and 1/ε","1/ε only"],"a":1,"w":"That is what fully means."},{"q":"Knapsack has no difference bound unless…","o":["P = NP","C is small","values are equal"],"a":0,"w":"Scaling values by k + 1 forces the error to 0."},{"q":"FF’s asymptotic ratio is…","o":["2","1.7","11/9"],"a":1,"w":"1.7 + 2/Opt → 1.7."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Approximation Schemes (PAS): The Heist Edition</i>, lecture of 26 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, p. 386.</li></ul>
+</sec>

@@ -1,0 +1,35 @@
+<!--meta {"ghost":"L₀…L₉","lede":"Sort numbers <b>digit by digit</b>, starting from the least significant digit. Each pass deals the numbers into 10 lists by one digit and joins the lists back in order. No element is ever compared with another.","meta":["Algorithm 4.5"],"diff":1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>It sorts in Θ(kn) time, which is Θ(n) when the number of digits k is a constant.</span></li><li><span>It shows why the Ω(n log n) lower bound applies only to comparison-based sorts.</span></li></ul>
+</sec>
+<sec id="the-algorithm" t="The algorithm">
+<pseudo k="radix"/>
+<p><g k="g-radix-sort">Radix sort</g> works from the least significant digit (LSD). For digit j, the numbers are distributed into 10 lists L0, …, L9 by that digit, then the lists are joined from L0 to L9. This is repeated for all k digits. After sorting by the k-th digit, the numbers are fully sorted. It needs no other sorting algorithm and no recursion.</p>
+<div class="tip"><p><b>Why it works:</b> each pass keeps the order of equal digits from the previous pass (appending keeps the list order). So after pass j, the numbers are sorted by their last j digits.</p></div>
+</sec>
+<sec id="complexity" t="Complexity">
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Time</td><td>Θ(kn)</td><td>k passes, each Θ(n).</td></tr>
+<tr><td>Time, k constant</td><td>Θ(n)</td><td></td></tr>
+<tr><td>Space</td><td>Θ(n)</td><td>The 10 lists together hold all n elements.</td></tr>
+</tbody></table></div>
+<p>Radix sort generalizes to other radices, such as radix 16. Because it is not comparison-based, the n log n lower bound does not apply to it.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="sortviz" data-algo="radix"></div><p class="mono">The underlined digit is the one used in this pass.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Starting from the most significant digit.</b> This algorithm is LSD: units first, then tens, and so on.</p></div><div><p><b>Joining the lists in the wrong order, or not keeping list order.</b> L0 first, then L1, …, L9, each in the order elements arrived.</p></div><div><p><b>Calling it Θ(n) without saying k is constant.</b> In general it is Θ(kn).</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">trace</span><p>Sort 170, 45, 75, 90, 802, 24, 2, 66. Give the list after each pass.</p>
+<details><summary>Answer</summary><div class="ans"><p>Units: 170, 90, 802, 2, 24, 45, 75, 66. Tens: 802, 2, 24, 45, 66, 170, 75, 90. Hundreds: 2, 24, 45, 66, 75, 90, 170, 802.</p><p class="final">3 passes; last list is sorted</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">cost</span><p>How many times is an element appended to a list when sorting n = 1000 numbers of k = 6 digits?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">k · n = 6000</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Radix sort processes digits…","o":["most significant first","least significant first","in random order"],"a":1,"w":"LSD radix sort starts from the units digit."},{"q":"Its running time for k-digit numbers is…","o":["Θ(n log n)","Θ(kn)","Θ(n²)"],"a":1,"w":"k passes of Θ(n)."},{"q":"Why can it beat n log n?","o":["It is recursive","It does not compare elements","It uses O(1) space"],"a":1,"w":"The lower bound is only for comparison sorts."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithm 4.5 radixsort.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 4.</li></ul>
+</sec>

@@ -1,0 +1,59 @@
+<!--meta {"ghost":"x?","lede":"Two ways to find x in an array. <b>Linear search</b> checks every element in order and works on any array. <b>Binary search</b> needs a sorted array, and halves the search space with every comparison.","meta":["Algorithms 1.1, 1.2","Theorem 1.1"],"diff":1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Searching is the simplest place to see the difference between Θ(n) and Θ(log n).</span></li><li><span>Binary search's decision tree is the first proof in the course: at most ⌊log n⌋ + 1 comparisons.</span></li></ul>
+</sec>
+<sec id="linear-search" t="Linear search">
+<pseudo k="linear"/>
+<p><g k="g-linear-search">Linear search</g> checks the elements one by one from left to right until it finds x. If x = A[j], it returns j; if all elements are checked without finding x, it returns 0. The array does not need to be sorted.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(1)</td><td>x is the first element.</td></tr>
+<tr><td>Average</td><td>Θ(n)</td><td>x is equally likely at any position: about (n + 1)/2 checks.</td></tr>
+<tr><td>Worst</td><td>Θ(n)</td><td>x is last or not present: all n elements are checked.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>A constant amount of extra memory.</td></tr>
+</tbody></table></div>
+<h4>Exercise: comparisons by case</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Comparisons</th></tr></thead><tbody>
+<tr><td>x appears in the first element</td><td>1</td></tr><tr><td>x first appears in the middle</td><td>≈ n/2</td></tr><tr><td>x appears only in the last element</td><td>n</td></tr><tr><td>x doesn't appear in A</td><td>n</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Why Θ?</b> Θ is the tight bound: the running time grows at exactly this rate, not merely at most (O) or at least (Ω).</p></div>
+</sec>
+<sec id="try-linear" t="Try linear search" noprint>
+<div class="lab" data-widget="sortviz" data-algo="linear"></div>
+</sec>
+<sec id="binary-search" t="Binary search">
+<pseudo k="binary"/>
+<p><g k="g-binary-search">Binary search</g> finds x in a sorted array by checking the middle element. If x = A[mid], we found it; if x &lt; A[mid], search the left half; otherwise search the right half. Each step eliminates half of what remains. The if / else if comparisons count as <b>one</b> comparison.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(1)</td><td>x is the first middle element checked.</td></tr>
+<tr><td>Average</td><td>Θ(log n)</td><td>The search space roughly halves each iteration.</td></tr>
+<tr><td>Worst</td><td>Θ(log n)</td><td>At most about log₂ n iterations.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>This iterative version uses constant extra space.</td></tr>
+</tbody></table></div>
+<p><b>Why Θ(log n)?</b> Each iteration shrinks the problem n → n/2 → n/4 → … → 1. Solving n/2<sup>k</sup> = 1 gives k = log₂ n.</p>
+</sec>
+<sec id="decision-tree" t="The decision tree">
+<div class="thm"><span class="mono">Theorem 1.1</span><p>The number of comparisons performed by binary search on a sorted array of size n is at most <b>⌊log n⌋ + 1</b>.</p></div>
+<p>Binary search can be drawn as a binary <g k="g-decision-tree">decision tree</g>: each node is a comparison with a middle element, the left branch means x &lt; A[mid] and the right branch x &gt; A[mid]. The tree depends <b>only on n</b>, not on the values.</p>
+<p>The maximum number of comparisons is 1 + the height of the tree. The height is ⌊log₂ n⌋, so the maximum is ⌊log₂ n⌋ + 1. Each comparison cuts the remaining elements roughly in half; the +1 is the final comparison.</p>
+<p>The visualizer below draws this tree for your array and lights up the path of each search.</p>
+</sec>
+<sec id="try-binary" t="Try binary search" noprint>
+<div class="lab" data-widget="sortviz" data-algo="binary"></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Running binary search on unsorted input.</b> It can return 0 even when x is present.</p></div><div><p><b>Counting if and else-if as two comparisons.</b> The analysis counts one three-way comparison per iteration.</p></div><div><p><b>Writing log₂ n + 1 without the floor.</b> For n = 12, the maximum is ⌊3.58⌋ + 1 = 4, not 4.58.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">bound</span><p>At most how many comparisons does binary search make on 1000 sorted elements? On 1024?</p>
+<details><summary>Answer</summary><div class="ans"><p>⌊log₂ 1000⌋ + 1 = 9 + 1. ⌊log₂ 1024⌋ + 1 = 10 + 1.</p><p class="final">10 and 11</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">trace</span><p>A = [3, 8, 12, 17, 21, 26, 30, 35, 41, 47, 52, 60], x = 41. List the mid positions binary search checks.</p>
+<details><summary>Answer</summary><div class="ans"><p>low = 1, high = 12: mid = 6 (26 &lt; 41) → low = 7. mid = ⌊19/2⌋ = 9: A[9] = 41.</p><p class="final">mid = 6, then 9 (found)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">average</span><p>Linear search on n = 7 distinct elements, x always present and equally likely anywhere. Average comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">(7 + 1)/2 = 4</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Binary search needs…","o":["any array","a sorted array","distinct elements"],"a":1,"w":"It decides which half to discard from the order."},{"q":"The binary search decision tree depends on…","o":["the values in A","only n","x"],"a":1,"w":"The mid positions depend only on low and high."},{"q":"Worst case of linear search when x is absent:","o":["n/2","n","log n"],"a":1,"w":"Every element is checked."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithms 1.1, 1.2 and Theorem 1.1.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

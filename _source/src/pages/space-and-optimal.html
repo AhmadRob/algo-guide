@@ -1,0 +1,34 @@
+<!--meta {"ghost":"S(n)","lede":"Space is the <b>extra</b> memory an algorithm needs, not counting its input. An algorithm is <b>optimal</b> when no algorithm for the same problem can be asymptotically faster.","meta":["Notes §1.9, §1.10"],"diff":1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Two algorithms with the same running time can differ a lot in memory, as selection sort and merge sort do.</span></li><li><span>A lower bound for a problem tells you when to stop looking for a faster algorithm.</span></li></ul>
+</sec>
+<sec id="space-complexity" t="Space complexity">
+<div class="defn"><span class="mono">Definition</span><p><g k="g-space-complexity">Space</g> is the number of memory cells (words) an algorithm needs to solve an instance, <b>excluding the space that holds the input</b>. It measures only the extra work space.</p></div>
+<p>The input is left out so that we can tell apart algorithms that use "less than" linear work space. All the definitions from time complexity (O, Ω, Θ, o) carry over to space.</p>
+<div class="rule"><div class="eq"><span><var class="r">S</var>(<var>n</var>) = <var>O</var>(<var>T</var>(<var>n</var>))</span></div><div class="terms"><div><var>S(n)</var>work space</div><div><var>T(n)</var>running time</div></div></div>
+<p>Work space can never exceed running time, because writing into each memory cell costs at least a constant amount of time.</p>
+<p><b>Example.</b> To sort n = 2<sup>20</sup> = 1,048,576 elements, selection sort needs no extra storage, while bottom-up merge sort needs n extra cells as temporary storage.</p>
+</sec>
+<sec id="optimal-algorithms" t="Optimal algorithms">
+<div class="thm"><span class="mono">Lower bound for sorting</span><p>Any algorithm that sorts n elements using element comparisons must take <b>Ω(n log n)</b> time in the worst case.</p></div>
+<p>So no comparison-based sorting algorithm can be asymptotically faster than n log n, and any comparison-based sorting algorithm that runs in <b>O(n log n)</b> is called <g k="g-optimal-algorithm">optimal</g>. By this definition, bottom-up merge sort is optimal. We say it is optimal <b>within a multiplicative constant</b>, because another algorithm might still run in a constant fraction of its time.</p>
+<div class="defn"><span class="mono">In general</span><p>If every algorithm that solves problem Π must take Ω(f(n)), then any algorithm that solves Π in O(f(n)) is an <b>optimal algorithm</b> for Π.</p></div>
+<h4>Why the definition ignores space</h4>
+<ol><li>Time is considered more precious than space, as long as the space used stays reasonable.</li><li>Most optimal algorithms use about O(n) space, so they don't differ much.</li></ol>
+<p>Bottom-up merge sort needs Θ(n) auxiliary space and is still called optimal, even though heap sort sorts in O(n log n) using only O(1) space.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Counting the input as space.</b> Space is work space only. Selection sort uses Θ(1) space, not Θ(n).</p></div><div><p><b>Thinking radix sort breaks the n log n bound.</b> The bound is only for comparison-based sorts. Radix sort does not compare elements.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">space</span><p>Why is S(n) = O(T(n)) for every algorithm?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each memory cell used must be written at least once, and each write costs at least constant time. So the number of cells cannot grow faster than the time.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">optimal</span><p>Is quicksort optimal under this definition? Is heap sort?</p>
+<details><summary>Answer</summary><div class="ans"><p>The definition uses the worst case. Quicksort is Θ(n²) in the worst case, so it is not optimal. Heap sort is O(n log n) in every case, so it is optimal.</p><p class="final">Quicksort: no. Heap sort: yes.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Space complexity counts…","o":["the input plus the work space","only the extra work space","only the output"],"a":1,"w":"The input is excluded."},{"q":"Bottom-up merge sort is optimal because…","o":["it uses O(1) space","it runs in O(n log n) and sorting needs Ω(n log n)","it is the fastest in practice"],"a":1,"w":"It matches the comparison-sorting lower bound."},{"q":"Which sort uses Θ(n) extra space?","o":["Selection sort","Bottom-up merge sort","Heap sort"],"a":1,"w":"Merge needs a temporary array of n cells."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.9 Space complexity, §1.10 Optimal algorithms.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

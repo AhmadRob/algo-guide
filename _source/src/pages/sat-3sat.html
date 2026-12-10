@@ -1,0 +1,46 @@
+<!--meta {"ghost":"∧∨","lede":"Every NP-completeness proof starts from <b>Circuit-SAT</b>. A wire-by-wire translation shows <b>SAT</b> is NP-complete, and padding and chaining clauses shows <b>3SAT</b> is too.","meta":["Notes: NP-hard, Circuit-SAT, SAT, 3SAT"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>SAT and 3SAT are the starting points for most reductions in the course: Clique, VC, 3Color.</span></li><li><span>3SAT's fixed clause size makes gadgets much simpler.</span></li></ul>
+</sec>
+<sec id="np-hard" t="NP-hard and NP-intermediate">
+<p>A problem A is <g k="g-np-hard">NP-hard</g> if every problem π in NP reduces to it (π ∝ A). A is <g k="g-np-complete">NP-complete</g> if A ∈ NP and A is NP-hard, as with SAT. NP-hard problems <b>don't have to be in NP</b>: generalized chess is NP-hard but not in NP.</p>
+<p><g k="g-npi">NPI</g> (NP-intermediate) problems are in NP but neither in P nor NP-complete. They can exist only if P ≠ NP; factoring and graph isomorphism are the usual suspected examples.</p>
+</sec>
+<sec id="circuit-sat" t="Circuit-SAT">
+<p><g k="g-circuit-sat">Circuit-SAT</g> asks whether a Boolean circuit has an input that makes its output true. It is the <b>first NP-complete problem</b>, and every other proof starts from it.</p>
+<p><b>Why everything reduces to it:</b> for every π in NP, an instance I can be hard-coded into a circuit C (the checking algorithm becomes a circuit) so that C outputs true exactly when I is a Yes instance. So π ∝ Circuit-SAT for all π ∈ NP.</p>
+</sec>
+<sec id="circuit-to-sat" t="Circuit-SAT ∝ SAT">
+<p>Give every wire of the circuit its own variable, write each gate as a small formula saying "output = gate(inputs)", and AND them all together with the output variable. For example, a gate w = x ∧ ¬y becomes</p>
+<div class="rule"><div class="eq"><span style="font-size:.85em">(¬<var>w</var> ∨ <var>x</var>) ∧ (¬<var>w</var> ∨ ¬<var>y</var>) ∧ (<var>w</var> ∨ ¬<var>x</var> ∨ <var>y</var>)</span></div></div>
+<p>The formula is satisfiable exactly when the circuit is. Since every problem in NP reduces to Circuit-SAT, which reduces to SAT, and SAT ∈ NP, <b>SAT is NP-complete</b>.</p>
+<redcard id="red-circuit"/>
+</sec>
+<sec id="sat-to-3sat" t="SAT ∝ 3SAT">
+<p><g k="g-3sat">3SAT</g> is SAT where every clause has exactly 3 literals, for example (x₁ ∨ ¬x₂ ∨ x₃) ∧ (x₁ ∨ ¬x₃ ∨ x₄) ∧ (x₂ ∨ ¬x₃ ∨ ¬x₄).</p>
+<p>Given f = c₁ ∧ … ∧ c<sub>m</sub>, keep every clause with 3 literals and rewrite the others with new variables:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Clause size</th><th>Replace with</th></tr></thead><tbody>
+<tr><td>2: (x₁ ∨ x₂)</td><td>(x₁ ∨ x₂ ∨ z) ∧ (x₁ ∨ x₂ ∨ ¬z)</td></tr>
+<tr><td>1: (x)</td><td>(x ∨ y ∨ z) ∧ (x ∨ y ∨ ¬z) ∧ (x ∨ ¬y ∨ z) ∧ (x ∨ ¬y ∨ ¬z)</td></tr>
+<tr><td>n &gt; 3: (x₁ ∨ … ∨ x<sub>n</sub>)</td><td>(x₁ ∨ x₂ ∨ z₁) ∧ (¬z₁ ∨ x₃ ∨ z₂) ∧ (¬z₂ ∨ x₄ ∨ z₃) ∧ … ∧ (¬z<sub>n−3</sub> ∨ x<sub>n−1</sub> ∨ x<sub>n</sub>)</td></tr>
+</tbody></table></div>
+<p><b>Why it works.</b> In the first two cases, z (or y and z) is either true or false, and one of the forms always holds, so the new clauses together are satisfied exactly when the original is. In the long case, if some x<sub>i</sub> is true, set the z's before it to true and the z's after it to false, and every piece is satisfied. If all x<sub>i</sub> are false, the first piece forces z₁ true, which forces z₂ true, and so on, until the last piece fails. Since 3SAT ∈ NP and SAT ∝ 3SAT, <b>3SAT is NP-complete</b>.</p>
+<redcard id="red-3sat"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Thinking NP-hard implies in NP.</b> Generalized chess is NP-hard and not in NP.</p></div><div><p><b>Reusing new variables across clauses.</b> Each rewritten clause gets its own fresh z's and y's.</p></div><div><p><b>Miscounting the chain.</b> A clause of n &gt; 3 literals becomes n − 2 clauses with n − 3 new variables.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">3SAT</span><p>Convert (a ∨ b ∨ c ∨ d ∨ e ∨ f) to 3SAT. How many clauses and new variables?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a ∨ b ∨ z₁) ∧ (¬z₁ ∨ c ∨ z₂) ∧ (¬z₂ ∨ d ∨ z₃) ∧ (¬z₃ ∨ e ∨ f).</p><p class="final">4 clauses (n − 2), 3 new variables (n − 3)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">gate</span><p>Write the CNF clauses for an OR gate w = a ∨ b.</p>
+<details><summary>Answer</summary><div class="ans"><p>w must be true if a or b is, and false if both are false.</p><p class="final">(¬a ∨ w) ∧ (¬b ∨ w) ∧ (¬w ∨ a ∨ b)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">3SAT</span><p>Convert the one-literal clause (¬x) and explain why the result is equivalent.</p>
+<details><summary>Answer</summary><div class="ans"><p>(¬x ∨ y ∨ z) ∧ (¬x ∨ y ∨ ¬z) ∧ (¬x ∨ ¬y ∨ z) ∧ (¬x ∨ ¬y ∨ ¬z). Whatever y and z are, one clause has both of them false, so ¬x must be true.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"The first NP-complete problem is…","o":["SAT","Circuit-SAT","3SAT"],"a":1,"w":"Every NP checker can be hard-coded as a circuit."},{"q":"A 2-literal clause becomes how many 3-literal clauses?","o":["1","2","4"],"a":1,"w":"(x₁ ∨ x₂ ∨ z) and (x₁ ∨ x₂ ∨ ¬z)."},{"q":"NPI problems can exist only if…","o":["P = NP","P ≠ NP","NP = Co-NP"],"a":1,"w":"If P = NP, every NP problem would be in P."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: NP-hard, NP-complete, Circuit-SAT, SAT and 3SAT.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): reductions 1 and 2.</li></ul>
+</sec>

@@ -1,0 +1,33 @@
+<!--meta {"ghost":"vs","lede":"The simple sorts are quadratic. Merge sort, quicksort and heap sort reach <b>n log n</b>, the best possible for comparison-based sorting, and each pays for it differently. Radix sort sidesteps the bound by not comparing at all.","meta":["Notes: comparison of sorting algorithms"],"diff":1}-->
+<sec id="the-table" t="Every sort on one table">
+<div class="tbl-wrap"><table class="sum-tbl"><thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra space</th><th>Note</th></tr></thead><tbody>
+<tr><td><a href="simple-sorts.html#selection-sort">Selection</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>always n(n − 1)/2 comparisons</td></tr>
+<tr><td><a href="simple-sorts.html#insertion-sort">Insertion</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>adapts to sorted input</td></tr>
+<tr><td><a href="simple-sorts.html#bubble-sort">Bubble</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>stops early with the sorted flag</td></tr>
+<tr><td><a href="merge-sort.html#bottom-up">Merge (bottom-up)</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>optimal; pays in space</td></tr>
+<tr><td><a href="quicksort.html">Quick</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>in place, O(n) stack</td><td>fastest in practice; pays in its worst case</td></tr>
+<tr><td>Heap</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(1)</td><td>covered later in the course</td></tr>
+<tr><td><a href="radix-sort.html">Radix</a></td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(n)</td><td>not comparison-based</td></tr>
+</tbody></table></div>
+<p>Searching, for completeness: <a href="searching.html#linear-search">linear search</a> is Θ(1) / Θ(n) / Θ(n) with Θ(1) space and works on any order; <a href="searching.html#binary-search">binary search</a> is Θ(1) / Θ(log n) / Θ(log n) with Θ(1) space and needs sorted input.</p>
+</sec>
+<sec id="big-picture" t="The big picture">
+<p>Any <g k="g-comparison-sort">comparison-based sort</g> needs Ω(n log n) comparisons in the worst case. Merge sort, quicksort and heap sort reach n log n, and each pays differently:</p>
+<ul><li><b>Merge sort</b> pays in <b>space</b>: Θ(n) for the auxiliary array.</li><li><b>Quicksort</b> pays in its <b>worst case</b>: Θ(n²) when splits are unbalanced.</li><li><b>Heap sort</b> pays in <b>neither</b>: Θ(n log n) in every case with Θ(1) space.</li></ul>
+<p>Radix sort is Θ(kn) for k-digit numbers. It is not comparison-based, so the n log n lower bound does not apply to it.</p>
+</sec>
+<sec id="heap-sort" t="A note on heap sort" deep>
+<p>Heap sort appears in the notes only as "to be studied later", and in the comparison above. Its bounds are listed here so the table is complete; it has no page of its own yet.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">choose</span><p>You must sort 10 million records with a guaranteed n log n time and very little extra memory. Which sort from the table?</p>
+<details><summary>Answer</summary><div class="ans"><p>Merge sort needs Θ(n) space, quicksort can hit Θ(n²).</p><p class="final">Heap sort</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">choose</span><p>The input is almost always already sorted, with a few elements out of place. Which simple sort is a good choice and why?</p>
+<details><summary>Answer</summary><div class="ans"><p>Insertion sort is Θ(n) on sorted input, and nearly sorted input keeps its inner loop short.</p><p class="final">Insertion sort</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Which sort is Θ(n log n) in every case with Θ(1) extra space?","o":["Merge sort","Quicksort","Heap sort"],"a":2,"w":"Heap sort pays in neither space nor worst case."},{"q":"Which of these is not comparison-based?","o":["Radix sort","Bubble sort","Quicksort"],"a":0,"w":"Radix sort distributes by digits."},{"q":"Quicksort pays for its speed with…","o":["extra space","a Θ(n²) worst case","needing sorted input"],"a":1,"w":"Unbalanced splits give Θ(n²)."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: comparison of sorting algorithms.</li></ul>
+</sec>

@@ -1,0 +1,54 @@
+<!--meta {"ghost":"avg","lede":"When the running time depends on the input's order, not just its size, we analyse cases. <b>Worst case</b> takes the maximum, <b>average case</b> the expected cost over all inputs, and <b>amortized</b> the average cost per operation over one whole run.","meta":["Notes §1.12, §1.13"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Insertion sort makes anywhere from n − 1 to n(n − 1)/2 comparisons on inputs of the same size. One formula cannot describe that.</span></li><li><span>Amortized analysis gives tight bounds where a naive worst-case bound is far too pessimistic.</span></li></ul>
+</sec>
+<sec id="cases" t="Why we analyse cases">
+<p>Some algorithms depend only on the input size: matrix addition and selection sort always do the same number of operations. Others, like insertion sort, also depend on the input's <b>order</b>. Since we can't write a time function of both size and form, we analyse specific cases.</p>
+<p>For insertion sort on the n! permutations of {1..n}: a decreasing input is the <b>worst case</b>, an already sorted one the <b>best case</b>, and a random one is in between. Best-case analysis is rarely used, because it says little about real behaviour.</p>
+</sec>
+<sec id="worst-case" t="Worst-case analysis">
+<p><g k="g-worst-case">Worst-case analysis</g> takes the maximum cost over all inputs of size n. Insertion sort is Ω(n²) on some input of every size (the decreasing one) and O(n²) overall, so it is <b>Θ(n²) in the worst case</b>. Θ is preferred over O here, since it also guarantees the Ω(n²) part. Linear search is O(n) and Ω(1) overall, but Θ(n) in the worst case.</p>
+<div class="trap"><p><b>Upper and lower worst-case bounds don't always match.</b> To claim Θ(f(n)) in the worst case, you must show that for <b>every</b> n above some n₀ there is an input of size n taking Ω(f(n)). Being that slow for only infinitely many n is not enough.</p></div>
+<p><b>Example.</b> A procedure runs binary search when n is odd and linear search when n is even. It is O(n), but not Ω(n) in the worst case, because odd n never gives a slow input. We can only say it is Ω(log n), so in the worst case it is not Θ(f(n)) for any f.</p>
+</sec>
+<sec id="average-case" t="Average-case analysis">
+<p><g k="g-average-case">Average-case analysis</g> takes the average time over all inputs of size n. It needs an input distribution (usually uniform), and the analysis is often long.</p>
+<h4>Linear search</h4>
+<p>Assume distinct elements and that x is equally likely at any of the n positions. The average number of comparisons is</p>
+<div class="rule"><div class="eq"><span>(1/<var>n</var>) · Σ<sub><var>j</var>=1..<var>n</var></sub> <var>j</var> = (<var>n</var> + 1)/2 = <var class="r">Θ</var>(<var>n</var>)</span></div></div>
+<h4>Insertion sort</h4>
+<p>Assume distinct elements and that all n! permutations are equally likely. Inserting A[i] has i equally likely positions; averaging the comparisons over them gives i/2 + 1/2 − 1/i. Summing over i from 2 to n:</p>
+<div class="rule"><div class="eq"><span>≈ <var>n</var>²/4 + 3<var>n</var>/4 − ln <var>n</var> = <var class="r">Θ</var>(<var>n</var>²)</span></div></div>
+<p>That is roughly half the worst case, but still quadratic.</p>
+</sec>
+<sec id="amortized" t="Amortized analysis">
+<p>Sometimes we can't get an exact Θ bound and have to settle for O, which can be pessimistic. If an operation is repeated many times and is usually fast but occasionally very slow, <g k="g-amortized">amortized analysis</g> is the right tool: average its cost over the whole execution.</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Average-case</th><th>Amortized</th></tr></thead><tbody>
+<tr><td>Averages over</td><td>all inputs of the same size</td><td>the operations within one run</td></tr>
+<tr><td>Needs a distribution?</td><td>yes</td><td>no</td></tr>
+<tr><td>Guarantee</td><td>expected cost</td><td>average cost in the worst case</td></tr>
+</tbody></table></div>
+<h4>Example 1: list with deletions</h4>
+<p>Process n positive integers. Append each x to a list; if x is even, delete all the odd elements right before it. One while loop can delete up to n − 1 elements, so the naive bound is O(n) per step and O(n²) total.</p>
+<p><b>Amortized:</b> there are exactly n insertions, and each element is deleted at most once, so there are between 0 and n − 1 deletions. The total is between n and 2n − 1 operations: <b>Θ(n)</b>. The while loop costs O(1) amortized.</p>
+<h4>Example 2: doubling array</h4>
+<p>Elements arrive in a stream. Start with an array of size 1; whenever it fills up, allocate one of double the size and copy everything over. For n = 2<sup>k</sup>, each element is moved O(log n) times, a loose bound of O(n log n).</p>
+<p><b>Amortized:</b> every entry of every new array is assigned exactly once, so the total assignments equal the sum of all array sizes: Σ 2<sup>j</sup> = 2<sup>k+1</sup> − 1 = 2n − 1 = <b>Θ(n)</b>. Each element costs Θ(1) amortized.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Confusing amortized with average-case.</b> Amortized needs no probability: it is a worst-case guarantee on the average per operation.</p></div><div><p><b>Multiplying the worst single step by n.</b> In the deletion example that gives O(n²), but each element can only be deleted once.</p></div><div><p><b>Claiming Θ for the worst case from a few slow inputs.</b> You need a slow input for every large n.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">average</span><p>Linear search on n = 9 distinct elements, x equally likely anywhere and always present. What is the average number of comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p>(n + 1)/2 = 10/2.</p><p class="final">5</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">amortized</span><p>A stack supports push and multipop(k), which pops up to k items. Starting empty, n operations are performed. Bound the total work.</p>
+<details><summary>Answer</summary><div class="ans"><p>Each item is popped at most once after it was pushed, and there are at most n pushes. So all pops together cost at most n, plus n for the operations themselves.</p><p class="final">O(n) total: O(1) amortized per operation</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">worst case</span><p>Explain why the "binary search on odd n, linear search on even n" procedure is not Θ(n) in the worst case.</p>
+<details><summary>Answer</summary><div class="ans"><p>For every odd n, even the worst input only costs O(log n). So it is not true that for all large n some input takes Ω(n).</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Average-case insertion sort makes about…","o":["n²/2 comparisons","n²/4 comparisons","n log n comparisons"],"a":1,"w":"About n²/4 + 3n/4 − ln n: half the worst case."},{"q":"Amortized analysis averages over…","o":["all inputs of size n","the operations of one run","random choices"],"a":1,"w":"It needs no input distribution."},{"q":"Total assignments of the doubling array for n = 2ᵏ:","o":["n log n","2n − 1","n²"],"a":1,"w":"Sum of array sizes 1 + 2 + … + n = 2n − 1."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.12 Worst-case and average-case analyses, §1.13 Amortized analysis.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Algorithms cheat sheet · Algo.guide</title>
+<style>
+@font-face{font-family:Archivo;src:url(FONTDIR/archivo/files/archivo-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Archivo;src:url(FONTDIR/archivo/files/archivo-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Archivo;src:url(FONTDIR/archivo/files/archivo-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Plex;src:url(FONTDIR/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(FONTDIR/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@page{size:A4;margin:11mm 10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font:7.9pt/1.36 Archivo,Inter,"DejaVu Sans",sans-serif;color:#111214}
+:root{--a:#1d3fb0;--soft:#3b3b41;--mid:#6c6c73;--hair:#d9d8d4}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111214;padding-bottom:3px;margin-bottom:6px}
+header b{font:800 15pt Archivo,sans-serif;letter-spacing:-.02em}header b em{font-style:normal;color:var(--a)}
+header span{font:400 7pt Plex,monospace;color:var(--mid)}
+.cols{column-count:2;column-gap:7mm}
+h2{font:800 9.6pt Archivo,sans-serif;margin:7px 0 3px;padding:2px 0;border-bottom:1px solid var(--a);color:var(--a);break-after:avoid}
+h2 .n{font:500 6.8pt Plex,monospace;margin-right:5px}
+h3{font-size:8.2pt;margin:5px 0 1px;break-after:avoid}
+p{margin:2px 0}
+ul,ol{margin:2px 0;padding-left:12px}li{margin:1px 0}
+table{width:100%;border-collapse:collapse;margin:3px 0;break-inside:avoid;font-size:7.4pt}
+th,td{border-bottom:1px solid var(--hair);padding:1.6px 3px;text-align:left;vertical-align:top}
+th{font:500 6.6pt Plex,monospace;color:var(--mid);border-bottom:1px solid #111214}
+.box{border:1px solid var(--hair);border-left:2.5px solid var(--a);padding:3px 6px;margin:4px 0;break-inside:avoid;background:#f7f6f3}
+code,.m{font:400 7.2pt Plex,"DejaVu Sans Mono",monospace}
+.k{color:var(--a);font-weight:600}
+footer{position:fixed;bottom:-8mm;left:0;right:0;font:400 6.4pt Plex,monospace;color:var(--mid);text-align:center}
+</style></head><body>
+<header><b>Algo<em>.</em>guide · algorithms cheat sheet</b><span>ICS 553 · KFUPM · Dr. Sultan Almuhammadi · prepared by Ahmed Abu Alrob</span></header>
+<footer>Algo.guide · every topic in full, with step-by-step labs and practice: see the website · Notes PDF for the full course notes</footer>
+<div class="cols">
+
+<h2><span class="n">PART 1</span>Foundations and analysis</h2>
+<p><b>Algorithm:</b> finite steps; definiteness, effectiveness, ≥ 1 output (≥ 0 inputs), finiteness. <b>Input size:</b> entries; |V|, |E|; <b>bits</b> for numbers (k = ⌈log(n+1)⌉), so O(√n) primality = O(2<sup>k/2</sup>).</p>
+<table><tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td>f = O(g)</td><td>f ≤ c·g for n ≥ n₀ (≤)</td></tr><tr><td>f = Ω(g)</td><td>f ≥ c·g (≥); f = Ω(g) ⇔ g = O(f)</td></tr><tr><td>f = Θ(g)</td><td>c₁g ≤ f ≤ c₂g ⇔ O and Ω (=)</td></tr><tr><td>f = o(g)</td><td>f &lt; c·g for <b>every</b> c (&lt;); lim f/g = 0</td></tr></table>
+<p><b>Limit test</b> L = lim f/g: L ≠ ∞ → O; L ≠ 0 → Ω; 0 &lt; L &lt; ∞ → Θ.</p>
+<p class="m">1 ≺ log log n ≺ log n ≺ √n ≺ n^¾ ≺ n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n! ≺ 2^(n²)</p>
+<p><b>Space</b> = extra cells only; S(n) = O(T(n)). <b>Optimal:</b> matches the problem's lower bound; comparison sort is Ω(n log n).</p>
+<p><b>Sums:</b> Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi<sup>c</sup> = Θ(n<sup>c+1</sup>); Σ<sub>0..k</sub>2<sup>i</sup> = 2<sup>k+1</sup>−1. Geometric: ratio &gt; 1 → Θ(last), &lt; 1 → Θ(first).</p>
+<p><b>Loops:</b> count1 Θ(n<sup>1.5</sup>) · count2 Σ⌊n/i⌋ = Θ(n log n) · count3/count4 (doubling/halving) Θ(n) · count5 (j ← j²) Θ(n log log n).</p>
+<p><b>Basic operation:</b> highest-frequency elementary op. Merge: 2n assignments. Binary-search insertion sort is still O(n²) (shifts).</p>
+<p><b>Cases:</b> worst Θ needs a slow input for <b>every</b> large n. Avg linear search (n+1)/2; avg insertion ≈ n²/4. <b>Amortized</b> = average per op over one run, no distribution: deletions list Θ(n), doubling array 2n−1.</p>
+<div class="box"><b>Master theorem</b> T(n) = aT(n/b) + Θ(n<sup>k</sup>log<sup>p</sup>n), c = log<sub>b</sub>a<br>c &gt; k: Θ(n<sup>c</sup>) · c = k: p &gt; −1 Θ(n<sup>k</sup>log<sup>p+1</sup>n), p = −1 Θ(n<sup>k</sup>log log n), p &lt; −1 Θ(n<sup>k</sup>) · c &lt; k: p ≥ 0 Θ(n<sup>k</sup>log<sup>p</sup>n), p &lt; 0 Θ(n<sup>k</sup>). Not for T(n−1): expand.</div>
+<p>2T(n/2)+n → n log n · T(n/2)+1 → log n · 4T(n/2)+n → n² · 2T(n/2)+n² → n² · 9T(n/3)+3n² → n² log n · T(n−1)+n → n².</p>
+
+<h2><span class="n">PART 2</span>Searching and sorting</h2>
+<table><tr><th>Algorithm</th><th>Best</th><th>Avg</th><th>Worst</th><th>Space</th></tr>
+<tr><td>Linear search 1.1</td><td>1</td><td>n</td><td>n</td><td>1</td></tr>
+<tr><td>Binary search 1.2</td><td>1</td><td>log n</td><td>log n</td><td>1</td></tr>
+<tr><td>Selection 1.4</td><td>n²</td><td>n²</td><td>n²</td><td>1</td></tr>
+<tr><td>Insertion 1.5</td><td>n</td><td>n²</td><td>n²</td><td>1</td></tr>
+<tr><td>Bubble 1.17</td><td>n</td><td>n²</td><td>n²</td><td>1</td></tr>
+<tr><td>Bottom-up merge 1.6</td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td></tr>
+<tr><td>Quicksort 5.6</td><td>n log n</td><td>n log n</td><td>n²</td><td>O(n) stack</td></tr>
+<tr><td>Heap sort</td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td></tr>
+<tr><td>Radix 4.5</td><td>kn</td><td>kn</td><td>kn</td><td>n</td></tr></table>
+<ul><li>Binary search ≤ ⌊log n⌋ + 1 comparisons (decision tree depends only on n; Thm 1.1).</li><li>Merge: comparisons min(n₁,n₂)…n−1; exactly 2n assignments. Bottom-up: (n log n)/2 … n log n − n + 1 comparisons; 2n log n assignments.</li><li>Selection: always n(n−1)/2 comparisons, ≤ n−1 interchanges. Insertion: n−1 … n(n−1)/2; assignments = comparisons + n − 1.</li><li>Split: pivot A[low], exactly n−1 comparisons. Quicksort worst T(n−1)+(n−1) = n(n−1)/2 (sorted input); avg C(n) = (n−1) + (2/n)ΣC(i) ≈ 2n ln n.</li><li>Radix: LSD first, 10 lists, k passes; not comparison-based.</li></ul>
+
+<h2><span class="n">PART 3</span>Hardness</h2>
+<p><b>Degree:</b> loop counts 2; Σdeg = 2|E|; directed Σin = Σout = |E|. <b>Isomorphic:</b> bijection θ keeping edges. <b>χ(G) ≥ largest clique</b> (lower bound only).</p>
+<p><b>Decision → optimization:</b> binary search on k: O(n<sup>c</sup>) → O(n<sup>c</sup> log n). <b>Tractable:</b> O(n<sup>k</sup>) in input size. <b>P:</b> deterministic poly; closed under complement. <b>NP:</b> guess + verify in poly time (a witness). k-Coloring ∈ NP: check every edge.</p>
+<p><b>A ∝ B:</b> poly conversion, yes ⇔ yes; B at least as hard; transitive. <b>NP-hard:</b> every NP problem reduces to it. <b>NP-complete</b> = NP ∩ NP-hard (Cook: SAT). NP-hard need not be in NP (chess). <b>NPI</b> = NP \ (P ∪ NPC) = (NP ∩ Co-NP) \ P, exists only if P ≠ NP.</p>
+<p><b>Co-NP:</b> complements of NP; short witness for No. UNSAT, TAUT Co-NP-complete. π NPC ⇔ π̄ Co-NPC; π, π̄ both NPC ⇒ NP = Co-NP.</p>
+<table><tr><th>Reduction</th><th>k</th><th>Construction</th></tr>
+<tr><td>Circuit-SAT → SAT</td><td>–</td><td>var per wire; AND/OR 3 clauses, NOT 2; add (out)</td></tr>
+<tr><td>SAT → 3SAT</td><td>–</td><td>2 lits: ±z; 1 lit: ±y ±z (4); n &gt; 3: chain n−2 clauses, n−3 new vars</td></tr>
+<tr><td>HC → TSP</td><td>|V|</td><td>complete G′; weight 1 if edge, n (or 2) if not</td></tr>
+<tr><td>SAT → Clique</td><td>m</td><td>vertex per literal; join if different clauses and not complements</td></tr>
+<tr><td>VC ↔ IS</td><td>|V|−k</td><td>same graph; S independent ⇔ V−S cover</td></tr>
+<tr><td>Clique → IS</td><td>k</td><td>complement graph</td></tr>
+<tr><td>SAT → VC</td><td>n + Σ(|c|−1)</td><td>edge xᵢ–¬xᵢ; clique per clause; join to literal</td></tr>
+<tr><td>3SAT → VC</td><td>n + 2m</td><td>triangles; 2n+3m vertices, n+6m edges</td></tr>
+<tr><td>HC → Dir. HC</td><td>–</td><td>each edge → two arcs</td></tr>
+<tr><td>3SAT → 3Color</td><td>3</td><td>palette T F B; xᵢ–¬xᵢ–B; two OR gadgets per clause; r₂ joined to F, B</td></tr></table>
+<div class="box"><b>Proof template:</b> 1 goal · 2 B ∈ NP (witness + verifier + bound) · 3 construction f(x) · 4 k from x only · 5 poly time · 6 (⇒) x yes ⇒ f(x) yes · 7 (⇐) <b>any</b> solution of f(x) ⇒ x yes · 8 conclude. Reduce <b>known → new</b>.</div>
+<p>More NPC: 3-Coloring (2-Coloring ∈ P), 3D matching, Ham. path, Partition, Knapsack (DP Θ(nC) pseudo-poly), Bin packing, Subset sum, ETSP.</p>
+
+<h2><span class="n">PART 4</span>Approximation</h2>
+<p><b>Difference bound</b> |A − Opt| ≤ k (XPColor: k = 1; impossible for knapsack unless P = NP: scale values by k+1). <b>Ratio</b> min A/Opt, max Opt/A, ≥ 1.</p>
+<table><tr><th>Algorithm</th><th>Bound</th><th>Time</th></tr>
+<tr><td>Bin packing Opt</td><td>≥ ⌈Σsᵢ⌉</td><td></td></tr>
+<tr><td>First Fit</td><td>&lt; 2·Opt; ≤ 1.7·Opt + 2</td><td>O(n²)</td></tr>
+<tr><td>FFD (sort ↓, FF)</td><td>≤ (11/9)·Opt + 4</td><td>O(n²)</td></tr>
+<tr><td>Best Fit / BFD</td><td>17/10 / 11/9</td><td></td></tr>
+<tr><td>Greedy VC (one end)</td><td>unbounded (star)</td><td></td></tr>
+<tr><td>XVC (both ends)</td><td>R = 2</td><td></td></tr>
+<tr><td>XETSP (MST ×2, Euler, shortcut)</td><td>R &lt; 2</td><td>Kruskal O(m log n), Prim Θ(n²)</td></tr>
+<tr><td>Knapsack DP</td><td>exact</td><td>Θ(nC), space Θ(C)</td></tr>
+<tr><td>Fractional greedy vᵢ/sᵢ</td><td>exact</td><td>Θ(n log n)</td></tr>
+<tr><td>XKS: max(greedy, v<sub>max</sub>)</td><td>R ≤ 2</td><td>Θ(n log n)</td></tr>
+<tr><td>Knapsack PAS, ε = 1/k</td><td>1 + ε</td><td>O(k·n<sup>k+1</sup>)</td></tr>
+<tr><td>Subset sum FPAS</td><td>1 + ε</td><td>Θ(n²/ε)</td></tr></table>
+<p><b>FF &lt; 2·Opt:</b> no two bins half empty. <b>XVC:</b> chosen edges disjoint, each forces one optimal vertex. <b>XETSP:</b> |T| &lt; |t*| (drop an edge of t*), |t| ≤ 2|T| by triangle inequality. <b>XKS:</b> Opt ≤ Frac ≤ G + v<sub>k</sub> ≤ 2·max(G, v<sub>max</sub>).</p>
+<p><b>DP:</b> V[i,j] = V[i−1,j] if j &lt; sᵢ, else max(V[i−1,j], V[i−1,j−sᵢ]+vᵢ). Example C = 9 → 12.</p>
+<p><b>PAS:</b> poly in n per ε. <b>FPAS:</b> poly in n and 1/ε. <b>Asymptotic ratio:</b> large Opt only; FF R∞ = 1.7.</p>
+
+<h2><span class="n">PART 5</span>Randomization</h2>
+<p><b>Las Vegas:</b> always correct or no answer. <b>Monte Carlo:</b> always answers, rarely wrong. <b>Expected time</b> averages the algorithm's coins for a fixed input (vs average over inputs).</p>
+<ul><li>Above median: max of k samples; success 1 − 1/2<sup>k</sup>; k = log n → 1 − 1/n in Θ(log n).</li><li>Randomized quicksort: expected Θ(n log n); worst Θ(n²) but no bad input.</li><li>Fingerprint I<sub>p</sub>(x) = I(x) mod p; O(log p) bits; equal fingerprints may be a <b>false match</b>.</li><li>Pattern matching: I<sub>p</sub>(X(j+1)) = 2I<sub>p</sub>(X(j)) − 2<sup>m</sup>x<sub>j</sub> + x<sub>j+m</sub> mod p, O(1) per step; O(n + m). Brute force O(nm).</li><li>QuickSelect: random pivot, A₁ &lt; x, A₂ = x, A₃ &gt; x, recurse one side; expected Θ(n) (4n), worst Θ(n²).</li><li>FLT: p prime ⇒ a<sup>p−1</sup> ≡ 1 (mod p). 2<sup>1663</sup> mod 11 = 8.</li><li>ModExp: repeated squaring, Θ(log m) mults, Θ(log³ n). 3<sup>19</sup> mod 11 = 4.</li><li>Pseudoprime base b: composite with b<sup>n−1</sup> ≡ 1 (341, base 2). Carmichael: all coprime bases (561 = 3·11·17).</li><li>Prime-Test: composite is certain; correct ≥ 1/2 if not Carmichael; k runs → (1/2)<sup>k</sup>.</li></ul>
+
+<h2><span class="n">PART 6</span>Flow and matching</h2>
+<p><b>Flow:</b> skew symmetry, capacity, conservation; |f| = f(s, V). <b>Cut</b> {S, T}: c(S,T) counts S→T only; f(S,T) counts T→S negative. <b>|f| = f(S,T) ≤ c(S,T)</b> for every cut.</p>
+<p><b>Residual</b> r(u,v) = c − f; undo edge v→u = f; |E<sub>f</sub>| ≤ 2|E|. Augmenting path: s→t in R; B-cap = min r. Lemma 1: f + f′ has value |f|+|f′|; Lemma 2: max flow in R = |f*| − |f|.</p>
+<div class="box"><b>Max-flow min-cut:</b> c(S,T) = |f| ⇔ f max ⇔ no augmenting path. Reachable-from-s set gives the min cut.</div>
+<table><tr><th>Algorithm</th><th>Rule</th><th>Time</th></tr>
+<tr><td>Ford–Fulkerson 15.1</td><td>any path; integer caps</td><td>O(m·|f*|) (500/1: 1000 steps)</td></tr>
+<tr><td>MCA</td><td>widest bottleneck (Dijkstra O(n²))</td><td>O(m·n²·log C*), ≤ O(m log C*) steps</td></tr>
+<tr><td>MPLA</td><td>shortest path, level graphs</td><td>O(n·m²)</td></tr>
+<tr><td>Dinic's</td><td>blocking flow per level graph</td><td>O(m·n²)</td></tr>
+<tr><td>MPM</td><td></td><td>O(n³)</td></tr></table>
+<p><b>Level graph:</b> edges with Level(v) = Level(u)+1. <b>Blocking flow:</b> every s–t path has a saturated edge.</p>
+<p><b>Matching:</b> no shared vertex; free vertex; perfect = all matched. Augmenting path: alternating, free ends, |p| odd, ⌊|p|/2⌋ matched. <b>|M ⊕ p| = |M| + 1.</b> M max ⇔ no augmenting path.</p>
+<table><tr><th>Algorithm</th><th>Graph</th><th>Time</th></tr>
+<tr><td>BIMATCH1 (flow, caps 1, |M| = |f|)</td><td>bipartite</td><td>O(n³) with MPM</td></tr>
+<tr><td>BIMATCH2 (Hungarian trees, BFS; augment or remove T)</td><td>bipartite</td><td>O(n·m) = O(n³)</td></tr>
+<tr><td>BIMATCH3 Hopcroft–Karp</td><td>bipartite</td><td>O(n<sup>2.5</sup>)</td></tr>
+<tr><td>GMatching</td><td>general</td><td>O(n·m) = O(n³)</td></tr></table>
+<p><b>Apt:</b> root free r ∈ X (outer) → neighbours y (inner) → mates (outer) … until free y (augment) or blocked with matched leaves (<b>Hungarian tree</b>, remove).</p>
+</div>
+</body></html>

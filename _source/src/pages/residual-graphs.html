@@ -1,0 +1,67 @@
+<!--meta {"ghost":"r(u,v)","lede":"A map of everything you can still change about a flow: how much <b>room is left</b> on each edge, and how much flow you could <b>send back</b>. A path from s to t on this map means the flow is not maximum yet.","meta":["Lecture 16 Nov 2026","Ford–Fulkerson, 1956"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 9½"><p>Before pushing more loot, the Fox draws a map of what is still possible: how much room each tunnel has left, and which loads could be sent back. That map is the residual graph.</p></story>
+<ul class="why"><li><span>Every max-flow algorithm in this course (Ford–Fulkerson, MCA, MPLA, Dinic, MPM) works on the residual graph, not on G.</span></li><li><span>It is how a flow <b>corrects its own mistakes</b>: undo edges let a later path cancel flow sent earlier.</span></li><li><span>It gives the stopping rule: no s–t path in R means the flow is maximum.</span></li></ul>
+</sec>
+<sec id="residual-capacity" t="Residual capacity">
+<div class="rule"><div class="eq"><span><var class="r">r</var>(<var>u</var>, <var>v</var>) = <var>c</var>(<var>u</var>, <var>v</var>) − <var>f</var>(<var>u</var>, <var>v</var>)</span></div>
+<div class="terms"><div><var>c(u, v)</var>the capacity of u → v</div><div><var>f(u, v)</var>the flow on u → v now</div><div><var>r(u, v)</var>the room left on u → v</div></div></div>
+<p>The <g k="g-residual-capacity">residual capacity</g> is the room left on an edge. Example from the notes: an edge with capacity 5 and flow 2 has r = 5 − 2 = <b>3</b> left.</p>
+<p><b>What if there is no edge u → v?</b> Then c(u, v) = 0, and by <g k="g-skew-symmetry">skew symmetry</g>:</p>
+<div class="rule"><div class="eq"><span><var class="r">r</var>(<var>u</var>, <var>v</var>) = 0 − <var>f</var>(<var>u</var>, <var>v</var>) = −(−<var>f</var>(<var>v</var>, <var>u</var>)) = <var>f</var>(<var>v</var>, <var>u</var>)</span></div></div>
+<p>So if 2 units flow from v to u, there are 2 units of room "backward" from u to v. This is the <g k="g-undo-edge">undo edge</g>: sending flow back cancels flow that was already sent.</p>
+</sec>
+<sec id="the-residual-graph" t="The residual graph">
+<div class="defn"><span class="mono">Definition</span><p>The <g k="g-residual-graph">residual graph</g> for a flow f is <b>R = (V, E<sub>f</sub>)</b>, where <b>E<sub>f</sub> = {(u, v) | r(u, v) &gt; 0}</b>: every pair with room left, forward or backward.</p></div>
+<p>So <b>|E<sub>f</sub>| ≤ 2·|E|</b>. Each edge of G gives at most two edges in R: its leftover room (c − f) and its undo edge (f). An edge u → v with capacity 5 and flow 2 becomes u → v = 3 and v → u = 2.</p>
+<p><b>How to build R.</b> For every edge u → v of G, draw u → v with c − f if that is more than 0, and draw v → u with f if that is more than 0. A <g k="g-saturated-edge">saturated edge</g> keeps only its undo edge.</p>
+<h4>Example from the notes</h4>
+<p>The same network as in the MCA notes, with a flow of <b>|f| = 7</b> (2 + 5 out of s, and 2 + 5 into t).</p>
+<div class="figs">
+<figure><div data-widget="flowfig" data-mode="g" data-aria="Network G with a flow of 7" data-net='{"w": 660, "h": 290, "s": "s", "t": "t", "nodes": {"s": {"x": 50, "y": 145}, "a": {"x": 210, "y": 55}, "b": {"x": 210, "y": 235}, "c": {"x": 450, "y": 55}, "d": {"x": 450, "y": 235}, "t": {"x": 610, "y": 145}}, "edges": [["s", "a", 6, 2], ["s", "b", 5, 5], ["b", "a", 5, 5], ["a", "c", 9, 7], ["c", "b", 9, 2], ["b", "d", 6, 2], ["c", "d", 3, 3], ["c", "t", 2, 2], ["d", "t", 8, 5]]}'></div><figcaption>G with the notes' flow. Labels are flow / capacity.</figcaption></figure>
+<figure><div data-widget="flowfig" data-mode="r" data-path="s,a,b,d,t" data-aria="Residual graph R for that flow" data-net='{"w": 660, "h": 290, "s": "s", "t": "t", "nodes": {"s": {"x": 50, "y": 145}, "a": {"x": 210, "y": 55}, "b": {"x": 210, "y": 235}, "c": {"x": 450, "y": 55}, "d": {"x": 450, "y": 235}, "t": {"x": 610, "y": 145}}, "edges": [["s", "a", 6, 2], ["s", "b", 5, 5], ["b", "a", 5, 5], ["a", "c", 9, 7], ["c", "b", 9, 2], ["b", "d", 6, 2], ["c", "d", 3, 3], ["c", "t", 2, 2], ["d", "t", 8, 5]]}'></div><figcaption>R for that flow. 14 edges, and 14 ≤ 2 · 9 = 18.</figcaption></figure>
+</div>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="residual" data-net='{"w": 660, "h": 290, "s": "s", "t": "t", "nodes": {"s": {"x": 50, "y": 145}, "a": {"x": 210, "y": 55}, "b": {"x": 210, "y": 235}, "c": {"x": 450, "y": 55}, "d": {"x": 450, "y": 235}, "t": {"x": 610, "y": 145}}, "edges": [["s", "a", 6, 2], ["s", "b", 5, 5], ["b", "a", 5, 5], ["a", "c", 9, 7], ["c", "b", 9, 2], ["b", "d", 6, 2], ["c", "d", 3, 3], ["c", "t", 2, 2], ["d", "t", 8, 5]]}'></div><p class="mono">Step through it: build R, find a path, push, and repeat until no path is left.</p>
+</sec>
+<sec id="two-lemmas" t="Notation and two lemmas" deep>
+<p><b>Notation.</b> (f + f′)(u, v) = f(u, v) + f′(u, v), and (f · f′)(u, v) = f(u, v) · f′(u, v).</p>
+<div class="thm"><span class="mono">Lemma 1</span><p>Let f be a flow on G, and f′ a flow on R for f. Then <b>f + f′ is a flow on G of value |f| + |f′|</b>.</p></div>
+<p class="view">In plain words: any extra flow you find in the leftover map can be added to the current flow.</p>
+<div class="thm"><span class="mono">Lemma 2</span><p>Let f be a flow on G and f* a max flow on G. Then the value of a max flow in R for f is <b>|f*| − |f|</b>.</p></div>
+<p class="view">In plain words: the leftover map can carry exactly the amount that is still missing.</p>
+</sec>
+<sec id="augmenting-paths" t="Augmenting paths">
+<div class="defn"><span class="mono">Definition</span><p>An <g k="g-augmenting-path">augmenting path</g> p is a directed path from s to t in R.</p></div>
+<ul><li><b><g k="g-bottleneck-capacity">Bottleneck capacity</g>:</b> B-cap(p) = the minimum residual capacity along p, the narrowest edge on the route.</li><li><b>Length:</b> |p| = the number of edges in p.</li></ul>
+<p><b>Example from the notes</b> (the highlighted path in R above): p = s, a, b, d, t, so <b>|p| = 4</b>. Its residual capacities are 4, 5, 4 and 3, so <b>B-cap(p) = 3</b>.</p>
+<p>The step a → b is an undo edge. It cancels 3 of the 5 units on b → a, so they can go b → d → t instead. Pushing 3 gives |f| = 7 + 3 = <b>10</b>, the max flow found in the MCA notes.</p>
+<div class="tip"><p><b>Pushing along p:</b> add B-cap(p) on every forward step, and <b>subtract</b> it from the original edge on every undo step.</p></div>
+</sec>
+<sec id="max-flow-min-cut" t="The max-flow min-cut theorem">
+<div class="thm"><span class="mono">Theorem</span><p>Let (G, s, t, c) be a <g k="g-network">network</g> with flow f, and let {S, T} be a <g k="g-cut">cut</g>. Then:</p><ol><li><b>c(S, T) = |f| iff f is a max flow in G.</b></li><li><b>f is a max flow in G iff there is no augmenting path for f.</b></li></ol></div>
+<div class="proof"><b>Proof of 1.</b> A flow can never be more than any cut's capacity: |f| ≤ c(A, B) for every cut {A, B}. So if one cut is exactly full, neither the flow nor the cut can be improved. {S, T} is then a <g k="g-min-cut">min cut</g>.</div>
+<p class="view">Careful reading: if f is max, then <b>some</b> cut has c(S, T) = |f|, not every cut. In the example, |f*| = 10 equals the cut T = {t}, whose two edges into t have capacity 2 + 8 = 10.</p>
+<div class="proof"><b>Proof of 2.</b><br><b>→ (max means no path):</b> if there were an augmenting path p, we could push B-cap(p) along p and add B-cap(p) to |f|. That increases the flow, so f was not max.<br><b>← (no path means max):</b> if there is no augmenting path, every path from s to t has a saturated edge, f(u, v) = c(u, v). The vertices reachable from s in R form a cut whose edges are all full, so by part 1, f is max.</div>
+<p>This theorem is why Ford–Fulkerson is correct: it stops exactly when no augmenting path is left, and at that moment the flow is maximum.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Leaving out the undo edges.</b> Without them, an algorithm can get stuck below the max flow, because it can never take back a bad early choice.</p></div><div><p><b>Drawing a saturated edge forward in R.</b> When f = c the room is 0, so only the undo edge v → u is drawn.</p></div><div><p><b>Adding flow on an undo step.</b> A step v → u on an undo edge means <b>subtracting</b> from f(u, v) in G.</p></div><div><p><b>Thinking every cut equals |f*|.</b> Only a minimum cut does. Other cuts have more capacity.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">residual edges</span><p>An edge u → v has capacity 7 and flow 4. Which edges does it give in R, and with what capacities?</p>
+<details><summary>Answer</summary><div class="ans"><p>Room left: u → v with 7 − 4 = 3. Undo edge: v → u with 4.</p><p class="final">u → v = 3 and v → u = 4</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">bottleneck</span><p>An augmenting path has residual capacities 6, 2, 9 and 4, and the current flow is |f| = 11. Give |p|, B-cap(p) and the new flow value.</p>
+<details><summary>Answer</summary><div class="ans"><p>|p| = 4 edges. B-cap(p) = min(6, 2, 9, 4) = 2. New |f| = 11 + 2 = 13.</p><p class="final">|p| = 4, B-cap = 2, |f| = 13</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">stopping rule</span><p>In the notes' example, after pushing 3 along s, a, b, d, t the flow is 10. Build the new R. Is there an augmenting path? Which vertices are reachable from s?</p>
+<details><summary>Answer</summary><div class="ans"><p>New flow: s→a 5/6, s→b 5/5, b→a 2/5, a→c 7/9, c→b 2/9, b→d 5/6, c→d 3/3, c→t 2/2, d→t 8/8. From s you can reach a (room 1), then c (room 2) and b (undo of b → a, 2), then d (room 1). Both edges into t are saturated, so t cannot be reached.</p><p class="final">No path. S = {s, a, b, c, d}, T = {t}, c(S, T) = 2 + 8 = 10 = |f|</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">theorem</span><p>A flow has value 12, and you find a cut with capacity 12. What can you conclude about the flow and the cut?</p>
+<details><summary>Answer</summary><div class="ans"><p>Every flow is at most every cut's capacity. This flow reaches this cut's capacity, so neither can be improved.</p><p class="final">f is a max flow and {S, T} is a min cut</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"An edge u → v has c = 5 and f = 5. What does it give in R?","o":["u → v with 5","only v → u with 5","nothing"],"a":1,"w":"It is saturated, so there is no room forward. Only the undo edge v → u = 5 is drawn."},{"q":"A graph G has 9 edges. At most how many edges can its residual graph have?","o":["9","18","81"],"a":1,"w":"Each edge gives at most two: room left and an undo edge. 2 · 9 = 18."},{"q":"There is no augmenting path for f. What follows?","o":["f is a max flow","f is zero","G has no cut"],"a":0,"w":"Part 2 of the max-flow min-cut theorem: no augmenting path iff f is maximum."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>ICS 553 lecture notes, Dr. Sultan Almuhammadi, KFUPM, lecture of 16 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, World Scientific (network flow chapter).</li><li>L. R. Ford and D. R. Fulkerson, "Maximal flow through a network", <i>Canadian Journal of Mathematics</i>, 1956.</li></ul>
+</sec>

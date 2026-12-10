@@ -1,0 +1,53 @@
+<!--meta {"ghost":"co","lede":"More NP-complete problems to recognize, then the mirror image of NP: in <b>Co-NP</b> a <b>No</b> answer has a short witness. UNSAT and TAUTOLOGY are Co-NP-complete, and the classes fit together in one picture.","meta":["Notes: Class Co-NP"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Recognizing a problem as NP-complete on sight saves time in exams and in practice.</span></li><li><span>Co-NP explains why "prove there is no solution" seems harder than "show a solution".</span></li></ul>
+</sec>
+<sec id="more-npc" t="More NP-complete problems">
+<div class="tbl-wrap"><table><thead><tr><th>Problem</th><th>Question</th><th>Note</th></tr></thead><tbody>
+<tr><td>3-SAT</td><td>Is a CNF formula with exactly 3 literals per clause satisfiable?</td><td></td></tr>
+<tr><td>3-Coloring</td><td>Can G be colored with 3 colors?</td><td>a special case of Coloring; 2-Coloring is in P (no odd cycle)</td></tr>
+<tr><td>3D matching</td><td>Given disjoint X, Y, Z of size k and a set W of triples, is there M ⊆ W of size k where no two triples agree in any coordinate?</td><td>the 2D version is bipartite perfect matching, in P</td></tr>
+<tr><td>Hamiltonian path</td><td>Does G have a simple open path through every vertex once?</td><td></td></tr>
+<tr><td>Partition</td><td>Can n integers be split into two subsets with equal sums?</td><td>covered later</td></tr>
+<tr><td>Knapsack</td><td>Given sizes, values, capacity C and k, do some items fit in C with value ≥ k?</td><td>DP is Θ(nC): polynomial in the value of C, exponential in its size (log C bits), so not in P</td></tr>
+<tr><td>Bin packing</td><td>Do n items with given sizes fit into at most k bins of capacity C?</td><td>covered later</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="3sat-to-3color" t="3SAT ∝ 3Color (homework)">
+<redcard id="red-3col"/>
+</sec>
+<sec id="co-np" t="Complements and Co-NP">
+<p>The <g k="g-complement-problem">complement</g> of a decision problem π, written Co-π, is the same question with the answer flipped. <g k="g-unsat">UNSAT</g> asks whether f has <b>no</b> satisfying assignment; <g k="g-tautology">TAUTOLOGY</g> asks whether f is true under <b>every</b> assignment, such as f = (x ∧ y) ∨ (¬x ∧ y) ∨ (x ∧ ¬y) ∨ (¬x ∧ ¬y), whose four terms cover every combination.</p>
+<p>Neither is known to be in NP, because there is no known short witness. One satisfying assignment proves a SAT Yes, but proving that no assignment works seems to need all 2ⁿ of them.</p>
+<div class="defn"><span class="mono">Definition</span><p><g k="g-co-np">Co-NP</g> is the class of problems whose complements are in NP. π is <b>Co-NP-complete</b> if π ∈ Co-NP and every π′ in Co-NP reduces to π in polynomial time.</p></div>
+<p>UNSAT is in Co-NP (its complement SAT is in NP), and so is the complement of TSP. <b>Remember:</b> in NP a <b>Yes</b> answer has a short witness; in Co-NP a <b>No</b> answer does. For UNSAT, a satisfying assignment is the short proof that the answer is No.</p>
+</sec>
+<sec id="theorems" t="Four theorems">
+<div class="thm"><span class="mono">Theorem 1</span><p>π is NP-complete iff its complement is Co-NP-complete. The same reductions work with the answers flipped. Since SAT is NP-complete, <b>UNSAT is Co-NP-complete</b>.</p></div>
+<div class="thm"><span class="mono">Theorem 2</span><p>f is unsatisfiable iff ¬f is a tautology. If no assignment makes f true, every assignment makes ¬f true. So UNSAT reduces to TAUT by negating the formula, and since TAUT ∈ Co-NP, <b>TAUT is Co-NP-complete</b>.</p></div>
+<div class="thm"><span class="mono">Theorem 3</span><p>TAUT ∈ P iff Co-NP = P, and TAUT ∈ NP iff Co-NP = NP. Because TAUT is Co-NP-complete, an easy algorithm for it gives one for every Co-NP problem.</p></div>
+<div class="thm"><span class="mono">Theorem 4</span><p>If π and its complement π̄ are both NP-complete, then NP = Co-NP.</p></div>
+<div class="proof"><b>Proof of 4.</b> Take any L in NP. Reduce L to π; the same reduction sends L̄ to π̄. Since π̄ ∈ NP, L̄ ∈ NP, so L ∈ Co-NP. That shows NP ⊆ Co-NP; taking complements gives the other direction.</div>
+</sec>
+<sec id="class-picture" t="The class picture">
+<p>A problem is <g k="g-npi">NPI</g> if it is in NP but neither in P nor NP-complete: π ∈ NP \ (P ∪ NPC). The notes add that NPI is closed under complementation, so <b>NPI = (NP ∩ Co-NP) \ P</b>: the part of the overlap that lies outside P.</p>
+<figure><div data-widget="fig" data-fig="rel"></div><figcaption>P sits inside both NP and Co-NP. NPC lies in NP only, Co-NPC in Co-NP only. The overlap holds P plus NPI.</figcaption></figure>
+<p><b>Four possible worlds.</b> (a) P = NP = Co-NP; (b) P ≠ NP but NP = Co-NP; (c) NP ≠ Co-NP and P = NP ∩ Co-NP; (d) NP ≠ Co-NP and P ≠ NP ∩ Co-NP. Most researchers believe NP ≠ Co-NP, which would rule out (a) and (b), but this is unproven. In (c) and (d) one more fact is needed: a problem in NP ∩ Co-NP that is not in P cannot be NP-complete (that would give NP = Co-NP), so it must be NPI.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Treating Co-NP as the complement of NP.</b> It is the class of complements of NP problems; P is in both.</p></div><div><p><b>Calling Knapsack polynomial because of the Θ(nC) DP.</b> C takes only log C bits, so Θ(nC) is exponential in the input size.</p></div><div><p><b>Mixing up the witnesses.</b> NP: short proof of Yes. Co-NP: short proof of No.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">Co-NP</span><p>Is "Is G not Hamiltonian?" in NP, in Co-NP, or both (as far as we know)?</p>
+<details><summary>Answer</summary><div class="ans"><p>Its complement, HC, is in NP, so it is in Co-NP. No short witness for "no Hamiltonian cycle" is known.</p><p class="final">Co-NP (not known to be in NP)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">TAUT</span><p>Show that ¬f is a tautology when f = (x) ∧ (¬x).</p>
+<details><summary>Answer</summary><div class="ans"><p>f is unsatisfiable (x and ¬x cannot both be true), so by Theorem 2, ¬f = ¬x ∨ x is true under every assignment.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">3Color</span><p>In 3SAT ∝ 3Color, why must every literal vertex get color T or F?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each literal vertex is joined to B, so it cannot have color B.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"UNSAT is…","o":["NP-complete","Co-NP-complete","in P"],"a":1,"w":"Its complement SAT is NP-complete."},{"q":"If π and π̄ are both NP-complete, then…","o":["P = NP","NP = Co-NP","π is in P"],"a":1,"w":"Theorem 4."},{"q":"NPI equals…","o":["NP \\ P","(NP ∩ Co-NP) \\ P","Co-NP \\ NP"],"a":1,"w":"As stated in the notes."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Class Co-NP, more NP-complete problems, NPI.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): reduction 9 (3SAT → 3Color).</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 10.</li></ul>
+</sec>

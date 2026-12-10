@@ -1,0 +1,54 @@
+<!--meta {"ghost":"A","lede":"A finite list of clear steps that turns an input into an output in finite time. Before we can analyse an algorithm, we also need to agree on <b>how big its input is</b>.","meta":["Notes §1, §1.14"],"diff":1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Everything in this course is about algorithms: designing them, measuring them and proving things about them.</span></li><li><span>The four properties tell you when a recipe really is an algorithm.</span></li><li><span>The input size decides whether an algorithm counts as fast. Getting it wrong can turn an exponential algorithm into one that looks polynomial.</span></li></ul>
+</sec>
+<sec id="definition" t="Definition">
+<div class="defn"><span class="mono">Definition</span><p>An <g k="g-algorithm">algorithm</g> is a finite amount of steps, each of which may need one or more operations. Carried out on a set of inputs, it produces one or more outputs in a finite amount of time.</p></div>
+<h4>The properties of an algorithm</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Property</th><th>What it means</th></tr></thead><tbody>
+<tr><td><b><g k="g-definiteness">Definiteness</g></b></td><td>It must be clear what should be done at each step.</td></tr>
+<tr><td><b><g k="g-effectiveness">Effectiveness</g></b></td><td>Each step can, at least in principle, be carried out by a person with pencil and paper in a finite amount of time. Example: integer arithmetic.</td></tr>
+<tr><td><b>Input and output</b></td><td>It produces one or more outputs, and has zero or more inputs supplied from outside.</td></tr>
+<tr><td><b><g k="g-finiteness">Finiteness</g></b></td><td>It terminates after a finite number of operations.</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Zero inputs is allowed, zero outputs is not.</b> An algorithm that prints the first 100 primes has no input but still produces output.</p></div>
+</sec>
+<sec id="instance-and-input-size" t="Instance and input size">
+<p>An <g k="g-instance">instance</g> of a problem is the same thing as the input to an algorithm that solves it. An array of n integers is an instance of the sorting problem, and it is also the input to insertion sort.</p>
+<p>The <g k="g-input-size">input size</g> is not a precise measure. It follows convention and depends on the problem:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Problem area</th><th>Input size</th></tr></thead><tbody>
+<tr><td>Sorting and searching</td><td>the number of entries</td></tr>
+<tr><td>Graphs</td><td>the number of vertices and/or edges</td></tr>
+<tr><td>Computational geometry</td><td>the number of points, vertices, edges, segments or polygons</td></tr>
+<tr><td>Matrices</td><td>the dimensions of the matrices</td></tr>
+<tr><td>Number theory and cryptography</td><td>the number of <b>bits</b> of the input</td></tr>
+</tbody></table></div>
+<p><b>Matrices.</b> Adding two n × n matrices takes n² additions. That sounds quadratic, but the input already has n² entries, so it is <b>linear in the input size</b>.</p>
+</sec>
+<sec id="number-problems" t="Number problems: count the bits">
+<p>For a number n, the input size is its number of bits, <b>k = ⌈log(n + 1)⌉</b>. So n ≈ 2<sup>k</sup>.</p>
+<div class="rule"><div class="eq"><span><var>O</var>(√<var>n</var>) = <var>O</var>(2<sup><var>k</var>/2</sup>)</span></div><div class="terms"><div><var>n</var>the number itself</div><div><var>k</var>its number of bits</div></div></div>
+<p><b>Brute-force primality testing</b> tries every divisor up to √n, so it takes O(√n) steps. That looks fast. But in terms of the real input size k, it is O(2<sup>k/2</sup>): an <b>exponential</b> algorithm.</p>
+<h4>The same work, two input sizes</h4>
+<p>Two algorithms both sum the numbers 1 to n with exactly the same elementary operations:</p>
+<div class="two"><div class="algo"><div class="algo-h"><span class="mono">first</span>input is an array</div><ol class="code"><li>Input: A[1..n] with A[j] = j</li><li>sum ← 0</li><li>for j ← 1 to n</li><li>    sum ← sum + A[j]</li><li>end for</li></ol></div>
+<div class="algo"><div class="algo-h"><span class="mono">second</span>input is one number</div><ol class="code"><li>Input: a positive integer n</li><li>sum ← 0</li><li>for j ← 1 to n</li><li>    sum ← sum + j</li><li>end for</li></ol></div></div>
+<p><b>first</b> has input size n, so it runs in Θ(n): linear. <b>second</b> has input size k bits, so its time is Θ(n) = Θ(2<sup>k</sup>): exponential. The difference comes only from how we measure the input.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Using the value of a number as its size.</b> For number problems the size is the number of bits, so O(n) in the value is O(2<sup>k</sup>) in the size.</p></div><div><p><b>Calling matrix addition quadratic.</b> It is n² operations on n² entries: linear in the input size.</p></div><div><p><b>Forgetting finiteness.</b> A procedure that may loop forever on some input is not an algorithm.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">properties</span><p>A procedure says: "Pick a suitable number and divide by it." Which property of an algorithm does it break?</p>
+<details><summary>Answer</summary><div class="ans"><p>"Suitable" does not say exactly what to do, so the step is not clear.</p><p class="final">Definiteness</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">input size</span><p>An algorithm checks whether n is prime by trying d = 2, 3, …, ⌊√n⌋. Give its running time in terms of n and in terms of the input size k.</p>
+<details><summary>Answer</summary><div class="ans"><p>At most √n divisions: O(√n). Since n ≈ 2<sup>k</sup>, √n ≈ 2<sup>k/2</sup>.</p><p class="final">O(√n) = O(2<sup>k/2</sup>): exponential in the input size</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">input size</span><p>Multiplying two n × n matrices with the usual method takes n³ multiplications. What is this in terms of the input size N = 2n²?</p>
+<details><summary>Answer</summary><div class="ans"><p>n = √(N/2), so n³ = (N/2)<sup>1.5</sup>.</p><p class="final">Θ(N<sup>1.5</sup>)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"How many inputs must an algorithm have?","o":["At least one","Zero or more","Exactly one"],"a":1,"w":"Zero or more inputs, but one or more outputs."},{"q":"What is the input size of a number-theory problem on n?","o":["n","The number of bits of n","√n"],"a":1,"w":"For number problems the size is the number of bits, about log n."},{"q":"Algorithm second sums 1 to n with input n. Its running time in the input size k is:","o":["Θ(k)","Θ(log k)","Θ(2ᵏ)"],"a":2,"w":"It loops n ≈ 2ᵏ times, which is exponential in k."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: what an algorithm is, properties, §1.14 input size.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, World Scientific, ch. 1.</li></ul>
+</sec>

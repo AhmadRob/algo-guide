@@ -1,0 +1,53 @@
+<!--meta {"ghost":"Δ","lede":"<b>Ford–Fulkerson</b> keeps augmenting along any path in the residual graph until none is left. Its running time depends on the capacity <b>values</b>, which can make it exponential. <b>MCA</b> fixes that by always choosing the path with the widest bottleneck.","meta":["Lecture 18 Nov 2026","§15.4","Algorithm 15.1"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 10"><p>The Fox now wants the <b>maximum</b> loot per hour from vault to hideout. The plan: keep finding a route that still has spare room, and push more loot along it. The only question is which route to pick.</p></story>
+<ul class="why"><li><span>Every max-flow algorithm in the course is Ford–Fulkerson with a rule for choosing the path.</span></li><li><span>The 500 / 1 example shows why the rule matters: 1000 steps versus 2.</span></li></ul>
+</sec>
+<sec id="recall" t="Recall: residual graph and augmenting path">
+<ul><li><b><g k="g-residual-capacity">Residual capacity</g>:</b> r(u, v) = c(u, v) − f(u, v). Sending flow on u → v also creates room r(v, u) = f(u, v) going back: an undo edge.</li><li><b><g k="g-residual-graph">Residual graph</g> R:</b> all edges with r(u, v) &gt; 0.</li><li><b><g k="g-augmenting-path">Augmenting path</g> p:</b> a path from s to t in R.</li><li><b>Bottleneck capacity Δ</b> (B in the notes): the smallest r(u, v) on p, how much more p can carry.</li></ul>
+<p><a href="residual-graphs.html">The full residual graphs page →</a></p>
+</sec>
+<sec id="ford-fulkerson" t="Ford–Fulkerson">
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 15.1</span>FORD–FULKERSON · input a network (G, s, t, c), output a flow</div><ol class="code wrap"><li>Initialize the residual graph: R ← G.</li><li>for each edge (u, v) ∈ E: f(u, v) ← 0</li><li>while there is an augmenting path p = s, …, t in R:</li><li>    Δ ← the bottleneck capacity of p</li><li>    for each edge (u, v) in p: f(u, v) ← f(u, v) + Δ</li><li>    update the residual graph R</li></ol></div>
+<p><b>Note:</b> <g k="g-ford-fulkerson">FF</g> works for <b>integer capacities</b>: each step adds at least 1, so it must stop.</p>
+<h4>FF on the example graph G</h4>
+<p>Capacities: s→a 6, s→b 5, b→a 5, a→c 9, c→b 9, b→d 6, c→d 3, c→t 2, d→t 8.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Augmenting path</th><th>B</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>s, a, c, t</td><td>2</td><td>2</td></tr><tr><td>2</td><td>s, b, d, t</td><td>5</td><td>7</td></tr><tr><td>3</td><td>s, a, c, d, t</td><td>3</td><td>10</td></tr>
+</tbody></table></div>
+<p>So <b>|f*| = 2 + 5 + 3 = 10</b>. After step 1, R has s → a = 4 with undo a → s = 2, a → c = 7 with c → a = 2, and c → t = 0 with t → c = 2.</p>
+</sec>
+<sec id="why-slow" t="Why FF can be slow">
+<p>The time of FF depends on the <b>values</b> of the input, not just its size. In the notes' example, every edge has capacity 500 except b → a, which has capacity 1. With bad luck, FF picks p = s, b, a, t (B = 1), then p = s, a, b, t (B = 1) through the undo edge a → b, and keeps zig-zagging: <b>1000 iterations</b> to reach |f*| = 1000.</p>
+<ul><li>Each iteration adds at least 1, so there are at most |f*| iterations.</li><li>Each augmenting path is found in O(m) by DFS.</li><li>So the total is <b>O(m·|f*|)</b>, which is <b>exponential in the input size</b>: writing 1000 takes about 10 bits, but FF may need 1000 steps.</li></ul>
+</sec>
+<sec id="mca" t="Maximum capacity augmentation (§15.4)">
+<p><g k="g-mca">MCA</g> improves FF. It is a heuristic by Edmonds and Karp: <b>choose the augmenting path with the maximum bottleneck capacity</b>.</p>
+<p><b>On the 500 / 1 example:</b> p = s, a, t with B = 500, then p = s, b, t with B = 500. |f*| = 1000 in just <b>2 iterations</b>.</p>
+<p><b>On graph G:</b></p>
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Widest augmenting path</th><th>B</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>s, a, c, b, d, t</td><td>6</td><td>6</td></tr><tr><td>2</td><td>s, b, c, t or s, b, c, d, t (tie)</td><td>2</td><td>8</td></tr><tr><td>3</td><td>s, b, c, t or s, b, a, c, t (tie)</td><td>2</td><td>10</td></tr>
+</tbody></table></div>
+<p>No more augmenting paths, so |f*| = 6 + 2 + 2 = 10, the same value as FF. In steps 2 and 3 the path uses b → c against the edge c → b: an undo edge that reroutes some of the 6 units sent in step 1.</p>
+<div class="tip"><p><b>Background: Dijkstra's algorithm.</b> MCA finds the widest path with a version of Dijkstra's shortest-path algorithm (§7.2), in O(n²); see <a href="mpla.html#mca-time">MCA's running time</a>. Dijkstra's algorithm was a class presentation (Ali Alsinan). <a href="class-presentations.html">All presentations →</a></p></div>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="maxflow" data-modes="ff,mca,unlucky" data-nets="notes,zigzag"></div><p class="mono">Pick "500 / 1" and compare "FF, unlucky choices" with MCA.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling O(m·|f*|) polynomial.</b> |f*| is a value, not a size: it can be exponential in the number of bits.</p></div><div><p><b>Ignoring undo edges</b> when looking for paths. Both MCA steps 2 and 3 on G need one.</p></div><div><p><b>Thinking MCA finds a bigger flow.</b> It finds the same max flow, in fewer steps.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">bottleneck</span><p>A path has residual capacities 7, 3, 9, 4. What is Δ, and what is the new |f| if the old one was 12?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">Δ = 3, |f| = 15</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">running time</span><p>FF runs on a graph with m = 50 edges and |f*| = 10⁶. Bound its running time. How many bits does 10⁶ take?</p>
+<details><summary>Answer</summary><div class="ans"><p>O(m·|f*|) = O(5 × 10⁷). 10⁶ needs about 20 bits, so the time is exponential in that part of the input size.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">MCA</span><p>In the 500 / 1 network, which path does MCA choose first, and why not s, b, a, t?</p>
+<details><summary>Answer</summary><div class="ans"><p>s, a, t (or s, b, t) has bottleneck 500. s, b, a, t has bottleneck 1 because of b → a.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"FF’s running time is…","o":["O(m·|f*|)","O(n·m²)","O(n³)"],"a":0,"w":"At most |f*| augmentations of O(m) each."},{"q":"MCA chooses the path with…","o":["the fewest edges","the largest bottleneck","the smallest bottleneck"],"a":1,"w":"Maximum capacity augmentation."},{"q":"On the 500 / 1 network, MCA needs…","o":["2 iterations","500 iterations","1000 iterations"],"a":0,"w":"Two paths of bottleneck 500."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 – MCA: The Heist Edition</i>, lecture of 18 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.4, Algorithm 15.1.</li></ul>
+</sec>

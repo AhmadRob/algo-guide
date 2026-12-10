@@ -1,0 +1,74 @@
+<!--meta {"ghost":"Σ","lede":"Three standard ways to bound running time: <b>count the iterations</b> of the busiest line, <b>count a basic operation</b>, or write a <b>recurrence</b>. Turning loops into sums is the core skill.","meta":["Notes §1.11"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Summing every operation exactly is cumbersome and often impossible. These techniques give the order of growth quickly.</span></li><li><span>There is no mechanical procedure that always works, so the examples here are the patterns to learn.</span></li></ul>
+</sec>
+<sec id="counting-iterations" t="1. Counting iterations">
+<p>Running time is often proportional to the number of passes through the loops. Find the statement executed the most, assume it costs constant time, and count how many times it runs.</p>
+<p><b>Loops become sums.</b> A loop is <b>simple</b> if its iterator increases by one. A simple loop becomes a summation: the iterator is the index, the starting value is the lower limit and the last value is the upper limit. Nested loops become nested sums. If a loop is <b>not simple</b>, introduce a new simple iterator and keep the relationship between the two.</p>
+</sec>
+<sec id="sums" t="Sums you need">
+<div class="tbl-wrap"><table><thead><tr><th>Sum</th><th>Closed form</th><th>Order</th></tr></thead><tbody>
+<tr><td>1 + 2 + … + n</td><td>n(n + 1)/2</td><td>Θ(n²)</td></tr>
+<tr><td>1² + 2² + … + n²</td><td>n(n + 1)(2n + 1)/6</td><td>Θ(n³)</td></tr>
+<tr><td>1³ + 2³ + … + n³</td><td>n²(n + 1)²/4</td><td>Θ(n⁴)</td></tr>
+<tr><td>1 + 2 + … + √n</td><td>√n(√n + 1)/2</td><td>Θ(n)</td></tr>
+<tr><td>2⁰ + 2¹ + … + 2ⁿ</td><td>2ⁿ⁺¹ − 1</td><td>Θ(2ⁿ)</td></tr>
+<tr><td>1 + 1/2 + 1/4 + …</td><td>&lt; 2</td><td>Θ(1)</td></tr>
+</tbody></table></div>
+<p><b>Pattern:</b> Σ i<sup>c</sup> is Θ(n<sup>c+1</sup>). The power goes up by one.</p>
+<p><b><g k="g-geometric-series">Geometric series</g>.</b> Each term is a constant multiple of the previous one. A doubling series is about twice its last term: 1 + 2 + 4 + … + 1024 = 2·1024 − 1, and 4 + 8 + … + 512 = 2·512 − 4 = 1020 (twice the last term minus the first). A halving series 1 + 1/2 + … + 1/32 = 2 − 1/32 never exceeds 2.</p>
+<div class="tip"><p><b>Key idea.</b> When the ratio is above 1, a geometric sum is Θ(its last term). When it is below 1, it is Θ(its first term): n + n/2 + n/4 + … &lt; 2n = Θ(n). This is also why the Master Theorem has three cases: the cost per level is a geometric series dominated by the first level, the last level, or neither.</p></div>
+</sec>
+<sec id="five-loops" t="Five loop examples">
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count1</span>Θ(n<sup>1.5</sup>)</div><ol class="code"><li>k ← ⌊√n⌋</li><li>for j ← 1 to k</li><li>    for i ← 1 to j²</li><li>        count ← count + 1</li></ol></div>
+<p>The inner line runs Σ<sub>j=1..k</sub> j² = k(k + 1)(2k + 1)/6 = Θ(k³). With k = √n this is <b>Θ(n<sup>1.5</sup>)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count2</span>Θ(n log n)</div><ol class="code"><li>for i ← 1 to n</li><li>    for j ← 1 to ⌊n/i⌋</li><li>        count ← count + 1</li></ol></div>
+<p>The count is Σ<sub>i</sub> ⌊n/i⌋. Since n/i − 1 &lt; ⌊n/i⌋ ≤ n/i, the sum is squeezed to about n ln n: <b>Θ(n log n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count3</span>Θ(n), n = 2<sup>k</sup></div><ol class="code"><li>i ← 1</li><li>while i ≤ n</li><li>    for j ← 1 to i</li><li>        count ← count + 1</li><li>    i ← 2i</li></ol></div>
+<p>The while loop is not simple: i = 1, 2, 4, …, n. Let i = 2<sup>r</sup> with r from 0 to k = log n. The count is Σ 2<sup>r</sup> = 2<sup>k+1</sup> − 1 = 2n − 1: <b>Θ(n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count4</span>Θ(n), n = 2<sup>k</sup></div><ol class="code"><li>while n ≥ 1</li><li>    for j ← 1 to n</li><li>        count ← count + 1</li><li>    n ← n/2</li></ol></div>
+<p>The iterator goes n, n/2, …, 1, which is 2<sup>k</sup>, 2<sup>k−1</sup>, …, 2<sup>0</sup>. With i = 2<sup>r</sup> the sum is exactly the one in count3: <b>Θ(n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count5</span>Θ(n log log n)</div><ol class="code"><li>for i ← 1 to n</li><li>    j ← 2</li><li>    while j ≤ n</li><li>        j ← j²</li><li>        count ← count + 1</li></ol></div>
+<p>j = 2, 2², 2⁴, 2⁸, …, 2<sup>2<sup>k</sup></sup> = n: it is squared each time. Let j = 2<sup>2<sup>r</sup></sup>, so r goes from 0 to k = log log n. The inner loop runs log log n + 1 times, so the count is n(log log n + 1): <b>Θ(n log log n)</b>.</p>
+</div>
+</sec>
+<sec id="basic-operations" t="2. Counting a basic operation">
+<p>When counting iterations is awkward, as with merge, find a <g k="g-basic-operation">basic operation</g>: an elementary operation whose frequency is the highest, to within a constant factor. Its count gives the order of the running time.</p>
+<p><b>Merge.</b> Each element is moved from A to B once, and then all n are copied back: exactly 2n assignments, and no other operation happens more than 2n times. So assignment is the basic operation and merge is Θ(n). Comparison is not basic in general for merge (there may be only one comparison), but it is when the two halves have about equal size, as inside bottom-up merge sort.</p>
+<p><b>Typical choices:</b> element comparisons for searching and sorting, scalar multiplication for matrix multiplication, pointer updates for linked list traversal, visiting a node for graph traversal.</p>
+<p><b>Bottom-up merge sort</b> inherits comparisons from merge. The total is between (n log n)/2 and n log n − n + 1, both Ω(n log n) and O(n log n), so it runs in Θ(n log n).</p>
+<div class="trap"><p><b>Choosing wrong: modified insertion sort.</b> If binary search finds the insertion position, comparisons total only O(n log n). But comparison is no longer the basic operation: the shifting assignments are the same as in normal insertion sort, O(n²). So the running time is O(n²), not O(n log n). Always check that your operation really has the highest frequency.</p></div>
+<p><b>When no single operation is basic,</b> bound the total of two or more. Multiplying the first k numbers of an array and adding the rest uses k multiplications plus n − k additions: n operations in total, so Θ(n).</p>
+</sec>
+<sec id="recurrences-intro" t="3. Using a recurrence">
+<p>For recursive algorithms, the running time is usually a recurrence, like T(n) = 2T(n/2) + n. We can also use recurrences for non-recursive algorithms by bounding the count of a basic operation.</p>
+<p><b>Binary search.</b> Let C(n) be the worst-case number of comparisons. Then C(n) ≤ 1 if n = 1, and C(n) ≤ C(⌊n/2⌋) + 1 if n ≥ 2. Each step halves n and adds 1, so C(n) ≤ C(1) + ⌊log n⌋ = ⌊log n⌋ + 1. So binary search runs in O(log n). <a href="recurrences.html">More on recurrences →</a></p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Multiplying loop bounds blindly.</b> count3 has a log n loop around a loop of up to n, yet it is Θ(n), not Θ(n log n). Sum the actual inner counts.</p></div><div><p><b>Picking an operation that is not basic.</b> See modified insertion sort above.</p></div><div><p><b>Forgetting the +1 in the doubling sum.</b> Σ<sub>r=0..k</sub> 2<sup>r</sup> = 2<sup>k+1</sup> − 1, which is 2n − 1 when n = 2<sup>k</sup>.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">geometric</span><p>Compute 3 + 6 + 12 + … + 384.</p>
+<details><summary>Answer</summary><div class="ans"><p>Doubling series: twice the last term minus the first. 2·384 − 3.</p><p class="final">765</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">nested loops</span><p>How many times does the innermost line run? <code>for i ← 1 to n; for j ← 1 to i; for k ← 1 to j: count ← count + 1</code></p>
+<details><summary>Answer</summary><div class="ans"><p>Σ<sub>i</sub> Σ<sub>j≤i</sub> j = Σ<sub>i</sub> i(i + 1)/2 = n(n + 1)(n + 2)/6.</p><p class="final">Θ(n³)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">non-simple loop</span><p>Give the order of: <code>i ← n; while i ≥ 1: (for j ← 1 to i: count ← count + 1); i ← ⌊i/3⌋</code></p>
+<details><summary>Answer</summary><div class="ans"><p>The inner loop runs n + n/3 + n/9 + … times: a geometric series with ratio 1/3, dominated by its first term, at most 3n/2.</p><p class="final">Θ(n)</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">basic operation</span><p>Why is "number of comparisons" a bad basic operation for modified insertion sort (binary search for the position)?</p>
+<details><summary>Answer</summary><div class="ans"><p>Comparisons drop to O(n log n), but the shifts are still Θ(n²) in the worst case. Shifts happen far more often, so they decide the running time.</p><p class="final">Running time is O(n²), driven by assignments</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Σ i² for i = 1..n is…","o":["Θ(n²)","Θ(n³)","Θ(n² log n)"],"a":1,"w":"Σ i^c is Θ(n^(c+1))."},{"q":"count3 doubles i and runs an inner loop of i steps. Its order is…","o":["Θ(n log n)","Θ(n)","Θ(log n)"],"a":1,"w":"1 + 2 + 4 + … + n = 2n − 1."},{"q":"n + n/2 + n/4 + … is…","o":["Θ(n log n)","Θ(n)","Θ(log n)"],"a":1,"w":"Ratio below 1: dominated by the first term."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.11 Estimating the running time, summations and geometric progression.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1 (Algorithms count1 to count5).</li></ul>
+</sec>

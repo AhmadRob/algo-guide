@@ -1,0 +1,51 @@
+<!--meta {"ghost":"⊕","lede":"<b>Merge</b> combines two sorted runs into one in linear time. <b>Bottom-up merge sort</b> starts from runs of size 1 and keeps merging neighbours, doubling the run size each pass, until one sorted run is left.","meta":["Algorithms 1.3, 1.6"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Bottom-up merge sort is Θ(n log n) in every case: an optimal comparison sort.</span></li><li><span>Merge is the basic step, and it shows how to pick a basic operation (assignments, not comparisons).</span></li></ul>
+</sec>
+<sec id="merge" t="Merge">
+<pseudo k="merge"/>
+<p><g k="g-merge">Merge</g> takes two already-sorted subarrays and combines them into one sorted array. It compares the first unmerged elements of both, puts the smaller one into the temporary array B, and moves that pointer forward. When one subarray is empty, the rest of the other is copied over.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Count</th></tr></thead><tbody>
+<tr><td>Comparisons</td><td>between min(n₁, n₂) and n − 1 (between ⌊n/2⌋ and n − 1 for balanced halves)</td></tr>
+<tr><td>Assignments</td><td>exactly 2n</td></tr>
+<tr><td>Time</td><td>Θ(n)</td></tr>
+</tbody></table></div>
+<p>Here n₁ and n₂ are the run sizes and n = n₁ + n₂. The notes write the lower bound as n₁, taking n₁ as the smaller run.</p>
+<div class="tip"><p><b>Key idea:</b> merge does not sort the two lists. It assumes they are already sorted and combines them efficiently.</p></div>
+</sec>
+<sec id="try-merge" t="Try merge" noprint>
+<div class="lab" data-widget="sortviz" data-algo="merge"></div><p class="mono">Try "Fewest comparisons" (one run ends first) and "Most comparisons" (the runs interleave).</p>
+</sec>
+<sec id="bottom-up" t="Bottom-up merge sort">
+<pseudo k="bottomup"/>
+<p><g k="g-bottom-up-merge-sort">Bottom-up merge sort</g> first treats every element as a sorted run of size 1. It then repeatedly merges neighbouring runs, doubling their size each round: 1 → 2 → 4 → 8 → … until the whole array is sorted. Unlike recursive merge sort, it works iteratively from the bottom up. Line 8 handles a leftover run when n is not a power of 2.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Bound</th></tr></thead><tbody>
+<tr><td>Levels (passes)</td><td>log₂ n for n a power of 2</td></tr>
+<tr><td>Work per level</td><td>Θ(n)</td></tr>
+<tr><td>Comparisons</td><td>between (n log n)/2 and n log n − n + 1</td></tr>
+<tr><td>Assignments</td><td>exactly 2n log n</td></tr>
+<tr><td>Time (every case)</td><td>Θ(n log n)</td></tr>
+<tr><td>Extra space</td><td>Θ(n), for merge's temporary array</td></tr>
+</tbody></table></div>
+<p><b>Key idea:</b> merge sort = repeatedly merge sorted pieces. Bottom-up means we start with pieces of size 1 and keep doubling them.</p>
+</sec>
+<sec id="try-bottom-up" t="Try bottom-up merge sort" noprint>
+<div class="lab" data-widget="sortviz" data-algo="bottomup"></div><p class="mono">Try n = 11 to see the leftover run merged by line 8.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Using comparisons as merge's basic operation.</b> There may be very few comparisons; assignments are always 2n.</p></div><div><p><b>Forgetting the copy back.</b> Line 16, A[p..r] ← B[p..r], is n of the 2n assignments.</p></div><div><p><b>Calling merge sort in place.</b> It needs Θ(n) auxiliary space.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">merge</span><p>Merge [2, 5, 8, 11] with [1, 4, 6, 9]. How many comparisons and assignments?</p>
+<details><summary>Answer</summary><div class="ans"><p>Compare 2–1, 2–4, 5–4, 5–6, 8–6, 8–9, 11–9: 7 comparisons. Then 11 is copied. Assignments 2n = 16.</p><p class="final">7 comparisons (= n − 1), 16 assignments</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">merge</span><p>Merge [1, 2, 3, 4] with [5, 6, 7, 8]. How many comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each of 1, 2, 3, 4 is compared with 5, then the left run is used up and 5..8 are copied.</p><p class="final">4 = n₁ (the minimum)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">passes</span><p>How many passes of the outer while loop does bottom-up merge sort make for n = 8? For n = 11?</p>
+<details><summary>Answer</summary><div class="ans"><p>t goes 1 → 2 → 4 → 8 for n = 8 (3 passes). For n = 11 it goes 1 → 2 → 4 → 8 → 16 (4 passes).</p><p class="final">3 and 4 (⌈log₂ n⌉)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Merge of n elements makes exactly how many assignments?","o":["n","2n","n log n"],"a":1,"w":"n into B and n back into A."},{"q":"Bottom-up merge sort on sorted input runs in…","o":["Θ(n)","Θ(n log n)","Θ(n²)"],"a":1,"w":"It always does all log n passes."},{"q":"Extra space of bottom-up merge sort:","o":["Θ(1)","Θ(log n)","Θ(n)"],"a":2,"w":"Merge needs the auxiliary array B."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithms 1.3 (merge) and 1.6 (bottomupsort).</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>
