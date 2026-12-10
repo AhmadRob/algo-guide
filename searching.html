@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear and binary search · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Two ways to find x in an array. Linear search checks every element in order and works on any array. Binary search needs a sorted array, and halves the search space with every comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html" aria-current="page">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">x?</div><div class="crumb"><span class="mono">Part 2</span><span class="mono">Searching and sorting</span></div><h1>Linear and binary search</h1><p class="lede">Two ways to find x in an array. <b>Linear search</b> checks every element in order and works on any array. <b>Binary search</b> needs a sorted array, and halves the search space with every comparison.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Algorithms 1.1, 1.2</span><span class="mono">Theorem 1.1</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Searching is the simplest place to see the difference between Θ(n) and Θ(log n).</span></li><li><span>Binary search's decision tree is the first proof in the course: at most ⌊log n⌋ + 1 comparisons.</span></li></ul>
+</section>
+<section class="blk reveal" id="linear-search"><div class="sh"><span class="mono">02</span><h2>Linear search</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.1</span>Linear Search</div><div class="algo-io"><p><b>Input:</b> An array A[1..n] of n elements and an element x</p><p><b>Output:</b> j if x = A[j], 1 ≤ j ≤ n, and 0 otherwise</p></div><ol class="code"><li>j ← 1</li><li>while (j &lt; n) and (x ≠ A[j])</li><li>    j ← j + 1</li><li>end while</li><li>if x = A[j] then return j else return 0</li></ol></div>
+<p><dfn data-g="g-linear-search">Linear search</dfn> checks the elements one by one from left to right until it finds x. If x = A[j], it returns j; if all elements are checked without finding x, it returns 0. The array does not need to be sorted.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(1)</td><td>x is the first element.</td></tr>
+<tr><td>Average</td><td>Θ(n)</td><td>x is equally likely at any position: about (n + 1)/2 checks.</td></tr>
+<tr><td>Worst</td><td>Θ(n)</td><td>x is last or not present: all n elements are checked.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>A constant amount of extra memory.</td></tr>
+</tbody></table></div>
+<h4>Exercise: comparisons by case</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Comparisons</th></tr></thead><tbody>
+<tr><td>x appears in the first element</td><td>1</td></tr><tr><td>x first appears in the middle</td><td>≈ n/2</td></tr><tr><td>x appears only in the last element</td><td>n</td></tr><tr><td>x doesn't appear in A</td><td>n</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Why Θ?</b> Θ is the tight bound: the running time grows at exactly this rate, not merely at most (O) or at least (Ω).</p></div>
+</section>
+<section class="blk reveal no-print" id="try-linear"><div class="sh"><span class="mono">03</span><h2>Try linear search</h2></div>
+<div class="lab" data-widget="sortviz" data-algo="linear"></div>
+</section>
+<section class="blk reveal" id="binary-search"><div class="sh"><span class="mono">04</span><h2>Binary search</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.2</span>Binary Search</div><div class="algo-io"><p><b>Input:</b> A sorted array A[1..n] (nondecreasing) and an element x</p><p><b>Output:</b> j if x = A[j], 1 ≤ j ≤ n, and 0 otherwise</p></div><ol class="code"><li>low ← 1; high ← n; j ← 0</li><li>while (low ≤ high) and (j = 0)</li><li>    mid ← ⌊(low + high)/2⌋</li><li>    if x = A[mid] then j ← mid</li><li>    else if x &lt; A[mid] then high ← mid − 1</li><li>    else low ← mid + 1</li><li>end while</li><li>return j</li></ol></div>
+<p><dfn data-g="g-binary-search">Binary search</dfn> finds x in a sorted array by checking the middle element. If x = A[mid], we found it; if x &lt; A[mid], search the left half; otherwise search the right half. Each step eliminates half of what remains. The if / else if comparisons count as <b>one</b> comparison.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(1)</td><td>x is the first middle element checked.</td></tr>
+<tr><td>Average</td><td>Θ(log n)</td><td>The search space roughly halves each iteration.</td></tr>
+<tr><td>Worst</td><td>Θ(log n)</td><td>At most about log₂ n iterations.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>This iterative version uses constant extra space.</td></tr>
+</tbody></table></div>
+<p><b>Why Θ(log n)?</b> Each iteration shrinks the problem n → n/2 → n/4 → … → 1. Solving n/2<sup>k</sup> = 1 gives k = log₂ n.</p>
+</section>
+<section class="blk reveal" id="decision-tree"><div class="sh"><span class="mono">05</span><h2>The decision tree</h2></div>
+<div class="thm"><span class="mono">Theorem 1.1</span><p>The number of comparisons performed by binary search on a sorted array of size n is at most <b>⌊log n⌋ + 1</b>.</p></div>
+<p>Binary search can be drawn as a binary <dfn data-g="g-decision-tree">decision tree</dfn>: each node is a comparison with a middle element, the left branch means x &lt; A[mid] and the right branch x &gt; A[mid]. The tree depends <b>only on n</b>, not on the values.</p>
+<p>The maximum number of comparisons is 1 + the height of the tree. The height is ⌊log₂ n⌋, so the maximum is ⌊log₂ n⌋ + 1. Each comparison cuts the remaining elements roughly in half; the +1 is the final comparison.</p>
+<p>The visualizer below draws this tree for your array and lights up the path of each search.</p>
+</section>
+<section class="blk reveal no-print" id="try-binary"><div class="sh"><span class="mono">06</span><h2>Try binary search</h2></div>
+<div class="lab" data-widget="sortviz" data-algo="binary"></div>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Running binary search on unsorted input.</b> It can return 0 even when x is present.</p></div><div><p><b>Counting if and else-if as two comparisons.</b> The analysis counts one three-way comparison per iteration.</p></div><div><p><b>Writing log₂ n + 1 without the floor.</b> For n = 12, the maximum is ⌊3.58⌋ + 1 = 4, not 4.58.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">bound</span><p>At most how many comparisons does binary search make on 1000 sorted elements? On 1024?</p>
+<details><summary>Answer</summary><div class="ans"><p>⌊log₂ 1000⌋ + 1 = 9 + 1. ⌊log₂ 1024⌋ + 1 = 10 + 1.</p><p class="final">10 and 11</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">trace</span><p>A = [3, 8, 12, 17, 21, 26, 30, 35, 41, 47, 52, 60], x = 41. List the mid positions binary search checks.</p>
+<details><summary>Answer</summary><div class="ans"><p>low = 1, high = 12: mid = 6 (26 &lt; 41) → low = 7. mid = ⌊19/2⌋ = 9: A[9] = 41.</p><p class="final">mid = 6, then 9 (found)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">average</span><p>Linear search on n = 7 distinct elements, x always present and equally likely anywhere. Average comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">(7 + 1)/2 = 4</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Binary search needs…","o":["any array","a sorted array","distinct elements"],"a":1,"w":"It decides which half to discard from the order."},{"q":"The binary search decision tree depends on…","o":["the values in A","only n","x"],"a":1,"w":"The mid positions depend only on low and high."},{"q":"Worst case of linear search when x is absent:","o":["n/2","n","log n"],"a":1,"w":"Every element is checked."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithms 1.1, 1.2 and Theorem 1.1.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="recurrences.html"><span class="mono">← Previous</span><b>Recurrences and the Master Theorem</b></a><a class="nx" href="merge-sort.html"><span class="mono">Next →</span><b>Merge and bottom-up merge sort</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#linear-search">Linear search</a><a href="#try-linear">Try linear search</a><a href="#binary-search">Binary search</a><a href="#decision-tree">The decision tree</a><a href="#try-binary">Try binary search</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

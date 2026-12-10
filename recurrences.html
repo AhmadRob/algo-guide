@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurrences and the Master Theorem · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="A recursive algorithm&#x27;s running time is a recurrence: the cost of its recursive calls plus the work outside them. Solve it by expansion, or read the answer off the Master Theorem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html" aria-current="page">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">T(n)</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations and analysis</span></div><h1>Recurrences and the Master Theorem</h1><p class="lede">A recursive algorithm's running time is a <b>recurrence</b>: the cost of its recursive calls plus the work outside them. Solve it by <b>expansion</b>, or read the answer off the <b>Master Theorem</b>.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Notes, part two</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Merge sort, binary search, quicksort and most divide-and-conquer algorithms are analysed this way.</span></li><li><span>The Master Theorem turns many recurrences into one comparison of two exponents.</span></li></ul>
+</section>
+<section class="blk reveal" id="divide-and-conquer"><div class="sh"><span class="mono">02</span><h2>Divide and conquer</h2></div>
+<p>A recursive algorithm calls itself on a smaller input, so its running time is a <dfn data-g="g-recurrence">recurrence relation</dfn>: a formula for T(n) in terms of T on smaller inputs. First write the recurrence from the algorithm, then solve it.</p>
+<p><dfn data-g="g-divide-and-conquer">Divide and conquer</dfn> has three steps: <b>divide</b> the input into p smaller parts, <b>conquer</b> by making p recursive calls (stopping at a small base size, usually 1), and <b>combine</b> the results.</p>
+</section>
+<section class="blk reveal" id="writing-recurrences"><div class="sh"><span class="mono">03</span><h2>Writing a recurrence</h2></div>
+<p>The recurrence is the cost of the recursive calls plus the cost of the work outside them.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Calls</th><th>Work outside</th><th>Recurrence</th></tr></thead><tbody>
+<tr><td>Factorial</td><td>one call on n − 1</td><td>one multiplication</td><td>T(n) = T(n − 1) + c</td></tr>
+<tr><td>Merge sort</td><td>two calls on n/2</td><td>Θ(n) merge</td><td>T(n) = 2T(n/2) + n</td></tr>
+<tr><td>Binary search (recursive)</td><td>one call on n/2</td><td>one comparison</td><td>T(n) = T(n/2) + 1</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="expansion"><div class="sh"><span class="mono">04</span><h2>Solving by expansion</h2></div>
+<p>Keep substituting the recurrence into itself until the pattern is clear, then stop at T(1). Assume n = 2<sup>k</sup>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Recurrence</th><th>Expansion</th><th>Answer</th></tr></thead><tbody>
+<tr><td>T(n) = T(n/2) + 1</td><td>= T(n/4) + 2 = … = T(1) + k</td><td>Θ(log n)</td></tr>
+<tr><td>T(n) = 2T(n/2) + n</td><td>= 4T(n/4) + 2n = … = n·T(1) + n·log n</td><td>Θ(n log n)</td></tr>
+<tr><td>T(n) = T(n − 1) + c</td><td>= T(n − 2) + 2c = … = c·n</td><td>Θ(n)</td></tr>
+<tr><td>T(n) = T(n − 1) + n</td><td>= n + (n − 1) + … + 1</td><td>Θ(n²)</td></tr>
+</tbody></table></div>
+<p>For merge sort, each level of the recursion costs n in total, and there are log n levels.</p>
+</section>
+<section class="blk reveal" id="master-theorem"><div class="sh"><span class="mono">05</span><h2>The Master Theorem</h2></div>
+<div class="rule"><div class="eq"><span><var class="r">T</var>(<var>n</var>) = <var>a</var>·<var>T</var>(<var>n</var>/<var>b</var>) + <var>f</var>(<var>n</var>)</span></div><div class="terms"><div><var>a ≥ 1</var>number of subproblems</div><div><var>b &gt; 1</var>shrink factor</div><div><var>f(n)</var>work outside the calls</div></div></div>
+<p>The <dfn data-g="g-master-theorem">Master Theorem</dfn> compares f(n) with <b>n<sup>log<sub>b</sub> a</sup></b>:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Condition</th><th>T(n)</th></tr></thead><tbody>
+<tr><td>1</td><td>f(n) is polynomially smaller than n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
+<tr><td>2</td><td>f(n) is the same order as n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup> · log n)</td></tr>
+<tr><td>3</td><td>f(n) is polynomially larger, and a·f(n/b) ≤ c·f(n) for some c &lt; 1</td><td>Θ(f(n))</td></tr>
+</tbody></table></div>
+<p><b>Use it:</b> identify a, b and f, compute n<sup>log<sub>b</sub> a</sup>, and compare. Merge sort: a = 2, b = 2, f = n, n<sup>log₂ 2</sup> = n matches f, so Θ(n log n). Binary search: a = 1, b = 2, f = 1, n<sup>log₂ 1</sup> = 1 matches f, so Θ(log n).</p>
+<div class="tip"><p>The three cases come from a geometric series: the cost per level is dominated by the <b>last</b> level (case 1), spread <b>evenly</b> over all log n levels (case 2), or dominated by the <b>first</b> level (case 3).</p></div>
+</section>
+<section class="blk reveal" id="master-with-logs"><div class="sh"><span class="mono">06</span><h2>The version with log factors</h2></div>
+<p>When f(n) = Θ(n<sup>k</sup> log<sup>p</sup> n), compute log<sub>b</sub> a and compare it with k, the power of n in f.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>When</th><th>T(n)</th></tr></thead><tbody>
+<tr><td>1</td><td>log<sub>b</sub> a &gt; k</td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
+<tr><td>2a</td><td>log<sub>b</sub> a = k and p &gt; −1</td><td>Θ(n<sup>k</sup> log<sup>p+1</sup> n)</td></tr>
+<tr><td>2b</td><td>log<sub>b</sub> a = k and p = −1</td><td>Θ(n<sup>k</sup> log log n)</td></tr>
+<tr><td>2c</td><td>log<sub>b</sub> a = k and p &lt; −1</td><td>Θ(n<sup>k</sup>)</td></tr>
+<tr><td>3a</td><td>log<sub>b</sub> a &lt; k and p ≥ 0</td><td>Θ(n<sup>k</sup> log<sup>p</sup> n) = Θ(f(n))</td></tr>
+<tr><td>3b</td><td>log<sub>b</sub> a &lt; k and p &lt; 0</td><td>Θ(n<sup>k</sup>)</td></tr>
+</tbody></table></div>
+<p>The simple version is the special case p = 0: in Case 2 it gives n<sup>k</sup> log n.</p>
+<h4>Examples</h4>
+<ul><li>2T(n/2) + n: log₂ 2 = 1 = k, p = 0 → Case 2 → <b>Θ(n log n)</b>.</li><li>T(n/2) + 1: log₂ 1 = 0 = k, p = 0 → Case 2 → <b>Θ(log n)</b>.</li><li>4T(n/2) + n: log₂ 4 = 2 &gt; 1 → Case 1 → <b>Θ(n²)</b>.</li><li>2T(n/2) + n²: log₂ 2 = 1 &lt; 2 → Case 3 → <b>Θ(n²)</b>.</li><li>2T(n/2) + n/log n: log₂ 2 = 1 = k, p = −1 → Case 2b → <b>Θ(n log log n)</b>.</li></ul>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">07</span><h2>Try it</h2></div>
+<div class="lab" data-widget="master"></div><p class="mono">Pick a preset or set a, b, k and p yourself.</p>
+</section>
+<section class="blk reveal" id="limits"><div class="sh"><span class="mono">08</span><h2>When the theorem does not apply</h2></div>
+<p>The theorem only works for recurrences of the form a·T(n/b) + f(n). For recurrences like T(n) = T(n − 1) + n, where the input shrinks by subtraction, use expansion instead. Quicksort's worst case, T(n) = T(n − 1) + (n − 1), is solved this way: n(n − 1)/2 = Θ(n²). <a href="quicksort.html">See quicksort →</a></p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">09</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Using the Master Theorem on T(n − 1).</b> It needs n/b with b &gt; 1. Expand instead.</p></div><div><p><b>Comparing f(n) with n<sup>a/b</sup>.</b> The exponent is log<sub>b</sub> a, not a/b.</p></div><div><p><b>Skipping the regularity check in Case 3</b> of the simple version: a·f(n/b) ≤ c·f(n) for some c &lt; 1.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">10</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">master</span><p>Solve T(n) = 8T(n/2) + n².</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 8 = 3 &gt; k = 2: Case 1.</p><p class="final">Θ(n³)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">master</span><p>Solve T(n) = 2T(n/2) + n log n.</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 2 = 1 = k, p = 1 &gt; −1: Case 2a gives n<sup>1</sup> log<sup>2</sup> n.</p><p class="final">Θ(n log² n)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">master</span><p>Solve T(n) = T(n/2) + n.</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 1 = 0 &lt; k = 1, p = 0: Case 3. Regularity: 1·(n/2) ≤ (1/2)·n.</p><p class="final">Θ(n)</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">expansion</span><p>Solve T(n) = T(n − 1) + n with T(1) = 1.</p>
+<details><summary>Answer</summary><div class="ans"><p>T(n) = n + (n − 1) + … + 2 + 1 = n(n + 1)/2.</p><p class="final">Θ(n²)</p></div></details></div>
+<div class="q"><span class="qn">Q5</span><span class="tag">writing</span><p>An algorithm splits its input into 3 parts of size n/3, recurses on each, then does Θ(n) work to combine. Write and solve its recurrence.</p>
+<details><summary>Answer</summary><div class="ans"><p>T(n) = 3T(n/3) + n. log₃ 3 = 1 = k, p = 0: Case 2.</p><p class="final">Θ(n log n)</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">11</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"T(n) = 4T(n/2) + n is…","o":["Θ(n log n)","Θ(n²)","Θ(n)"],"a":1,"w":"log₂ 4 = 2 > 1: Case 1."},{"q":"Which recurrence can the Master Theorem NOT solve?","o":["T(n) = 2T(n/2) + 1","T(n) = T(n − 1) + n","T(n) = 9T(n/3) + n²"],"a":1,"w":"The input shrinks by subtraction, not division."},{"q":"T(n) = 2T(n/2) + n/log n is…","o":["Θ(n log n)","Θ(n log log n)","Θ(n)"],"a":1,"w":"Case 2 with p = −1."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">12</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Recursion and recurrence relations, Master Theorem (with log factors).</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1 and 5.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="worst-average-amortized.html"><span class="mono">← Previous</span><b>Worst, average and amortized</b></a><a class="nx" href="searching.html"><span class="mono">Next →</span><b>Linear and binary search</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#divide-and-conquer">Divide and conquer</a><a href="#writing-recurrences">Writing a recurrence</a><a href="#expansion">Solving by expansion</a><a href="#master-theorem">The Master Theorem</a><a href="#master-with-logs">The version with log factors</a><a href="#try-it">Try it</a><a href="#limits">When the theorem does not apply</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

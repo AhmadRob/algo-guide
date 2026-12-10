@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximate Euclidean TSP · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Build a minimum spanning tree, walk every edge twice, then cut straight across to skip repeats. Thanks to the triangle inequality, the tour is less than twice the optimum.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html" aria-current="page">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">MST</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Approximation</span></div><h1>Approximate Euclidean TSP</h1><p class="lede">Build a <b>minimum spanning tree</b>, walk every edge twice, then cut straight across to skip repeats. Thanks to the triangle inequality, the tour is less than <b>twice the optimum</b>.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Lecture 12 Oct 2026</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 3</b></summary><div class="story-body"><p>The Fox needs the shortest getaway route through every safe house (ETSP). The trick is to first build the cheapest road network that links all the houses (an MST), then turn it into a tour. At the end, the Fox has one bag and must choose the most valuable loot that fits (knapsack).</p></div></details>
+<ul class="why"><li><span>XETSP shows how a cheap structure (the MST) can bound an expensive one (the optimal tour).</span></li><li><span>The same doubling-and-shortcut idea appears in many approximation algorithms.</span></li></ul>
+</section>
+<section class="blk reveal" id="mst"><div class="sh"><span class="mono">02</span><h2>MST algorithms</h2></div>
+<p>An <dfn data-g="g-mst">MST</dfn> (minimum spanning tree) links all vertices with the least total edge length: the cheapest road network that connects every safe house.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Idea</th><th>Time</th></tr></thead><tbody>
+<tr><td><b>Kruskal's</b></td><td>sort the edges by length; add each edge unless it creates a cycle (checked with Find &amp; Union)</td><td>O(m log m) = O(m log n), set by the sort</td></tr>
+<tr><td><b>Prim's</b></td><td>start at one node; keep adding the cheapest edge that reaches a new node</td><td>Θ(n²) for dense graphs; Θ(n log n) for sparse graphs</td></tr>
+</tbody></table></div>
+<p><b>Which is faster?</b> If G is dense (m = Θ(n²)), Prim's. Otherwise, Kruskal's.</p>
+<div class="tip"><p><b>Background.</b> Kruskal's and Prim's were class presentations (by Aya and Dimah). The course only needs them here, as the first step of XETSP. <a href="class-presentations.html">All class presentations →</a></p></div>
+</section>
+<section class="blk reveal" id="xetsp"><div class="sh"><span class="mono">03</span><h2>XETSP (R &amp;lt; 2)</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">XETSP</span>approximate Euclidean TSP</div><ol class="code wrap"><li>Start with an MST, T.</li><li>Let T′ = multigraph(T): duplicate every edge of T.</li><li>Find an Euler cycle in T′: a cycle that uses each edge exactly once. This is easy because every edge is doubled.</li><li>Convert the Euler cycle into a Hamiltonian cycle: delete vertices already visited and bypass them.</li><li>Return t = HC.</li></ol></div>
+<p>An <dfn data-g="g-euler-cycle">Euler cycle</dfn> exists because doubling makes every degree even. <b>On the tree from the notes</b> (edges a–b, b–c, b–d, d–e, d–f, b–g), starting at a, the Euler cycle is a b c b d e d f d b g b a, and skipping repeats gives the tour <b>a b c d e f g a</b>.</p>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">04</span><h2>Try it</h2></div>
+<div class="lab" data-widget="xetsp"></div><p class="mono">"Random points" builds a new MST with Prim's algorithm.</p>
+</section>
+<section class="blk reveal" id="ratio"><div class="sh"><span class="mono">05</span><h2>Why R(XETSP) &amp;lt; 2</h2></div>
+<p>Let t* be the optimal tour.</p>
+<ol><li>Deleting one edge from t* leaves a spanning tree, and the MST is no longer than any spanning tree, so <b>|T| &lt; |t*|</b>.</li><li>Doubling the edges gives <b>|T′| = 2|T| &lt; 2|t*|</b>.</li><li>By the <dfn data-g="g-triangle-inequality">triangle inequality</dfn>, bypassing visited vertices does not increase the length: in a triangle with sides x, y, z, z ≤ x + y. In the example, |cd| ≤ |cb| + |bd|.</li></ol>
+<div class="rule"><div class="eq"><span><var class="r">R</var>(<var>XETSP</var>) ≤ |<var>T</var>′| / |<var>t</var>*| &lt; 2|<var>t</var>*| / |<var>t</var>*| = 2</span></div></div>
+</section>
+<section class="blk reveal" id="knapsack-intro"><div class="sh"><span class="mono">06</span><h2>Knapsack, introduced</h2></div>
+<p><dfn data-g="g-knapsack">0/1 knapsack</dfn>: given items U = {u₁, …, u<sub>n</sub>} and a knapsack of capacity C, where each u<sub>i</sub> has a size s<sub>i</sub> and a value v<sub>i</sub> ∈ ℤ⁺, maximize Σ v<sub>i</sub> over the packed items subject to Σ s<sub>i</sub> ≤ C. "0/1" means each item is taken whole or left.</p>
+<p><b>Example from the notes</b>, C = 9: u₁ (value 3, size 2), u₂ (value 4, size 3), u₃ (value 5, size 1), u₄ (value 2, size 7). Taking u₁, u₂ and u₃ uses size 6 for <b>value 12</b>. <a href="knapsack.html">Solved properly on the next page →</a></p>
+</section>
+<section class="blk reveal deep" id="quiz1-review"><div class="sh"><span class="mono">07</span><h2>Quiz 1 review</h2></div>
+<p>Compare f and g by growth. Taking logs, or substituting n = 2ᵏ, often makes it easy.</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>f vs g</th><th>Reasoning</th><th>Answer</th></tr></thead><tbody>
+<tr><td>a</td><td>n<sup>1/10</sup> vs (log n)<sup>10</sup></td><td>any power of n beats any power of log n</td><td>f = Ω(g)</td></tr>
+<tr><td>b</td><td>log(n!) vs 2<sup>log n</sup></td><td>log(n!) = Θ(n log n) and 2<sup>log n</sup> = n</td><td>f = Ω(g)</td></tr>
+<tr><td>c</td><td>n vs (log n)!</td><td>n = 2ᵏ: f = 2ᵏ, g = k!, and 2ᵏ &lt; k!</td><td>f = o(g)</td></tr>
+<tr><td>d</td><td>(n²)! vs (n!)²</td><td>logs: n² log n vs 2n log n</td><td>f = Ω(g)</td></tr>
+</tbody></table></div>
+<p>Another question in the notes ends with the answer "13 comparisons, 20 assignments" (the question text is not shown).</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Applying XETSP to general TSP.</b> Without the triangle inequality, shortcuts can make the tour longer, and the bound fails.</p></div><div><p><b>Forgetting why |T| &lt; |t*|.</b> Removing an edge from the optimal tour gives a spanning tree.</p></div><div><p><b>Mixing up Prim and Kruskal costs.</b> Prim: Θ(n²) dense. Kruskal: O(m log n).</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">bound</span><p>An MST of a point set has length 40. Give an upper bound on the XETSP tour, and a lower bound on the optimal tour.</p>
+<details><summary>Answer</summary><div class="ans"><p>|t| ≤ |T′| = 80. And |t*| &gt; |T| = 40.</p><p class="final">|t| ≤ 80, |t*| &gt; 40</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">Euler walk</span><p>A star tree has center x and leaves 1, 2, 3, 4. Starting at x, give the Euler cycle of the doubled tree and the XETSP tour.</p>
+<details><summary>Answer</summary><div class="ans"><p>x 1 x 2 x 3 x 4 x. Skipping repeats: x 1 2 3 4 x.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">MST choice</span><p>A graph has n = 1000 vertices and m = 400,000 edges. Prim's or Kruskal's?</p>
+<details><summary>Answer</summary><div class="ans"><p>m is close to n²/2, so the graph is dense.</p><p class="final">Prim's</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Why does T′ have an Euler cycle?","o":["it is a tree","every edge is doubled, so every degree is even","it is planar"],"a":1,"w":"Even degrees and connected."},{"q":"Bypassing a visited vertex never lengthens the tour because…","o":["the MST is minimal","of the triangle inequality","T′ is doubled"],"a":1,"w":"z ≤ x + y."},{"q":"R(XETSP) is…","o":["< 2","= 1.5","unbounded"],"a":0,"w":"|t| ≤ 2|T| < 2|t*|."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Approximate ETSP: The Heist Edition</i>, lecture of 12 Oct 2026.</li><li>ICS 553 course notes §14.4.2.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="approximate-vertex-cover.html"><span class="mono">← Previous</span><b>Approximate vertex cover</b></a><a class="nx" href="knapsack.html"><span class="mono">Next →</span><b>The knapsack problem</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#mst">MST algorithms</a><a href="#xetsp">XETSP (R &amp;lt; 2)</a><a href="#try-it">Try it</a><a href="#ratio">Why R(XETSP) &amp;lt; 2</a><a href="#knapsack-intro">Knapsack, introduced</a><a href="#quiz1-review" class=deep>Quiz 1 review</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

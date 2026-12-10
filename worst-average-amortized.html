@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worst, average and amortized · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="When the running time depends on the input&#x27;s order, not just its size, we analyse cases. Worst case takes the maximum, average case the expected cost over all inputs, and amortized the average cost per operation over one whole run.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html" aria-current="page">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">avg</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations and analysis</span></div><h1>Worst, average and amortized</h1><p class="lede">When the running time depends on the input's order, not just its size, we analyse cases. <b>Worst case</b> takes the maximum, <b>average case</b> the expected cost over all inputs, and <b>amortized</b> the average cost per operation over one whole run.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Notes §1.12, §1.13</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Insertion sort makes anywhere from n − 1 to n(n − 1)/2 comparisons on inputs of the same size. One formula cannot describe that.</span></li><li><span>Amortized analysis gives tight bounds where a naive worst-case bound is far too pessimistic.</span></li></ul>
+</section>
+<section class="blk reveal" id="cases"><div class="sh"><span class="mono">02</span><h2>Why we analyse cases</h2></div>
+<p>Some algorithms depend only on the input size: matrix addition and selection sort always do the same number of operations. Others, like insertion sort, also depend on the input's <b>order</b>. Since we can't write a time function of both size and form, we analyse specific cases.</p>
+<p>For insertion sort on the n! permutations of {1..n}: a decreasing input is the <b>worst case</b>, an already sorted one the <b>best case</b>, and a random one is in between. Best-case analysis is rarely used, because it says little about real behaviour.</p>
+</section>
+<section class="blk reveal" id="worst-case"><div class="sh"><span class="mono">03</span><h2>Worst-case analysis</h2></div>
+<p><dfn data-g="g-worst-case">Worst-case analysis</dfn> takes the maximum cost over all inputs of size n. Insertion sort is Ω(n²) on some input of every size (the decreasing one) and O(n²) overall, so it is <b>Θ(n²) in the worst case</b>. Θ is preferred over O here, since it also guarantees the Ω(n²) part. Linear search is O(n) and Ω(1) overall, but Θ(n) in the worst case.</p>
+<div class="trap"><p><b>Upper and lower worst-case bounds don't always match.</b> To claim Θ(f(n)) in the worst case, you must show that for <b>every</b> n above some n₀ there is an input of size n taking Ω(f(n)). Being that slow for only infinitely many n is not enough.</p></div>
+<p><b>Example.</b> A procedure runs binary search when n is odd and linear search when n is even. It is O(n), but not Ω(n) in the worst case, because odd n never gives a slow input. We can only say it is Ω(log n), so in the worst case it is not Θ(f(n)) for any f.</p>
+</section>
+<section class="blk reveal" id="average-case"><div class="sh"><span class="mono">04</span><h2>Average-case analysis</h2></div>
+<p><dfn data-g="g-average-case">Average-case analysis</dfn> takes the average time over all inputs of size n. It needs an input distribution (usually uniform), and the analysis is often long.</p>
+<h4>Linear search</h4>
+<p>Assume distinct elements and that x is equally likely at any of the n positions. The average number of comparisons is</p>
+<div class="rule"><div class="eq"><span>(1/<var>n</var>) · Σ<sub><var>j</var>=1..<var>n</var></sub> <var>j</var> = (<var>n</var> + 1)/2 = <var class="r">Θ</var>(<var>n</var>)</span></div></div>
+<h4>Insertion sort</h4>
+<p>Assume distinct elements and that all n! permutations are equally likely. Inserting A[i] has i equally likely positions; averaging the comparisons over them gives i/2 + 1/2 − 1/i. Summing over i from 2 to n:</p>
+<div class="rule"><div class="eq"><span>≈ <var>n</var>²/4 + 3<var>n</var>/4 − ln <var>n</var> = <var class="r">Θ</var>(<var>n</var>²)</span></div></div>
+<p>That is roughly half the worst case, but still quadratic.</p>
+</section>
+<section class="blk reveal" id="amortized"><div class="sh"><span class="mono">05</span><h2>Amortized analysis</h2></div>
+<p>Sometimes we can't get an exact Θ bound and have to settle for O, which can be pessimistic. If an operation is repeated many times and is usually fast but occasionally very slow, <dfn data-g="g-amortized">amortized analysis</dfn> is the right tool: average its cost over the whole execution.</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Average-case</th><th>Amortized</th></tr></thead><tbody>
+<tr><td>Averages over</td><td>all inputs of the same size</td><td>the operations within one run</td></tr>
+<tr><td>Needs a distribution?</td><td>yes</td><td>no</td></tr>
+<tr><td>Guarantee</td><td>expected cost</td><td>average cost in the worst case</td></tr>
+</tbody></table></div>
+<h4>Example 1: list with deletions</h4>
+<p>Process n positive integers. Append each x to a list; if x is even, delete all the odd elements right before it. One while loop can delete up to n − 1 elements, so the naive bound is O(n) per step and O(n²) total.</p>
+<p><b>Amortized:</b> there are exactly n insertions, and each element is deleted at most once, so there are between 0 and n − 1 deletions. The total is between n and 2n − 1 operations: <b>Θ(n)</b>. The while loop costs O(1) amortized.</p>
+<h4>Example 2: doubling array</h4>
+<p>Elements arrive in a stream. Start with an array of size 1; whenever it fills up, allocate one of double the size and copy everything over. For n = 2<sup>k</sup>, each element is moved O(log n) times, a loose bound of O(n log n).</p>
+<p><b>Amortized:</b> every entry of every new array is assigned exactly once, so the total assignments equal the sum of all array sizes: Σ 2<sup>j</sup> = 2<sup>k+1</sup> − 1 = 2n − 1 = <b>Θ(n)</b>. Each element costs Θ(1) amortized.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">06</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Confusing amortized with average-case.</b> Amortized needs no probability: it is a worst-case guarantee on the average per operation.</p></div><div><p><b>Multiplying the worst single step by n.</b> In the deletion example that gives O(n²), but each element can only be deleted once.</p></div><div><p><b>Claiming Θ for the worst case from a few slow inputs.</b> You need a slow input for every large n.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">average</span><p>Linear search on n = 9 distinct elements, x equally likely anywhere and always present. What is the average number of comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p>(n + 1)/2 = 10/2.</p><p class="final">5</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">amortized</span><p>A stack supports push and multipop(k), which pops up to k items. Starting empty, n operations are performed. Bound the total work.</p>
+<details><summary>Answer</summary><div class="ans"><p>Each item is popped at most once after it was pushed, and there are at most n pushes. So all pops together cost at most n, plus n for the operations themselves.</p><p class="final">O(n) total: O(1) amortized per operation</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">worst case</span><p>Explain why the "binary search on odd n, linear search on even n" procedure is not Θ(n) in the worst case.</p>
+<details><summary>Answer</summary><div class="ans"><p>For every odd n, even the worst input only costs O(log n). So it is not true that for all large n some input takes Ω(n).</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Average-case insertion sort makes about…","o":["n²/2 comparisons","n²/4 comparisons","n log n comparisons"],"a":1,"w":"About n²/4 + 3n/4 − ln n: half the worst case."},{"q":"Amortized analysis averages over…","o":["all inputs of size n","the operations of one run","random choices"],"a":1,"w":"It needs no input distribution."},{"q":"Total assignments of the doubling array for n = 2ᵏ:","o":["n log n","2n − 1","n²"],"a":1,"w":"Sum of array sizes 1 + 2 + … + n = 2n − 1."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.12 Worst-case and average-case analyses, §1.13 Amortized analysis.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="estimating-running-time.html"><span class="mono">← Previous</span><b>Estimating running time</b></a><a class="nx" href="recurrences.html"><span class="mono">Next →</span><b>Recurrences and the Master Theorem</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#cases">Why we analyse cases</a><a href="#worst-case">Worst-case analysis</a><a href="#average-case">Average-case analysis</a><a href="#amortized">Amortized analysis</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

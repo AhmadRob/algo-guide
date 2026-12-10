@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primality testing · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Fermat&#x27;s Little Theorem says every prime p has ap−1 ≡ 1 (mod p). Testing it for a random base is a fast Monte Carlo primality test: &quot;composite&quot; is always right, &quot;prime&quot; is right with probability at least 1/2 per try, unless n is a Carmichael number.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html" aria-current="page">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">aⁿ⁻¹</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Randomization</span></div><h1>Primality testing</h1><p class="lede">Fermat's Little Theorem says every prime p has a<sup>p−1</sup> ≡ 1 (mod p). Testing it for a random base is a fast <b>Monte Carlo</b> primality test: "composite" is always right, "prime" is right with probability at least 1/2 per try, unless n is a Carmichael number.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Lecture 4 Nov 2026</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 8</b></summary><div class="story-body"><p>The vault's lock only opens for a prime code, and the numbers are far too big to factor. The Fox can't prove a number is prime quickly, but a quick random test can catch almost every fake.</p></div></details>
+<ul class="why"><li><span>Trial division is exponential in the number of bits. This test is polynomial: Θ(log³ n).</span></li><li><span>Cryptography needs huge primes, and finds them with tests like this one.</span></li></ul>
+</section>
+<section class="blk reveal" id="flt"><div class="sh"><span class="mono">02</span><h2>Fermat&#x27;s Little Theorem</h2></div>
+<div class="thm"><span class="mono">FLT</span><p>If p is prime, then for every a with 1 ≤ a &lt; p: <b>a<sup>p−1</sup> mod p = 1</b>, that is, a<sup>p−1</sup> ≡ 1 (mod p).</p></div>
+<p>A useful rule: (a·b) mod n = ((a mod n)·(b mod n)) mod n. You can reduce after every step, so the numbers never get big.</p>
+<p><b>Example:</b> compute 2<sup>1663</sup> mod 11. Since 11 is prime, <dfn data-g="g-flt">FLT</dfn> gives 2<sup>10</sup> ≡ 1. Write 1663 = 10·166 + 3:</p>
+<div class="rule"><div class="eq"><span>2<sup>1663</sup> = (2<sup>10</sup>)<sup>166</sup> · 2<sup>3</sup> ≡ 1 · 8 = <var class="r">8</var> (mod 11)</span></div></div>
+<p class="view">The notes write (2<sup>10</sup>)<sup>1660</sup>; it should be (2<sup>10</sup>)<sup>166</sup>, because 10·166 = 1660.</p>
+</section>
+<section class="blk reveal" id="modexp"><div class="sh"><span class="mono">03</span><h2>Fast modular exponentiation</h2></div>
+<p>Finding a<sup>m</sup> mod n needs <b>Θ(log m) = Θ(log n)</b> multiplications (since m &lt; n) with <dfn data-g="g-modexp">repeated squaring</dfn>. Each multiplication takes Θ(log² n), so the total is <b>Θ(log³ n)</b>.</p>
+<p><b>The idea:</b> square again and again to get a, a², a⁴, a⁸, a¹⁶, …, then multiply only the powers that match the 1-bits of m. For m = 19 = (10011)₂: a¹⁹ = a¹·a²·a¹⁶.</p>
+<div class="algo"><div class="algo-h"><span class="mono">ModExp(a, m, n)</span>output: a<sup>m</sup> mod n</div><ol class="code wrap"><li>Let m = (b<sub>k</sub>, b<sub>k−1</sub>, …, b₀)₂.</li><li>p ← a mod n; x ← 1</li><li>for i ← 0 to k: if b<sub>i</sub> = 1 then x ← x·p mod n; then p ← p·p mod n</li><li>output x</li></ol></div>
+<h4>Trace from the notes: 3<sup>19</sup> mod 11</h4>
+<div class="tbl-wrap"><table><thead><tr><th>i</th><th>b<sub>i</sub></th><th>x</th><th>p (after squaring)</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1·3 = 3</td><td>3·3 = 9</td></tr><tr><td>1</td><td>1</td><td>3·9 = 27 ≡ 5</td><td>9·9 = 81 ≡ 4</td></tr><tr><td>2</td><td>0</td><td>5</td><td>4·4 = 16 ≡ 5</td></tr><tr><td>3</td><td>0</td><td>5</td><td>5·5 = 25 ≡ 3</td></tr><tr><td>4</td><td>1</td><td>5·3 = 15 ≡ 4</td><td>3·3 = 9</td></tr>
+</tbody></table></div>
+<p>So <b>3<sup>19</sup> ≡ 4 (mod 11)</b>.</p>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">04</span><h2>Try it</h2></div>
+<div class="lab" data-widget="modexp"></div><p class="mono">The Fermat presets run the Prime-Test check a<sup>n−1</sup> mod n on 341 and 561.</p>
+</section>
+<section class="blk reveal" id="pseudoprimes"><div class="sh"><span class="mono">05</span><h2>Pseudoprimes and Carmichael numbers</h2></div>
+<p>FLT works in one direction only: every prime passes the test, but some composites pass it too.</p>
+<div class="defn"><span class="mono">Definition</span><p>If b<sup>n−1</sup> ≡ 1 (mod n) and n is not prime, n is a <dfn data-g="g-pseudoprime">pseudoprime to base b</dfn>.</p></div>
+<p><b>Example:</b> 341 = 11·31 is not prime, but 2<sup>340</sup> ≡ 1 (mod 341), so it is a pseudoprime to base 2. Base 3 exposes it.</p>
+<div class="defn"><span class="mono">Definition</span><p>If n is composite and a pseudoprime to all possible bases, n is a <dfn data-g="g-carmichael">Carmichael number</dfn> (after Robert Carmichael). Example: <b>561 = 3·11·17</b>. Strictly, "all bases" means all bases that share no factor with n.</p></div>
+</section>
+<section class="blk reveal" id="prime-test"><div class="sh"><span class="mono">06</span><h2>Prime-Test(n)</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Prime-Test(n)</span>Monte Carlo</div><ol class="code"><li>a ← random(2, …, n − 2)</li><li>if a<sup>n−1</sup> ≡ 1 (mod n) then return prime (probably)</li><li>else return composite (definitely)</li></ol></div>
+<p>"Composite" is always right, because a prime would satisfy FLT. "Prime" can be wrong when n is a pseudoprime to the chosen base a.</p>
+<div class="thm"><span class="mono">Error bound</span><p>If n is <b>not</b> a Carmichael number, Prob(<dfn data-g="g-prime-test">Prime-Test</dfn>(n) is correct) ≥ 1/2. Re-running it k times makes the error probability at most <b>(1/2)<sup>k</sup></b>.</p></div>
+<p>Carmichael numbers are excluded because they fool the test for every base that shares no factor with n.</p>
+<p><b>Note:</b> below 10¹⁰ there are about 455 × 10⁶ primes and only 149 × 10³ pseudoprimes to base 2: about <b>1/3000</b>. Even the fixed base 2 is rarely fooled.</p>
+</section>
+<section class="blk reveal deep" id="midterm-review"><div class="sh"><span class="mono">07</span><h2>Midterm exam review</h2></div>
+<p>The question texts are not in the notes; these are the professor's worked answers. The notes also show a score table with remarks: Q1 "RG(a, b)", Q2 "RC".</p>
+<ul><li><b>#1.</b> (b) C = 11, A = 12 + 8 + 12 = 32. (c) 4 times. C and A are probably counts of comparisons and assignments, as in Quiz 1.</li>
+<li><b>#2.</b> a) n²(2√n) = <b>Θ(n<sup>2.5</sup>)</b>. b) ① <b>Θ((n²)!)</b>: log((n²)!) ≈ 2n² log n vs log((n!)²) = 2n log n. b) ② <b>Θ(n<sup>1.2</sup>)</b>: since log n &lt; n<sup>0.0001</sup>, n log n grows slower than n·n<sup>0.1</sup>. b) ③ Master Theorem with log₄ 2 = 1/2, case 2 → <b>Θ(√n log n)</b>.</li>
+<li><b>#3.</b> a) Yes · No, B ∈ NP-hard · U, F; the notes draw NP = co-NP with P inside, picture (b) of the class map. b) |V| = 18 + 3m, |E| = 9 + 6m, k = 9 + 2m: the <a href="clique-vc-is.html#3sat-to-vc">3SAT → VC</a> reduction with 9 variables and m clauses. c) f = (x₁ ∨ x₂ ∨ y) ∧ (x₁ ∨ x₂ ∨ ¬y) ∧ (¬x₁ ∨ x₃ ∨ z) ∧ (¬z ∨ x₄ ∨ ¬x₅) ∧ (x₁ ∨ ¬x₃ ∨ x₄): y pads the 2-literal clause and z splits the 4-literal clause, as in <a href="sat-3sat.html#sat-to-3sat">SAT → 3SAT</a>.</li>
+<li><b>#4.</b> IS(G, k) = S → VC(G, |V| − k), with C = V − S.</li></ul>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Reading FLT backwards.</b> a<sup>n−1</sup> ≡ 1 does not prove n is prime; pseudoprimes pass too.</p></div><div><p><b>Treating "prime" and "composite" answers alike.</b> Composite is certain; prime is only probable.</p></div><div><p><b>Computing a<sup>m</sup> before reducing.</b> Reduce mod n after every multiplication.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">FLT</span><p>Compute 2<sup>100</sup> mod 7.</p>
+<details><summary>Answer</summary><div class="ans"><p>7 is prime, so 2⁶ ≡ 1. 100 = 6·16 + 4, so 2<sup>100</sup> ≡ 2⁴ = 16 ≡ 2.</p><p class="final">2</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">Prime-Test</span><p>Run the Fermat check on n = 15 with a = 2.</p>
+<details><summary>Answer</summary><div class="ans"><p>2⁴ = 16 ≡ 1 (mod 15), so 2<sup>14</sup> = (2⁴)³·2² ≡ 4 ≠ 1.</p><p class="final">Composite (definitely)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">ModExp</span><p>How many squarings does ModExp do for m = 1000?</p>
+<details><summary>Answer</summary><div class="ans"><p>1000 = (1111101000)₂ has 10 bits: one squaring per bit.</p><p class="final">10 (Θ(log m))</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Prime-Test answers \"composite\". This is…","o":["probably right","always right","right half the time"],"a":1,"w":"A prime would satisfy FLT."},{"q":"561 is…","o":["prime","a Carmichael number","a pseudoprime to base 2 only"],"a":1,"w":"561 = 3·11·17 fools every coprime base."},{"q":"Time of ModExp for a^m mod n (bit operations):","o":["Θ(log n)","Θ(log³ n)","Θ(n)"],"a":1,"w":"Θ(log n) multiplications of Θ(log² n) each."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Primality Test: The Heist Edition</i>, lecture of 4 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="pattern-matching-selection.html"><span class="mono">← Previous</span><b>Pattern matching and selection</b></a><a class="nx" href="network-flow.html"><span class="mono">Next →</span><b>Networks, flows and cuts</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#flt">Fermat&#x27;s Little Theorem</a><a href="#modexp">Fast modular exponentiation</a><a href="#try-it">Try it</a><a href="#pseudoprimes">Pseudoprimes and Carmichael numbers</a><a href="#prime-test">Prime-Test(n)</a><a href="#midterm-review" class=deep>Midterm exam review</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

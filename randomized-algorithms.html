@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randomized algorithms · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="A randomized algorithm also reads a string of random bits. Las Vegas algorithms are always right but may give no answer; Monte Carlo algorithms always answer and are rarely wrong. Randomness also removes bad inputs: no input can force randomized quicksort into its worst case.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html" aria-current="page">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">⚄</div><div class="crumb"><span class="mono">Part 5</span><span class="mono">Randomization</span></div><h1>Randomized algorithms</h1><p class="lede">A randomized algorithm also reads a string of <b>random bits</b>. <b>Las Vegas</b> algorithms are always right but may give no answer; <b>Monte Carlo</b> algorithms always answer and are rarely wrong. Randomness also removes bad inputs: no input can force randomized quicksort into its worst case.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Lecture 28 Oct 2026</span><span class="mono">§13</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 6</b></summary><div class="story-body"><p>The Fox starts flipping coins. A random choice can make the plan fast, and it makes the Fox impossible to predict: no guard can set up a trap that always works. The price is that the Fox is sometimes unlucky.</p></div></details>
+<ul class="why"><li><span>Randomized algorithms are often much simpler than the best deterministic ones.</span></li><li><span>The error probability can be pushed as low as you like by repeating.</span></li></ul>
+</section>
+<section class="blk reveal" id="definition"><div class="sh"><span class="mono">02</span><h2>What a randomized algorithm is</h2></div>
+<div class="defn"><span class="mono">Definition</span><p>A <dfn data-g="g-randomized-algorithm">randomized algorithm</dfn> receives the input <b>and a string of random bits</b>. The random bits steer its choices, so two runs on the same input may behave differently.</p></div>
+<p><b>Sampling A[1..n]:</b> x = <dfn data-g="g-sample">sample(A)</dfn> means x = A[j], where j is chosen uniformly at random from {1, 2, …, n}. Every element has the same chance, 1/n.</p>
+</section>
+<section class="blk reveal" id="lv-vs-mc"><div class="sh"><span class="mono">03</span><h2>Las Vegas vs Monte Carlo</h2></div>
+<p><b>Example: is f identically zero?</b> Given an n-variable polynomial f(x₁, …, x<sub>n</sub>), is f zero for every input? Try random values (r₁, …, r<sub>n</sub>). If f(r) ≠ 0, output <b>false</b>: this is certain, because one nonzero value proves f is not zero. If f(r) = 0, f might be zero, or we were unlucky. Here the two kinds of algorithm differ:</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Answers</th><th>Correct?</th></tr></thead><tbody>
+<tr><td><b><dfn data-g="g-las-vegas">Las Vegas</dfn></b></td><td>sometimes gives no answer</td><td>always, when it answers</td></tr>
+<tr><td><b><dfn data-g="g-monte-carlo">Monte Carlo</dfn></b></td><td>always</td><td>most of the time; the error probability can be made negligible</td></tr>
+</tbody></table></div>
+<p class="view">Memory aid: Las Vegas never cheats you, but may send you home with nothing. Monte Carlo always pays out, but now and then the payout is fake.</p>
+</section>
+<section class="blk reveal" id="expected-time"><div class="sh"><span class="mono">04</span><h2>Average vs expected running time</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>For</th><th>Fixed</th><th>Averaged over</th></tr></thead><tbody>
+<tr><td>Average running time</td><td>a deterministic algorithm</td><td>the algorithm</td><td>the possible inputs</td></tr>
+<tr><td><dfn data-g="g-expected-time">Expected running time</dfn></td><td>a randomized algorithm</td><td>the input</td><td>the algorithm's own random choices</td></tr>
+</tbody></table></div>
+<p>The difference matters. A bad average case can be triggered by a bad input. A bad expected case can only come from bad luck, since no input forces it.</p>
+</section>
+<section class="blk reveal" id="above-median"><div class="sh"><span class="mono">05</span><h2>Monte Carlo: an element above the median</h2></div>
+<p>Given A[1..n] of distinct integers, n even, select one integer of A that is larger than Median(A).</p>
+<div class="algo"><div class="algo-h"><span class="mono">Alg. MC</span></div><ol class="code"><li>x ← −∞</li><li>repeat k times: y ← sample(A); if y &gt; x then x ← y</li><li>return x</li></ol></div>
+<p>So x is the largest of k random samples. One sample fails (y ≤ median) with probability 1/2, because half the elements are ≤ the median. The algorithm fails only if all k samples fail:</p>
+<div class="rule"><div class="eq"><span>Prob(success) = 1 − 1/2<sup><var>k</var></sup></span></div></div>
+<p>With <b>k = log n</b>, Prob(success) = 1 − 1/2<sup>log n</sup> = <b>1 − 1/n</b>, and the time is <b>Θ(log n)</b>. It always answers quickly, and is wrong only with probability 1/n.</p>
+<div class="lab no-print" data-widget="mcmedian"></div>
+</section>
+<section class="blk reveal" id="randomized-quicksort"><div class="sh"><span class="mono">06</span><h2>Randomized quicksort</h2></div>
+<p>Recall <a href="quicksort.html">quicksort and split</a> (§5.6). <dfn data-g="g-randomized-quicksort">Randomized quicksort</dfn> makes one change: choose the pivot at random, x = sample(A).</p>
+<p><b>Expected running time: Θ(n log n).</b> The worst case is still Θ(n²), but <b>no permutation of the input causes it</b>. Ordinary quicksort has bad inputs (for example, an already sorted array). Randomized quicksort has none; it can only be slow by bad luck, which is very unlikely.</p>
+</section>
+<section class="blk reveal" id="string-equality"><div class="sh"><span class="mono">07</span><h2>Testing string equality (§13.11)</h2></div>
+<p>Two parties A and B each hold one long string, x and y, and must decide over a network whether x = y. Sending the whole string would be slow.</p>
+<div class="algo"><div class="algo-h"><span class="mono">String equality</span></div><ol class="code wrap"><li>A extracts a random fingerprint of x, h(x).</li><li>A sends h(x) to B.</li><li>B tests whether h(x) = h(y) and notifies A.</li><li>If h(x) ≠ h(y), output x ≠ y. Otherwise the Monte Carlo way outputs x = y.</li></ol></div>
+<p><b>A <dfn data-g="g-fingerprint">fingerprint</dfn> function:</b> let I(x) be the integer represented by the bit string x, and p a prime. Define <b>h(x) = I(x) mod p = I<sub>p</sub>(x)</b>.</p>
+<ul><li>The number of bits to send is <b>O(log p)</b>: if p is not large, I<sub>p</sub>(x) is short.</li><li>If I<sub>p</sub>(x) ≠ I<sub>p</sub>(y) then x ≠ y, but the converse is not true.</li></ul>
+<div class="defn"><span class="mono">Definition</span><p>If x ≠ y and h(x) = h(y), we have a <dfn data-g="g-false-match">false match</dfn> (a failure).</p></div>
+<p>A Las Vegas version could only answer "x ≠ y"; when the fingerprints match, it would give no answer.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Swapping LV and MC.</b> Las Vegas is never wrong; Monte Carlo always answers.</p></div><div><p><b>Calling expected time an average over inputs.</b> It averages over the algorithm's coin flips for a fixed input.</p></div><div><p><b>Thinking randomized quicksort has a better worst case.</b> It is still Θ(n²); what changes is that no input causes it.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">MC</span><p>In the above-median algorithm with n = 1024, how many samples give success probability 1 − 1/n? What is the time?</p>
+<details><summary>Answer</summary><div class="ans"><p>k = log₂ 1024 = 10, success 1 − 1/1024.</p><p class="final">k = 10, Θ(log n)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">fingerprint</span><p>x = 1011 and y = 0110 with p = 5. Compute the fingerprints. Is this a false match?</p>
+<details><summary>Answer</summary><div class="ans"><p>I(x) = 11, 11 mod 5 = 1. I(y) = 6, 6 mod 5 = 1. Equal fingerprints, but x ≠ y.</p><p class="final">Yes, a false match</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">LV or MC</span><p>An algorithm sorts with random pivots and always returns a correctly sorted array, but its time varies. Las Vegas or Monte Carlo?</p>
+<details><summary>Answer</summary><div class="ans"><p>Always correct, random running time.</p><p class="final">Las Vegas (randomized quicksort)</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Monte Carlo algorithms…","o":["are always correct","always answer, rarely wrong","may give no answer"],"a":1,"w":"The error probability can be made negligible."},{"q":"Prob(success) of the above-median algorithm with k samples:","o":["1/2ᵏ","1 − 1/2ᵏ","k/n"],"a":1,"w":"It fails only if all k samples fail."},{"q":"If I_p(x) = I_p(y), then…","o":["x = y for sure","x and y may still differ","x ≠ y"],"a":1,"w":"That is a possible false match."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Randomized Algorithms: The Heist Edition</i>, lecture of 28 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13 (§13.11).</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="approximation-schemes.html"><span class="mono">← Previous</span><b>Approximation schemes</b></a><a class="nx" href="pattern-matching-selection.html"><span class="mono">Next →</span><b>Pattern matching and selection</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#definition">What a randomized algorithm is</a><a href="#lv-vs-mc">Las Vegas vs Monte Carlo</a><a href="#expected-time">Average vs expected running time</a><a href="#above-median">Monte Carlo: an element above the median</a><a href="#randomized-quicksort">Randomized quicksort</a><a href="#string-equality">Testing string equality (§13.11)</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

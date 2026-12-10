@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an algorithm is · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="A finite list of clear steps that turns an input into an output in finite time. Before we can analyse an algorithm, we also need to agree on how big its input is.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html" aria-current="page">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">A</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations and analysis</span></div><h1>What an algorithm is</h1><p class="lede">A finite list of clear steps that turns an input into an output in finite time. Before we can analyse an algorithm, we also need to agree on <b>how big its input is</b>.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Notes §1, §1.14</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Everything in this course is about algorithms: designing them, measuring them and proving things about them.</span></li><li><span>The four properties tell you when a recipe really is an algorithm.</span></li><li><span>The input size decides whether an algorithm counts as fast. Getting it wrong can turn an exponential algorithm into one that looks polynomial.</span></li></ul>
+</section>
+<section class="blk reveal" id="definition"><div class="sh"><span class="mono">02</span><h2>Definition</h2></div>
+<div class="defn"><span class="mono">Definition</span><p>An <dfn data-g="g-algorithm">algorithm</dfn> is a finite amount of steps, each of which may need one or more operations. Carried out on a set of inputs, it produces one or more outputs in a finite amount of time.</p></div>
+<h4>The properties of an algorithm</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Property</th><th>What it means</th></tr></thead><tbody>
+<tr><td><b><dfn data-g="g-definiteness">Definiteness</dfn></b></td><td>It must be clear what should be done at each step.</td></tr>
+<tr><td><b><dfn data-g="g-effectiveness">Effectiveness</dfn></b></td><td>Each step can, at least in principle, be carried out by a person with pencil and paper in a finite amount of time. Example: integer arithmetic.</td></tr>
+<tr><td><b>Input and output</b></td><td>It produces one or more outputs, and has zero or more inputs supplied from outside.</td></tr>
+<tr><td><b><dfn data-g="g-finiteness">Finiteness</dfn></b></td><td>It terminates after a finite number of operations.</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Zero inputs is allowed, zero outputs is not.</b> An algorithm that prints the first 100 primes has no input but still produces output.</p></div>
+</section>
+<section class="blk reveal" id="instance-and-input-size"><div class="sh"><span class="mono">03</span><h2>Instance and input size</h2></div>
+<p>An <dfn data-g="g-instance">instance</dfn> of a problem is the same thing as the input to an algorithm that solves it. An array of n integers is an instance of the sorting problem, and it is also the input to insertion sort.</p>
+<p>The <dfn data-g="g-input-size">input size</dfn> is not a precise measure. It follows convention and depends on the problem:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Problem area</th><th>Input size</th></tr></thead><tbody>
+<tr><td>Sorting and searching</td><td>the number of entries</td></tr>
+<tr><td>Graphs</td><td>the number of vertices and/or edges</td></tr>
+<tr><td>Computational geometry</td><td>the number of points, vertices, edges, segments or polygons</td></tr>
+<tr><td>Matrices</td><td>the dimensions of the matrices</td></tr>
+<tr><td>Number theory and cryptography</td><td>the number of <b>bits</b> of the input</td></tr>
+</tbody></table></div>
+<p><b>Matrices.</b> Adding two n × n matrices takes n² additions. That sounds quadratic, but the input already has n² entries, so it is <b>linear in the input size</b>.</p>
+</section>
+<section class="blk reveal" id="number-problems"><div class="sh"><span class="mono">04</span><h2>Number problems: count the bits</h2></div>
+<p>For a number n, the input size is its number of bits, <b>k = ⌈log(n + 1)⌉</b>. So n ≈ 2<sup>k</sup>.</p>
+<div class="rule"><div class="eq"><span><var>O</var>(√<var>n</var>) = <var>O</var>(2<sup><var>k</var>/2</sup>)</span></div><div class="terms"><div><var>n</var>the number itself</div><div><var>k</var>its number of bits</div></div></div>
+<p><b>Brute-force primality testing</b> tries every divisor up to √n, so it takes O(√n) steps. That looks fast. But in terms of the real input size k, it is O(2<sup>k/2</sup>): an <b>exponential</b> algorithm.</p>
+<h4>The same work, two input sizes</h4>
+<p>Two algorithms both sum the numbers 1 to n with exactly the same elementary operations:</p>
+<div class="two"><div class="algo"><div class="algo-h"><span class="mono">first</span>input is an array</div><ol class="code"><li>Input: A[1..n] with A[j] = j</li><li>sum ← 0</li><li>for j ← 1 to n</li><li>    sum ← sum + A[j]</li><li>end for</li></ol></div>
+<div class="algo"><div class="algo-h"><span class="mono">second</span>input is one number</div><ol class="code"><li>Input: a positive integer n</li><li>sum ← 0</li><li>for j ← 1 to n</li><li>    sum ← sum + j</li><li>end for</li></ol></div></div>
+<p><b>first</b> has input size n, so it runs in Θ(n): linear. <b>second</b> has input size k bits, so its time is Θ(n) = Θ(2<sup>k</sup>): exponential. The difference comes only from how we measure the input.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">05</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Using the value of a number as its size.</b> For number problems the size is the number of bits, so O(n) in the value is O(2<sup>k</sup>) in the size.</p></div><div><p><b>Calling matrix addition quadratic.</b> It is n² operations on n² entries: linear in the input size.</p></div><div><p><b>Forgetting finiteness.</b> A procedure that may loop forever on some input is not an algorithm.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">properties</span><p>A procedure says: "Pick a suitable number and divide by it." Which property of an algorithm does it break?</p>
+<details><summary>Answer</summary><div class="ans"><p>"Suitable" does not say exactly what to do, so the step is not clear.</p><p class="final">Definiteness</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">input size</span><p>An algorithm checks whether n is prime by trying d = 2, 3, …, ⌊√n⌋. Give its running time in terms of n and in terms of the input size k.</p>
+<details><summary>Answer</summary><div class="ans"><p>At most √n divisions: O(√n). Since n ≈ 2<sup>k</sup>, √n ≈ 2<sup>k/2</sup>.</p><p class="final">O(√n) = O(2<sup>k/2</sup>): exponential in the input size</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">input size</span><p>Multiplying two n × n matrices with the usual method takes n³ multiplications. What is this in terms of the input size N = 2n²?</p>
+<details><summary>Answer</summary><div class="ans"><p>n = √(N/2), so n³ = (N/2)<sup>1.5</sup>.</p><p class="final">Θ(N<sup>1.5</sup>)</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"How many inputs must an algorithm have?","o":["At least one","Zero or more","Exactly one"],"a":1,"w":"Zero or more inputs, but one or more outputs."},{"q":"What is the input size of a number-theory problem on n?","o":["n","The number of bits of n","√n"],"a":1,"w":"For number problems the size is the number of bits, about log n."},{"q":"Algorithm second sums 1 to n with input n. Its running time in the input size k is:","o":["Θ(k)","Θ(log k)","Θ(2ᵏ)"],"a":2,"w":"It loops n ≈ 2ᵏ times, which is exponential in k."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: what an algorithm is, properties, §1.14 input size.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, World Scientific, ch. 1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><span></span><a class="nx" href="asymptotic-notation.html"><span class="mono">Next →</span><b>O, Ω, Θ and o</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#definition">Definition</a><a href="#instance-and-input-size">Instance and input size</a><a href="#number-problems">Number problems: count the bits</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

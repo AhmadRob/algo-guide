@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximation algorithms · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="When the optimum is too slow to find, settle for a fast answer with a guarantee: never more than k away (a difference bound), or never more than R times the optimum (a ratio). Bin packing with First Fit and First Fit Decreasing is the first example.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html" aria-current="page">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">≈</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Approximation</span></div><h1>Approximation algorithms</h1><p class="lede">When the optimum is too slow to find, settle for a fast answer with a <b>guarantee</b>: never more than k away (a difference bound), or never more than R times the optimum (a ratio). Bin packing with First Fit and First Fit Decreasing is the first example.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Lecture 5 Oct 2026</span><span class="mono">Notes §14</span><span class="mono">CLRS ch. 35</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist</b></summary><div class="story-body"><p>The Fox must carry all the loot in the fewest getaway bags (each bag holds 1). Finding the perfect plan is too slow, so the Fox uses a fast rule with a promised quality: an approximation algorithm.</p></div></details>
+<ul class="why"><li><span>Part 3 showed many useful problems are NP-complete. We still need answers to them.</span></li><li><span>An approximation algorithm runs in polynomial time and proves how close its answer is.</span></li></ul>
+</section>
+<section class="blk reveal" id="coping"><div class="sh"><span class="mono">02</span><h2>Coping with hardness</h2></div>
+<p>When the optimum is too slow to find, there are three ways forward:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>What it gives up</th><th>In this guide</th></tr></thead><tbody>
+<tr><td><b>Approximation</b></td><td>exactness: a near-optimal answer plus a quality guarantee</td><td>Part 4</td></tr>
+<tr><td><b>Randomization</b></td><td>certainty: it makes random choices while running</td><td><a href="randomized-algorithms.html">Part 5</a></td></tr>
+<tr><td><b>Backtracking</b></td><td>speed in the worst case: builds solutions step by step and drops dead ends</td><td>listed in the course, not in the notes</td></tr>
+</tbody></table></div>
+<p>An <dfn data-g="g-approximation-algorithm">approximation algorithm</dfn> gives a "reasonable" solution plus a <b>performance bound</b>: a promise that it is never far from the optimum. It does not have to be optimal. Example: color a graph G with at most χ(G) + k or 2·χ(G) colors.</p>
+</section>
+<section class="blk reveal" id="difference-bound"><div class="sh"><span class="mono">03</span><h2>Difference bound</h2></div>
+<div class="rule"><div class="eq"><span>|<var>A</var>(<var>I</var>) − <var>Opt</var>(<var>I</var>)| ≤ <var class="r">k</var> for every instance <var>I</var> ∈ Π</span></div><div class="terms"><div><var>A(I)</var>the algorithm's value</div><div><var>Opt(I)</var>the optimal value</div><div><var>k</var>a constant</div></div></div>
+<p>A <dfn data-g="g-difference-bound">difference bound</dfn>: with Opt = 20 and k = 8, an answer of 24, 27 or 28 bags is fine; 29 is not.</p>
+<h4>Planar graph coloring has k = 1</h4>
+<p>Planar graphs need at most 4 colors. So:</p>
+<div class="algo"><div class="algo-h"><span class="mono">XPColor(G)</span>planar graph coloring</div><ol class="code"><li>if G is 2-colorable then return 2</li><li>else return 4</li></ol></div>
+<ul><li>2-colorable → 2 is exact.</li><li>Not 2-colorable → χ(G) is 3 or 4, so 4 is off by at most 1.</li></ul>
+<p class="view">A difference bound is not possible for every problem: the gap may have to grow with the input size. Knapsack is a proven example; see <a href="approximation-schemes.html#no-difference-bound">approximation schemes</a>.</p>
+</section>
+<section class="blk reveal" id="ratio"><div class="sh"><span class="mono">04</span><h2>The approximation ratio</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Problem type</th><th>Ratio R(A)</th></tr></thead><tbody>
+<tr><td>Minimization</td><td><b>A(I) / Opt(I)</b></td></tr><tr><td>Maximization</td><td><b>Opt(I) / A(I)</b></td></tr>
+</tbody></table></div>
+<p>The <dfn data-g="g-approximation-ratio">ratio</dfn> must hold for every I ∈ Π. Always R(A) ≥ 1, and closer to 1 is better. It measures <b>quality</b>, not running time. Example: 25 bags against an optimum of 20 gives R = 25/20 = 1.25, 25% more bags.</p>
+</section>
+<section class="blk reveal" id="bin-packing"><div class="sh"><span class="mono">05</span><h2>Bin packing</h2></div>
+<p><dfn data-g="g-bin-packing">Bin packing</dfn>: pack n items with sizes 0 &lt; s<sub>i</sub> ≤ 1 into the fewest unit-size bins.</p>
+<p><b>Example:</b> 0.1, 0.5, 0.7, 0.9, 0.2, 0.4. Optimal: B1 = [0.9, 0.1], B2 = [0.7, 0.2], B3 = [0.5, 0.4], so Opt = 3.</p>
+<div class="rule"><div class="eq"><span><var>Opt</var>(<var>I</var>) ≥ ⌈Σ <var>s</var><sub><var>i</var></sub>⌉</span></div></div>
+<p>This extreme lower bound rounds the total size up: here ⌈2.8⌉ = 3.</p>
+</section>
+<section class="blk reveal" id="first-fit"><div class="sh"><span class="mono">06</span><h2>First Fit (FF)</h2></div>
+<p><dfn data-g="g-first-fit">First Fit</dfn> takes the items in input order (no sorting). It packs a<sub>i</sub> into the <b>first</b> bin with at least s<sub>i</sub> left; if none fits, it opens a new bin.</p>
+<p><b>Example</b> → B1 = [0.1, 0.5, 0.2], B2 = [0.7], B3 = [0.9], B4 = [0.4], so FF = 4 (Opt = 3). The 0.4 fits nowhere: the free space is 0.2, 0.3 and 0.1.</p>
+<h4>Why FF is less than 2 × optimal</h4>
+<div class="thm"><span class="mono">Key fact</span><p><b>No two bins can both be half empty.</b> The items in the second bin would have fit in the first, and FF always tries the first bin first.</p></div>
+<p>So all bins but at most one are more than half full. With S = Σ s<sub>i</sub> and Opt(I) ≥ ⌈S⌉:</p>
+<div class="rule"><div class="eq"><span><var>FF</var>(<var>I</var>) &lt; ⌈2<var>S</var>⌉ ≤ 2⌈<var>S</var>⌉ ≤ 2·<var>Opt</var>(<var>I</var>)</span></div></div>
+<p>So <b>R(FF) &lt; 2</b>. An improved theorem gives <b>FF(I) ≤ (17/10)·Opt(I) + 2</b>. If Opt = 100, FF uses at most 172 bins, where the old bound allowed 199. It is stronger for large inputs; the + 2 can make it weaker for small ones.</p>
+</section>
+<section class="blk reveal" id="ffd"><div class="sh"><span class="mono">07</span><h2>First Fit Decreasing (FFD)</h2></div>
+<p><dfn data-g="g-ffd">FFD</dfn>: sort the items largest → smallest, then apply FF.</p>
+<p><b>Example:</b> 0.9, 0.7, 0.5, 0.4, 0.2, 0.1 → B1 = [0.9, 0.1], B2 = [0.7, 0.2], B3 = [0.5, 0.4], so FFD = 3 = optimal (FF used 4). Big items are the hardest to place, so placing them first helps. FFD is still not always optimal.</p>
+<div class="rule"><div class="eq"><span><var>FFD</var>(<var>I</var>) ≤ (11/9)·<var>Opt</var>(<var>I</var>) + 4</span></div><div class="terms"><div><var>11/9</var>≈ 1.22</div></div></div>
+<p>If Opt = 45, FFD uses at most 59 bins (a limit, not the actual count).</p>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">08</span><h2>Try it</h2></div>
+<div class="lab" data-widget="binpack"></div><p class="mono">Switch between FF, FFD, BF and BFD on the same items, or type your own.</p>
+</section>
+<section class="blk reveal" id="time-and-comparison"><div class="sh"><span class="mono">09</span><h2>Time, and FF vs FFD</h2></div>
+<p><b>FF:</b> each item may check every open bin: 1 + 2 + … + n = n(n + 1)/2 = <b>O(n²)</b> (5 items → 15 checks). <b>FFD:</b> sorting Θ(n log n) + FF O(n²) = <b>O(n²)</b>; the n² term dominates.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Aspect</th><th>FF</th><th>FFD</th></tr></thead><tbody>
+<tr><td>Order</td><td>input order</td><td>sorted, largest first</td></tr><tr><td>Rule</td><td>first bin that fits</td><td>same</td></tr><tr><td>Time</td><td>O(n²)</td><td>O(n²)</td></tr><tr><td>Bound</td><td>1.7·Opt + 2</td><td>(11/9)·Opt + 4</td></tr><tr><td>Example</td><td>4 bins</td><td>3 bins (optimal)</td></tr><tr><td>Use when</td><td>items arrive one by one</td><td>all items are known first</td></tr>
+</tbody></table></div>
+<p>FFD usually packs better, but it is not always optimal, nor better than FF on every input.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">10</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Inverting the ratio for maximization.</b> For a maximization problem R = Opt/A, so that R ≥ 1.</p></div><div><p><b>Reading a bound as the actual count.</b> (11/9)·45 + 4 = 59 is a ceiling, not what FFD will use.</p></div><div><p><b>Sorting in FF.</b> FF uses input order; only FFD sorts.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">11</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">FF vs FFD</span><p>Pack 0.6, 0.3, 0.5, 0.4, 0.2 with FF and with FFD. Give the lower bound too.</p>
+<details><summary>Answer</summary><div class="ans"><p>FF: B1 = [0.6, 0.3], B2 = [0.5, 0.4], B3 = [0.2] → 3 bins. FFD (0.6, 0.5, 0.4, 0.3, 0.2): B1 = [0.6, 0.4], B2 = [0.5, 0.3, 0.2] → 2 bins. ⌈Σ⌉ = ⌈2.0⌉ = 2.</p><p class="final">FF = 3, FFD = 2 = optimal</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">bounds</span><p>The optimum is 40 bins. What do the bounds FF &lt; 2·Opt and FF ≤ 1.7·Opt + 2 promise?</p>
+<details><summary>Answer</summary><div class="ans"><p>2·40 = 80, so at most 79 bins. 1.7·40 + 2 = 70.</p><p class="final">≤ 79 and ≤ 70 bins</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">ratio</span><p>A maximization algorithm returns 30 where the optimum is 45. What is R for this instance?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">R = Opt/A = 45/30 = 1.5</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">12</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Why can no two FF bins both be at most half full?","o":["FF sorts the items","the second bin’s items would have fit in the first","bins hold at most two items"],"a":1,"w":"FF always tries earlier bins first."},{"q":"FFD’s bound is…","o":["1.7·Opt + 2","(11/9)·Opt + 4","2·Opt"],"a":1,"w":"11/9 ≈ 1.22."},{"q":"Running time of FF on n items:","o":["O(n log n)","O(n²)","O(n)"],"a":1,"w":"Each item may scan every open bin."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">13</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Approximation Algorithms: The Heist Edition</i>, lecture of 5 Oct 2026.</li><li>ICS 553 course notes §14; T. H. Cormen et al., <i>Introduction to Algorithms</i> (CLRS), ch. 35.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="proof-template.html"><span class="mono">← Previous</span><b>The NP-completeness proof template</b></a><a class="nx" href="approximate-vertex-cover.html"><span class="mono">Next →</span><b>Approximate vertex cover</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#coping">Coping with hardness</a><a href="#difference-bound">Difference bound</a><a href="#ratio">The approximation ratio</a><a href="#bin-packing">Bin packing</a><a href="#first-fit">First Fit (FF)</a><a href="#ffd">First Fit Decreasing (FFD)</a><a href="#try-it">Try it</a><a href="#time-and-comparison">Time, and FF vs FFD</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

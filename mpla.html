@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPLA, Dinic and MPM · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="MCA is polynomial but depends on log C*. MPLA always augments along a shortest path, phase by phase in level graphs, and runs in O(n·m²) whatever the capacities. Dinic&#x27;s and MPM go faster with blocking flows.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html" aria-current="page">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">L₀…L₃</div><div class="crumb"><span class="mono">Part 6</span><span class="mono">Iterative improvement</span></div><h1>MPLA, Dinic and MPM</h1><p class="lede">MCA is polynomial but depends on log C*. <b>MPLA</b> always augments along a <b>shortest</b> path, phase by phase in <b>level graphs</b>, and runs in O(n·m²) whatever the capacities. Dinic's and MPM go faster with blocking flows.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Lecture 25 Nov 2026</span><span class="mono">§15.5–15.7</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 11</b></summary><div class="story-body"><p>Instead of the widest route, the Fox now always sends loot along a <b>shortest</b> route, the one through the fewest tunnels. That turns out to be fast no matter how big the capacities are.</p></div></details>
+<ul class="why"><li><span>MPLA's bound does not depend on the capacity values at all: strongly polynomial.</span></li><li><span>Level graphs are the base of Dinic's algorithm and MPM.</span></li></ul>
+</section>
+<section class="blk reveal" id="mca-time"><div class="sh"><span class="mono">02</span><h2>MCA: two theorems and its running time</h2></div>
+<div class="thm"><span class="mono">Theorem</span><ol><li>Starting from zero flow, there is a sequence of <b>at most m augmentations</b> that leads to a max flow.</li><li>MCA needs <b>O(m log C*)</b> augmentation steps, where C* is the maximum edge capacity in G.</li></ol></div>
+<p>Finding a path with the maximum bottleneck takes O(n²) with a version of Dijkstra's algorithm (§7.2). So MCA runs in <b>O(m·n²·log C*)</b>: polynomial in the input size, since log C* is about the number of bits of the largest capacity. Compare FF's O(m·|f*|).</p>
+</section>
+<section class="blk reveal" id="level-graph"><div class="sh"><span class="mono">03</span><h2>The level graph (§15.5)</h2></div>
+<div class="defn"><span class="mono">Definition</span><p><b>Level(u)</b> = the minimum number of edges in a path from s to u. The <dfn data-g="g-level-graph">level graph</dfn> is L = (V, E<sub>L</sub>) with E<sub>L</sub> = {(u, v) ∈ E | Level(v) = Level(u) + 1}: only edges that go exactly one level forward are kept.</p></div>
+</section>
+<section class="blk reveal" id="mpla"><div class="sh"><span class="mono">04</span><h2>Min path length augmentation</h2></div>
+<p><dfn data-g="g-mpla">MPLA</dfn>, by Edmonds and Karp: <b>choose an augmenting path p of minimum length |p|</b> (fewest edges), and increase the flow by B-cap(p).</p>
+<div class="algo"><div class="algo-h"><span class="mono">Alg. MPLA</span></div><ol class="code wrap"><li>f ← 0 for every e ∈ E</li><li>R ← G</li><li>repeat</li><li>    compute the level graph L from R by BFS, in O(m)</li><li>    while there is a path p from s to t in L: augment(p), so f ← f + B-cap(p), and remove the saturated edges from L and R</li><li>until t ∉ L</li></ol></div>
+<p>Each round of the outer loop is a <b>phase</b>.</p>
+</section>
+<section class="blk reveal" id="example"><div class="sh"><span class="mono">05</span><h2>MPLA example</h2></div>
+<p>Input: s→a 16, s→b 13, a→b 10, b→a 4, a→c 12, c→b 9, b→d 14, d→c 7, c→t 20, d→t 4.</p>
+<ul><li><b>Phase 1:</b> the level graph is s→a→c→t and s→b→d→t. Augment s, a, c, t by 12, then s, b, d, t by 4. <b>|f| = 16.</b></li><li><b>Phase 2:</b> rebuild the level graph from R. Augment s, b, d, c, t by 7. <b>|f| = 23.</b></li><li><b>Phase 3:</b> the level graph has no path to t, so t ∉ L and MPLA stops. <b>|f*| = 23.</b></li></ul>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">06</span><h2>Try it</h2></div>
+<div class="lab" data-widget="maxflow" data-modes="mpla,mca,ff" data-nets="clrs,notes"></div><p class="mono">L0, L1, … above each vertex are its levels in the current phase.</p>
+</section>
+<section class="blk reveal" id="running-time"><div class="sh"><span class="mono">07</span><h2>Running time and faster algorithms</h2></div>
+<ul><li>At most m augmentations per level graph.</li><li>At most n level graphs are computed.</li><li>Finding a shortest path takes O(m) by BFS.</li></ul>
+<p>So MPLA runs in <b>O(n·m²)</b>. It does not depend on the capacity values at all.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Time</th><th>Idea</th></tr></thead><tbody>
+<tr><td><dfn data-g="g-dinic">Dinic's</dfn></td><td>O(m·n²)</td><td>uses blocking flows (§15.6)</td></tr>
+<tr><td><dfn data-g="g-mpm">MPM</dfn> (Malhotra, Pramodh-Kumar, Maheshwari)</td><td>O(n³)</td><td>§15.7</td></tr>
+</tbody></table></div>
+<div class="defn"><span class="mono">Definition</span><p>Let H ⊆ G with s, t ∈ H. A flow f in H is a <dfn data-g="g-blocking-flow">blocking flow</dfn> if every path from s to t in H has at least one saturated edge: every route to the hideout has a tunnel that is completely full.</p></div>
+<div class="tip"><p><b>Dinic's algorithm, explained by Ahmed Abu Alrob</b> (class presentation): <a href="https://drive.google.com/file/d/1JM0n629AVwlyxX2SSS7IVfiOIKmwilnT/view?usp=sharing">video</a> · <a href="https://docs.google.com/presentation/d/1Qn-i7h70oSIgfHzon4TISCD-wUc4oJIJ/edit?usp=sharing&amp;ouid=116273018115798969771&amp;rtpof=true&amp;sd=true">slides</a>. MPM was presented by Abdullah Hashim. <a href="class-presentations.html">All presentations →</a></p></div>
+</section>
+<section class="blk reveal" id="all-maxflow"><div class="sh"><span class="mono">08</span><h2>All max-flow algorithms</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Path rule</th><th>Time</th></tr></thead><tbody>
+<tr><td>Ford–Fulkerson</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
+<tr><td>MCA</td><td>widest bottleneck</td><td>O(m·n²·log C*)</td></tr>
+<tr><td>MPLA</td><td>shortest path, by phases</td><td>O(n·m²)</td></tr>
+<tr><td>Dinic's</td><td>blocking flow per level graph</td><td>O(m·n²)</td></tr>
+<tr><td>MPM</td><td>§15.7</td><td>O(n³)</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">09</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Keeping sideways edges in L.</b> Only edges from level i to level i + 1 stay.</p></div><div><p><b>Not rebuilding L each phase.</b> After the phase's paths are used, levels change: recompute by BFS on the new R.</p></div><div><p><b>Mixing up O(n·m²) and O(m·n²).</b> MPLA is n·m²; Dinic's is m·n².</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">10</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">levels</span><p>In the MPLA example's first phase, give Level of every vertex.</p>
+<details><summary>Answer</summary><div class="ans"><p>s = 0; a, b = 1; c, d = 2; t = 3.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">compare</span><p>n = 100, m = 1000, C* = 2³⁰. Compare MCA's and MPLA's bounds.</p>
+<details><summary>Answer</summary><div class="ans"><p>MCA: m·n²·log C* = 1000 · 10⁴ · 30 = 3 × 10⁸. MPLA: n·m² = 100 · 10⁶ = 10⁸.</p><p class="final">MPLA's bound is smaller here</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">blocking flow</span><p>Is the flow after MPLA's phase 1 in the example a blocking flow in the first level graph?</p>
+<details><summary>Answer</summary><div class="ans"><p>Yes: a→c (12/12) and d→t (4/4) are saturated, so both level-graph paths s→a→c→t and s→b→d→t contain a full edge.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">11</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"MPLA augments along…","o":["the widest path","a shortest path","any path"],"a":1,"w":"Minimum path length."},{"q":"MPLA’s running time:","o":["O(n·m²)","O(m·|f*|)","O(n³)"],"a":0,"w":"At most n phases, m augmentations each, O(m) BFS."},{"q":"Which runs in O(n³)?","o":["Dinic’s","MPM","MCA"],"a":1,"w":"Malhotra, Pramodh-Kumar, Maheshwari."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">12</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – MPLA: The Heist Edition</i>, lecture of 25 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.4–15.7.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="mca.html"><span class="mono">← Previous</span><b>Ford–Fulkerson and MCA</b></a><a class="nx" href="matching.html"><span class="mono">Next →</span><b>Matching</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#mca-time">MCA: two theorems and its running time</a><a href="#level-graph">The level graph (§15.5)</a><a href="#mpla">Min path length augmentation</a><a href="#example">MPLA example</a><a href="#try-it">Try it</a><a href="#running-time">Running time and faster algorithms</a><a href="#all-maxflow">All max-flow algorithms</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

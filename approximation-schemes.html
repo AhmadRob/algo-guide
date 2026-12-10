@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximation schemes · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Knapsack can have no difference bound, but it does have a precision dial: for any ε, an algorithm within 1 + ε of the optimum. A PAS pays for precision with a bigger power of n; an FPAS stays polynomial in 1/ε too.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html" aria-current="page">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">1+ε</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Approximation</span></div><h1>Approximation schemes</h1><p class="lede">Knapsack can have no difference bound, but it does have a <b>precision dial</b>: for any ε, an algorithm within 1 + ε of the optimum. A <b>PAS</b> pays for precision with a bigger power of n; an <b>FPAS</b> stays polynomial in 1/ε too.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Lecture 26 Oct 2026</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 5</b></summary><div class="story-body"><p>The Fox hires a planner with a precision dial. Ask for a plan within 1 + ε of perfect, and the planner delivers, but a finer dial setting costs more planning time. Tonight's question: how fast does that cost grow?</p></div></details>
+<ul class="why"><li><span>Some NP-hard problems can be approximated as closely as you like; others cannot.</span></li><li><span>The difference between PAS and FPAS decides whether "as closely as you like" is affordable.</span></li></ul>
+</section>
+<section class="blk reveal" id="no-difference-bound"><div class="sh"><span class="mono">02</span><h2>Knapsack has no difference bound</h2></div>
+<p>A difference bound means |A(I) − Opt(I)| ≤ k for a constant k. It may not be possible for every problem, and knapsack is an example (textbook p. 386).</p>
+<div class="proof"><b>Proof by contradiction.</b> Suppose A solves knapsack with |A(I) − Opt(I)| ≤ k. From any instance I, build I′ with the same sizes, s′<sub>j</sub> = s<sub>j</sub>, and values v′<sub>j</sub> = (k + 1)·v<sub>j</sub>. A solution of I′ is also a solution of I with (k + 1) times the value, so A(I′) = (k + 1)·A(I) and Opt(I′) = (k + 1)·Opt(I).<br>Since |A(I′) − Opt(I′)| ≤ k, we get |(k + 1)·A(I) − (k + 1)·Opt(I)| ≤ k. Dividing by k + 1:<br><b>|A(I) − Opt(I)| ≤ ⌊k / (k + 1)⌋ = 0.</b><br>The floor is there because values are integers: a whole-number gap below 1 must be 0. So A is optimal, and it would solve an NP-complete problem exactly in polynomial time. No such A exists unless P = NP.</div>
+<p class="view">In the heist: a planner who promises "at most $99 off" is useless if the Fox counts prices in cents. The 99-cent error is less than a dollar, and whole-dollar prices can't differ by less than a dollar, so the error must be 0.</p>
+</section>
+<section class="blk reveal" id="pas"><div class="sh"><span class="mono">03</span><h2>Polynomial approximation scheme (PAS)</h2></div>
+<div class="defn"><span class="mono">Definition</span><p>A <dfn data-g="g-pas">PAS</dfn> is a family of algorithms {A<sub>ε</sub>, ε &gt; 0} such that <b>R(A<sub>ε</sub>) ≤ 1 + ε</b>. You choose ε, and you get an algorithm within 1 + ε of the optimum.</p></div>
+<p><b>Example:</b> knapsack has a PAS A<sub>ε</sub> with ε = 1/k that runs in <b>O(k·n<sup>k+1</sup>)</b>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>A<sub>ε</sub></th><th>R</th><th>k</th><th>Run time</th><th>At n = 10</th></tr></thead><tbody>
+<tr><td>A₁</td><td>2</td><td>1</td><td>O(n²)</td><td>100</td></tr>
+<tr><td>A₀.₅</td><td>1.5</td><td>2</td><td>O(2n³)</td><td>2,000</td></tr>
+<tr><td>A<sub>1/5</sub></td><td>1.2</td><td>5</td><td>O(5n⁶)</td><td>5 million</td></tr>
+</tbody></table></div>
+<p>For a fixed ε the time is polynomial in n, but the power of n grows with 1/ε. A finer dial gets expensive fast.</p>
+</section>
+<section class="blk reveal" id="subset-sum"><div class="sh"><span class="mono">04</span><h2>Subset sum</h2></div>
+<p><dfn data-g="g-subset-sum">Subset sum</dfn> (SS): given integers {a₁, …, a<sub>n</sub>} and a capacity C, find a subset with the largest sum ≤ C. It is knapsack where each item's value equals its size: the Fox just wants the bag as full as possible. <b>SS ∈ NPC.</b></p>
+</section>
+<section class="blk reveal" id="fpas"><div class="sh"><span class="mono">05</span><h2>Fully polynomial approximation scheme (FPAS)</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Polynomial in |I|?</th><th>Polynomial in 1/ε?</th></tr></thead><tbody>
+<tr><td>PAS</td><td>yes</td><td>not required (may be exponential)</td></tr>
+<tr><td><dfn data-g="g-fpas">FPAS</dfn></td><td>yes</td><td>yes</td></tr>
+</tbody></table></div>
+<p><b>Example:</b> SS has an FPAS A<sub>ε</sub> that runs in <b>Θ(n²/ε)</b> with R(A<sub>ε</sub>) = 1 + ε.</p>
+<ul><li>ε = 1/10: A<sub>ε</sub> = Θ(10n²) = Θ(n²), with R = 1.1.</li><li>ε = 1/n<sup>r</sup>: A<sub>ε</sub> = Θ(n<sup>r+2</sup>), still <b>polynomial</b>, with R = 1 + 1/n<sup>r</sup>, which is negligible.</li></ul>
+<p>With an FPAS the Fox can turn the dial almost to perfect and still plan in polynomial time. Compare the knapsack PAS above: going from R = 1.5 to R = 1.2 took the work from 2,000 to 5 million steps at n = 10.</p>
+</section>
+<section class="blk reveal" id="absolute-vs-asymptotic"><div class="sh"><span class="mono">06</span><h2>Absolute vs asymptotic ratios</h2></div>
+<div class="defn"><span class="mono">Absolute ratio</span><p>R(A) = inf{ r | R<sub>A</sub>(I) ≤ r for all instances I ∈ D(Π) }. A's solutions are within R(A)·Opt(I) for <b>all</b> instances.</p></div>
+<div class="defn"><span class="mono">Asymptotic ratio</span><p>R<sub>∞</sub>(A) = inf{ r ≥ 1 | for some integer N, R<sub>A</sub>(I) ≤ r for all I ∈ D(Π) with Opt(I) ≥ N }. The bound holds for instances with <b>large</b> optimal values; small ones are ignored.</p></div>
+<p><b>Example:</b> FF(I) ≤ 1.7·Opt(I) + 2. Dividing by Opt(I), the ratio is at most 1.7 + 2/Opt(I). The + 2 matters for tiny instances but fades for big ones, so FF has <dfn data-g="g-asymptotic-ratio">asymptotic ratio</dfn> 1.7. Small heists can go badly; big heists stay close to the plan.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Opt(I)</th><th>1</th><th>2</th><th>5</th><th>10</th><th>20</th><th>30</th></tr></thead><tbody><tr><td>1.7 + 2/Opt</td><td>3.70</td><td>2.70</td><td>2.10</td><td>1.90</td><td>1.80</td><td>1.77</td></tr></tbody></table></div>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Calling every PAS fast.</b> O(k·n<sup>k+1</sup>) is polynomial for each fixed k, but useless for small ε.</p></div><div><p><b>Forgetting the integer argument</b> in the no-difference-bound proof: the gap is below 1, and values are integers.</p></div><div><p><b>Mixing absolute and asymptotic ratios.</b> FF's 1.7 is asymptotic; its absolute bound needs the + 2.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">PAS</span><p>For the knapsack PAS with ε = 1/k, what is the running time for R = 1.25, and how many steps at n = 10?</p>
+<details><summary>Answer</summary><div class="ans"><p>R = 1 + 1/k = 1.25 gives k = 4. O(4·n⁵) = 4·10⁵.</p><p class="final">k = 4, O(4n⁵), 400,000 steps</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">FPAS</span><p>With the SS FPAS, what running time gives R = 1.01?</p>
+<details><summary>Answer</summary><div class="ans"><p>ε = 1/100, so Θ(n²/ε) = Θ(100n²).</p><p class="final">Θ(n²) with a constant of 100</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">asymptotic</span><p>An algorithm satisfies A(I) ≤ 1.5·Opt(I) + 3. What is its asymptotic ratio? Its ratio bound when Opt = 3?</p>
+<details><summary>Answer</summary><div class="ans"><p>The + 3 fades: R<sub>∞</sub> = 1.5. At Opt = 3: 1.5 + 3/3 = 2.5.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"An FPAS is polynomial in…","o":["|I| only","|I| and 1/ε","1/ε only"],"a":1,"w":"That is what fully means."},{"q":"Knapsack has no difference bound unless…","o":["P = NP","C is small","values are equal"],"a":0,"w":"Scaling values by k + 1 forces the error to 0."},{"q":"FF’s asymptotic ratio is…","o":["2","1.7","11/9"],"a":1,"w":"1.7 + 2/Opt → 1.7."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Approximation Schemes (PAS): The Heist Edition</i>, lecture of 26 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, p. 386.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="knapsack.html"><span class="mono">← Previous</span><b>The knapsack problem</b></a><a class="nx" href="randomized-algorithms.html"><span class="mono">Next →</span><b>Randomized algorithms</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#no-difference-bound">Knapsack has no difference bound</a><a href="#pas">Polynomial approximation scheme (PAS)</a><a href="#subset-sum">Subset sum</a><a href="#fpas">Fully polynomial approximation scheme (FPAS)</a><a href="#absolute-vs-asymptotic">Absolute vs asymptotic ratios</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

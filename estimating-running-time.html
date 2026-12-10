@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating running time · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Three standard ways to bound running time: count the iterations of the busiest line, count a basic operation, or write a recurrence. Turning loops into sums is the core skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html" aria-current="page">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">Σ</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations and analysis</span></div><h1>Estimating running time</h1><p class="lede">Three standard ways to bound running time: <b>count the iterations</b> of the busiest line, <b>count a basic operation</b>, or write a <b>recurrence</b>. Turning loops into sums is the core skill.</p><div class="meta"><span class="mono">≈ 7 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Notes §1.11</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Summing every operation exactly is cumbersome and often impossible. These techniques give the order of growth quickly.</span></li><li><span>There is no mechanical procedure that always works, so the examples here are the patterns to learn.</span></li></ul>
+</section>
+<section class="blk reveal" id="counting-iterations"><div class="sh"><span class="mono">02</span><h2>1. Counting iterations</h2></div>
+<p>Running time is often proportional to the number of passes through the loops. Find the statement executed the most, assume it costs constant time, and count how many times it runs.</p>
+<p><b>Loops become sums.</b> A loop is <b>simple</b> if its iterator increases by one. A simple loop becomes a summation: the iterator is the index, the starting value is the lower limit and the last value is the upper limit. Nested loops become nested sums. If a loop is <b>not simple</b>, introduce a new simple iterator and keep the relationship between the two.</p>
+</section>
+<section class="blk reveal" id="sums"><div class="sh"><span class="mono">03</span><h2>Sums you need</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Sum</th><th>Closed form</th><th>Order</th></tr></thead><tbody>
+<tr><td>1 + 2 + … + n</td><td>n(n + 1)/2</td><td>Θ(n²)</td></tr>
+<tr><td>1² + 2² + … + n²</td><td>n(n + 1)(2n + 1)/6</td><td>Θ(n³)</td></tr>
+<tr><td>1³ + 2³ + … + n³</td><td>n²(n + 1)²/4</td><td>Θ(n⁴)</td></tr>
+<tr><td>1 + 2 + … + √n</td><td>√n(√n + 1)/2</td><td>Θ(n)</td></tr>
+<tr><td>2⁰ + 2¹ + … + 2ⁿ</td><td>2ⁿ⁺¹ − 1</td><td>Θ(2ⁿ)</td></tr>
+<tr><td>1 + 1/2 + 1/4 + …</td><td>&lt; 2</td><td>Θ(1)</td></tr>
+</tbody></table></div>
+<p><b>Pattern:</b> Σ i<sup>c</sup> is Θ(n<sup>c+1</sup>). The power goes up by one.</p>
+<p><b><dfn data-g="g-geometric-series">Geometric series</dfn>.</b> Each term is a constant multiple of the previous one. A doubling series is about twice its last term: 1 + 2 + 4 + … + 1024 = 2·1024 − 1, and 4 + 8 + … + 512 = 2·512 − 4 = 1020 (twice the last term minus the first). A halving series 1 + 1/2 + … + 1/32 = 2 − 1/32 never exceeds 2.</p>
+<div class="tip"><p><b>Key idea.</b> When the ratio is above 1, a geometric sum is Θ(its last term). When it is below 1, it is Θ(its first term): n + n/2 + n/4 + … &lt; 2n = Θ(n). This is also why the Master Theorem has three cases: the cost per level is a geometric series dominated by the first level, the last level, or neither.</p></div>
+</section>
+<section class="blk reveal" id="five-loops"><div class="sh"><span class="mono">04</span><h2>Five loop examples</h2></div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count1</span>Θ(n<sup>1.5</sup>)</div><ol class="code"><li>k ← ⌊√n⌋</li><li>for j ← 1 to k</li><li>    for i ← 1 to j²</li><li>        count ← count + 1</li></ol></div>
+<p>The inner line runs Σ<sub>j=1..k</sub> j² = k(k + 1)(2k + 1)/6 = Θ(k³). With k = √n this is <b>Θ(n<sup>1.5</sup>)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count2</span>Θ(n log n)</div><ol class="code"><li>for i ← 1 to n</li><li>    for j ← 1 to ⌊n/i⌋</li><li>        count ← count + 1</li></ol></div>
+<p>The count is Σ<sub>i</sub> ⌊n/i⌋. Since n/i − 1 &lt; ⌊n/i⌋ ≤ n/i, the sum is squeezed to about n ln n: <b>Θ(n log n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count3</span>Θ(n), n = 2<sup>k</sup></div><ol class="code"><li>i ← 1</li><li>while i ≤ n</li><li>    for j ← 1 to i</li><li>        count ← count + 1</li><li>    i ← 2i</li></ol></div>
+<p>The while loop is not simple: i = 1, 2, 4, …, n. Let i = 2<sup>r</sup> with r from 0 to k = log n. The count is Σ 2<sup>r</sup> = 2<sup>k+1</sup> − 1 = 2n − 1: <b>Θ(n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count4</span>Θ(n), n = 2<sup>k</sup></div><ol class="code"><li>while n ≥ 1</li><li>    for j ← 1 to n</li><li>        count ← count + 1</li><li>    n ← n/2</li></ol></div>
+<p>The iterator goes n, n/2, …, 1, which is 2<sup>k</sup>, 2<sup>k−1</sup>, …, 2<sup>0</sup>. With i = 2<sup>r</sup> the sum is exactly the one in count3: <b>Θ(n)</b>.</p>
+</div>
+<div class="two">
+<div class="algo"><div class="algo-h"><span class="mono">count5</span>Θ(n log log n)</div><ol class="code"><li>for i ← 1 to n</li><li>    j ← 2</li><li>    while j ≤ n</li><li>        j ← j²</li><li>        count ← count + 1</li></ol></div>
+<p>j = 2, 2², 2⁴, 2⁸, …, 2<sup>2<sup>k</sup></sup> = n: it is squared each time. Let j = 2<sup>2<sup>r</sup></sup>, so r goes from 0 to k = log log n. The inner loop runs log log n + 1 times, so the count is n(log log n + 1): <b>Θ(n log log n)</b>.</p>
+</div>
+</section>
+<section class="blk reveal" id="basic-operations"><div class="sh"><span class="mono">05</span><h2>2. Counting a basic operation</h2></div>
+<p>When counting iterations is awkward, as with merge, find a <dfn data-g="g-basic-operation">basic operation</dfn>: an elementary operation whose frequency is the highest, to within a constant factor. Its count gives the order of the running time.</p>
+<p><b>Merge.</b> Each element is moved from A to B once, and then all n are copied back: exactly 2n assignments, and no other operation happens more than 2n times. So assignment is the basic operation and merge is Θ(n). Comparison is not basic in general for merge (there may be only one comparison), but it is when the two halves have about equal size, as inside bottom-up merge sort.</p>
+<p><b>Typical choices:</b> element comparisons for searching and sorting, scalar multiplication for matrix multiplication, pointer updates for linked list traversal, visiting a node for graph traversal.</p>
+<p><b>Bottom-up merge sort</b> inherits comparisons from merge. The total is between (n log n)/2 and n log n − n + 1, both Ω(n log n) and O(n log n), so it runs in Θ(n log n).</p>
+<div class="trap"><p><b>Choosing wrong: modified insertion sort.</b> If binary search finds the insertion position, comparisons total only O(n log n). But comparison is no longer the basic operation: the shifting assignments are the same as in normal insertion sort, O(n²). So the running time is O(n²), not O(n log n). Always check that your operation really has the highest frequency.</p></div>
+<p><b>When no single operation is basic,</b> bound the total of two or more. Multiplying the first k numbers of an array and adding the rest uses k multiplications plus n − k additions: n operations in total, so Θ(n).</p>
+</section>
+<section class="blk reveal" id="recurrences-intro"><div class="sh"><span class="mono">06</span><h2>3. Using a recurrence</h2></div>
+<p>For recursive algorithms, the running time is usually a recurrence, like T(n) = 2T(n/2) + n. We can also use recurrences for non-recursive algorithms by bounding the count of a basic operation.</p>
+<p><b>Binary search.</b> Let C(n) be the worst-case number of comparisons. Then C(n) ≤ 1 if n = 1, and C(n) ≤ C(⌊n/2⌋) + 1 if n ≥ 2. Each step halves n and adds 1, so C(n) ≤ C(1) + ⌊log n⌋ = ⌊log n⌋ + 1. So binary search runs in O(log n). <a href="recurrences.html">More on recurrences →</a></p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Multiplying loop bounds blindly.</b> count3 has a log n loop around a loop of up to n, yet it is Θ(n), not Θ(n log n). Sum the actual inner counts.</p></div><div><p><b>Picking an operation that is not basic.</b> See modified insertion sort above.</p></div><div><p><b>Forgetting the +1 in the doubling sum.</b> Σ<sub>r=0..k</sub> 2<sup>r</sup> = 2<sup>k+1</sup> − 1, which is 2n − 1 when n = 2<sup>k</sup>.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">geometric</span><p>Compute 3 + 6 + 12 + … + 384.</p>
+<details><summary>Answer</summary><div class="ans"><p>Doubling series: twice the last term minus the first. 2·384 − 3.</p><p class="final">765</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">nested loops</span><p>How many times does the innermost line run? <code>for i ← 1 to n; for j ← 1 to i; for k ← 1 to j: count ← count + 1</code></p>
+<details><summary>Answer</summary><div class="ans"><p>Σ<sub>i</sub> Σ<sub>j≤i</sub> j = Σ<sub>i</sub> i(i + 1)/2 = n(n + 1)(n + 2)/6.</p><p class="final">Θ(n³)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">non-simple loop</span><p>Give the order of: <code>i ← n; while i ≥ 1: (for j ← 1 to i: count ← count + 1); i ← ⌊i/3⌋</code></p>
+<details><summary>Answer</summary><div class="ans"><p>The inner loop runs n + n/3 + n/9 + … times: a geometric series with ratio 1/3, dominated by its first term, at most 3n/2.</p><p class="final">Θ(n)</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">basic operation</span><p>Why is "number of comparisons" a bad basic operation for modified insertion sort (binary search for the position)?</p>
+<details><summary>Answer</summary><div class="ans"><p>Comparisons drop to O(n log n), but the shifts are still Θ(n²) in the worst case. Shifts happen far more often, so they decide the running time.</p><p class="final">Running time is O(n²), driven by assignments</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Σ i² for i = 1..n is…","o":["Θ(n²)","Θ(n³)","Θ(n² log n)"],"a":1,"w":"Σ i^c is Θ(n^(c+1))."},{"q":"count3 doubles i and runs an inner loop of i steps. Its order is…","o":["Θ(n log n)","Θ(n)","Θ(log n)"],"a":1,"w":"1 + 2 + 4 + … + n = 2n − 1."},{"q":"n + n/2 + n/4 + … is…","o":["Θ(n log n)","Θ(n)","Θ(log n)"],"a":1,"w":"Ratio below 1: dominated by the first term."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.11 Estimating the running time, summations and geometric progression.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1 (Algorithms count1 to count5).</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="space-and-optimal.html"><span class="mono">← Previous</span><b>Space and optimal algorithms</b></a><a class="nx" href="worst-average-amortized.html"><span class="mono">Next →</span><b>Worst, average and amortized</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#counting-iterations">1. Counting iterations</a><a href="#sums">Sums you need</a><a href="#five-loops">Five loop examples</a><a href="#basic-operations">2. Counting a basic operation</a><a href="#recurrences-intro">3. Using a recurrence</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

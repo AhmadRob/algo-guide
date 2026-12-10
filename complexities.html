@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every bound on one page · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Running times, ratios and bounds for every algorithm and problem in the course.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html" aria-current="page">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Every bound on one page</h1><p class="lede">Running times, space, ratios and key formulas for every algorithm and problem in the course. Each row links to its topic.</p></div>
+<section class="blk" id="notation"><div class="sh"><span class="mono">Part 1</span><h2>Notation and recurrences</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Fact</th><th>Formula</th></tr></thead><tbody>
+<tr><td><a href="asymptotic-notation.html#o-omega-theta">O / Ω / Θ</a></td><td>f ≤ c·g / f ≥ c·g / c₁g ≤ f ≤ c₂g for n ≥ n₀</td></tr>
+<tr><td><a href="asymptotic-notation.html#little-o-and-classes">Hierarchy</a></td><td>1 ≺ log log n ≺ log n ≺ √n ≺ n<sup>3/4</sup> ≺ n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n! ≺ 2<sup>n²</sup></td></tr>
+<tr><td><a href="estimating-running-time.html#sums">Σ i<sup>c</sup></a></td><td>Θ(n<sup>c+1</sup>); Σ i = n(n + 1)/2; Σ 2<sup>i</sup> (i ≤ k) = 2<sup>k+1</sup> − 1</td></tr>
+<tr><td><a href="space-and-optimal.html">Space vs time</a></td><td>S(n) = O(T(n)); comparison sorting is Ω(n log n)</td></tr>
+<tr><td><a href="recurrences.html#master-with-logs">Master theorem</a></td><td>T(n) = aT(n/b) + Θ(n<sup>k</sup> log<sup>p</sup> n): log<sub>b</sub> a &gt; k → n<sup>log<sub>b</sub> a</sup>; = k → n<sup>k</sup> log<sup>p+1</sup> n (p &gt; −1), n<sup>k</sup> log log n (p = −1), n<sup>k</sup> (p &lt; −1); &lt; k → n<sup>k</sup> log<sup>p</sup> n (p ≥ 0), n<sup>k</sup> (p &lt; 0)</td></tr>
+<tr><td><a href="worst-average-amortized.html">Doubling array</a></td><td>2n − 1 assignments in total: Θ(1) amortized</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk" id="sorting"><div class="sh"><span class="mono">Part 2</span><h2>Searching and sorting</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Exact counts</th></tr></thead><tbody>
+<tr><td><a href="searching.html#linear-search">Linear search</a></td><td>Θ(1)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(1)</td><td>average (n + 1)/2</td></tr>
+<tr><td><a href="searching.html#binary-search">Binary search</a></td><td>Θ(1)</td><td>Θ(log n)</td><td>Θ(log n)</td><td>Θ(1)</td><td>≤ ⌊log n⌋ + 1</td></tr>
+<tr><td><a href="merge-sort.html#merge">Merge</a></td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>min(n₁, n₂) … n − 1 comparisons; 2n assignments</td></tr>
+<tr><td><a href="merge-sort.html#bottom-up">Bottom-up merge sort</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>(n log n)/2 … n log n − n + 1</td></tr>
+<tr><td><a href="simple-sorts.html#selection-sort">Selection sort</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n(n − 1)/2 always</td></tr>
+<tr><td><a href="simple-sorts.html#insertion-sort">Insertion sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n − 1 … n(n − 1)/2</td></tr>
+<tr><td><a href="simple-sorts.html#bubble-sort">Bubble sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td></td></tr>
+<tr><td><a href="radix-sort.html">Radix sort</a></td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(n)</td><td>not comparison-based</td></tr>
+<tr><td><a href="quicksort.html">Quicksort</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>O(n) stack</td><td>split: n − 1; average ≈ 2n ln n</td></tr>
+<tr><td>Heap sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(1)</td><td>covered later</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk" id="hardness"><div class="sh"><span class="mono">Part 3</span><h2>Hardness</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Problem</th><th>Class</th><th>Proved by</th></tr></thead><tbody>
+<tr><td>2-Coloring, sorted?</td><td>P</td><td>no odd cycle; one pass</td></tr>
+<tr><td>Circuit-SAT</td><td>NP-complete</td><td>first NP-complete problem</td></tr>
+<tr><td><a href="sat-3sat.html">SAT, 3SAT</a></td><td>NP-complete</td><td>Circuit-SAT ∝ SAT ∝ 3SAT</td></tr>
+<tr><td><a href="clique-vc-is.html">Clique, VC, IS</a></td><td>NP-complete</td><td>SAT ∝ Clique, SAT ∝ VC, VC ↔ IS, Clique ∝ IS</td></tr>
+<tr><td><a href="reductions.html#hc-to-ts">HC, TSP, Directed HC</a></td><td>NP-complete</td><td>HC ∝ TSP, HC ∝ Directed HC</td></tr>
+<tr><td><a href="co-np.html#3sat-to-3color">3Color</a></td><td>NP-complete</td><td>3SAT ∝ 3Color</td></tr>
+<tr><td><a href="co-np.html#co-np">UNSAT, TAUT</a></td><td>Co-NP-complete</td><td>complement of SAT; ¬f</td></tr>
+<tr><td>Factoring, graph isomorphism</td><td>suspected NPI</td><td></td></tr>
+</tbody></table></div>
+<p>Exact verify and build bounds for all ten reductions: <a href="proof-template.html#exact-bounds">the proof template page</a>.</p>
+</section>
+<section class="blk" id="approximation"><div class="sh"><span class="mono">Part 4</span><h2>Approximation</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Guarantee</th><th>Time</th></tr></thead><tbody>
+<tr><td><a href="approximation-algorithms.html#difference-bound">XPColor</a></td><td>planar coloring</td><td>difference ≤ 1</td><td>polynomial</td></tr>
+<tr><td><a href="approximation-algorithms.html#first-fit">First Fit</a></td><td>bin packing</td><td>&lt; 2·Opt; ≤ 1.7·Opt + 2</td><td>O(n²)</td></tr>
+<tr><td><a href="approximation-algorithms.html#ffd">FFD</a></td><td>bin packing</td><td>≤ (11/9)·Opt + 4</td><td>O(n²)</td></tr>
+<tr><td><a href="approximate-vertex-cover.html#best-fit">BF / BFD</a></td><td>bin packing</td><td>17/10 / 11/9</td><td></td></tr>
+<tr><td><a href="approximate-vertex-cover.html#vertex-cover">Greedy VC</a></td><td>vertex cover</td><td>unbounded</td><td></td></tr>
+<tr><td><a href="approximate-vertex-cover.html#vertex-cover">XVC</a></td><td>vertex cover</td><td>R = 2</td><td></td></tr>
+<tr><td><a href="approximate-etsp.html#xetsp">XETSP</a></td><td>Euclidean TSP</td><td>R &lt; 2</td><td>MST: Kruskal O(m log n), Prim Θ(n²)</td></tr>
+<tr><td><a href="knapsack.html#dp">Knapsack DP</a></td><td>0/1 knapsack</td><td>exact</td><td>Θ(nC) pseudo-polynomial; Θ(C) space</td></tr>
+<tr><td><a href="knapsack.html#fractional">Fractional greedy</a></td><td>fractional knapsack</td><td>exact</td><td>Θ(n log n)</td></tr>
+<tr><td><a href="knapsack.html#xks">XKS</a></td><td>0/1 knapsack</td><td>R ≤ 2</td><td>Θ(n log n)</td></tr>
+<tr><td><a href="approximation-schemes.html#pas">Knapsack PAS</a></td><td>0/1 knapsack</td><td>1 + 1/k</td><td>O(k·n<sup>k+1</sup>)</td></tr>
+<tr><td><a href="approximation-schemes.html#fpas">Subset sum FPAS</a></td><td>subset sum</td><td>1 + ε</td><td>Θ(n²/ε)</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk" id="randomization"><div class="sh"><span class="mono">Part 5</span><h2>Randomization</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Type</th><th>Time</th><th>Error</th></tr></thead><tbody>
+<tr><td><a href="randomized-algorithms.html#above-median">Above the median</a></td><td>Monte Carlo</td><td>Θ(log n) with k = log n</td><td>1/2<sup>k</sup> = 1/n</td></tr>
+<tr><td><a href="randomized-algorithms.html#randomized-quicksort">Randomized quicksort</a></td><td>Las Vegas</td><td>expected Θ(n log n); worst Θ(n²)</td><td>none</td></tr>
+<tr><td><a href="randomized-algorithms.html#string-equality">String equality</a></td><td>Monte Carlo</td><td>O(log p) bits sent</td><td>false match</td></tr>
+<tr><td><a href="pattern-matching-selection.html#randomized-matching">Pattern matching</a></td><td>Monte Carlo</td><td>expected O(n + m)</td><td>false match</td></tr>
+<tr><td><a href="pattern-matching-selection.html#quickselect">QuickSelect</a></td><td>Las Vegas</td><td>expected Θ(n), 4n comparisons; worst Θ(n²)</td><td>none</td></tr>
+<tr><td><a href="primality-test.html#modexp">ModExp</a></td><td>deterministic</td><td>Θ(log m) multiplications; Θ(log³ n)</td><td></td></tr>
+<tr><td><a href="primality-test.html#prime-test">Prime-Test</a></td><td>Monte Carlo</td><td>Θ(log³ n) per try</td><td>≤ 1/2 per try (not Carmichael); (1/2)<sup>k</sup> after k</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk" id="flow-matching"><div class="sh"><span class="mono">Part 6</span><h2>Flow and matching</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Rule</th><th>Time</th></tr></thead><tbody>
+<tr><td><a href="mca.html#ford-fulkerson">Ford–Fulkerson</a></td><td>max flow</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
+<tr><td><a href="mca.html#mca">MCA</a></td><td>max flow</td><td>widest path</td><td>O(m·n²·log C*)</td></tr>
+<tr><td><a href="mpla.html#mpla">MPLA</a></td><td>max flow</td><td>shortest path, phases</td><td>O(n·m²)</td></tr>
+<tr><td><a href="mpla.html#running-time">Dinic's</a></td><td>max flow</td><td>blocking flows</td><td>O(m·n²)</td></tr>
+<tr><td><a href="mpla.html#running-time">MPM</a></td><td>max flow</td><td></td><td>O(n³)</td></tr>
+<tr><td><a href="matching-algorithms.html#bimatch1">BIMATCH1</a></td><td>bipartite matching</td><td>max flow, capacities 1</td><td>O(n³) with MPM</td></tr>
+<tr><td><a href="closing-remarks.html#bimatch2">BIMATCH2</a></td><td>bipartite matching</td><td>Hungarian trees by BFS</td><td>O(n·m) = O(n³)</td></tr>
+<tr><td><a href="closing-remarks.html#remarks">Hopcroft–Karp</a></td><td>bipartite matching</td><td></td><td>O(n<sup>2.5</sup>)</td></tr>
+<tr><td><a href="closing-remarks.html#remarks">GMatching</a></td><td>general matching</td><td></td><td>O(n·m) = O(n³)</td></tr>
+</tbody></table></div>
+<p><b>Facts:</b> |f| = f(S, T) for every cut; |f| ≤ c(S, T); max flow = min cut; |E<sub>f</sub>| ≤ 2|E|; |M ⊕ p| = |M| + 1; M is max iff it has no augmenting path.</p>
+</section>
+<footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

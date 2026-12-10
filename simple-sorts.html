@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection, insertion and bubble sort · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Three simple quadratic sorts. Selection sort always makes n(n − 1)/2 comparisons. Insertion sort and bubble sort adapt to the input: Θ(n) on sorted input, Θ(n²) in the worst case. All three sort in place.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html" aria-current="page">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">n²</div><div class="crumb"><span class="mono">Part 2</span><span class="mono">Searching and sorting</span></div><h1>Selection, insertion and bubble sort</h1><p class="lede">Three simple quadratic sorts. <b>Selection sort</b> always makes n(n − 1)/2 comparisons. <b>Insertion sort</b> and <b>bubble sort</b> adapt to the input: Θ(n) on sorted input, Θ(n²) in the worst case. All three sort in place.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="mono dots" aria-label="Difficulty 1 of 3"><i class="f"></i><i class=""></i><i class=""></i> difficulty</span><span class="mono">Algorithms 1.4, 1.5, 1.17</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>They are the baseline that merge sort and quicksort beat.</span></li><li><span>Insertion sort is the standard example of best, average and worst cases that differ.</span></li></ul>
+</section>
+<section class="blk reveal" id="selection-sort"><div class="sh"><span class="mono">02</span><h2>Selection sort</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.4</span>Selection Sort</div><div class="algo-io"><p><b>Input:</b> An array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] sorted in nondecreasing order</p></div><ol class="code"><li>for i ← 1 to n − 1</li><li>    k ← i</li><li>    for j ← i + 1 to n   {find the ith smallest}</li><li>        if A[j] &lt; A[k] then k ← j</li><li>    end for</li><li>    if k ≠ i then interchange A[i] and A[k]</li><li>end for</li></ol></div>
+<p><dfn data-g="g-selection-sort">Selection sort</dfn> repeatedly finds the smallest element of the unsorted part and places it at the start of that part. First it puts the smallest element of the whole array in A[1], then the smallest of the rest in A[2], and so on.</p>
+<p><b>Complexity.</b> Always exactly <b>n(n − 1)/2 comparisons</b>, so best, average and worst are all Θ(n²). It makes between 0 and n − 1 interchanges, each costing 3 assignments. Space Θ(1): it sorts <dfn data-g="g-in-place">in place</dfn>.</p>
+</section>
+<section class="blk reveal no-print" id="try-selection"><div class="sh"><span class="mono">03</span><h2>Try selection sort</h2></div>
+<div class="lab" data-widget="sortviz" data-algo="selection"></div>
+</section>
+<section class="blk reveal" id="insertion-sort"><div class="sh"><span class="mono">04</span><h2>Insertion sort</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.5</span>Insertion Sort</div><div class="algo-io"><p><b>Input:</b> An array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] sorted in nondecreasing order</p></div><ol class="code"><li>for i ← 2 to n</li><li>    x ← A[i]</li><li>    j ← i − 1</li><li>    while (j &gt; 0) and (A[j] &gt; x)</li><li>        A[j+1] ← A[j]</li><li>        j ← j − 1</li><li>    end while</li><li>    A[j+1] ← x</li><li>end for</li></ol></div>
+<p><dfn data-g="g-insertion-sort">Insertion sort</dfn> builds the sorted array one element at a time. Starting from A[2], it compares the current element x with the elements before it, shifting larger elements one position right until x's place is found. The number of comparisons depends on the order of the input.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(n)</td><td>Sorted input: each element needs 1 comparison → n − 1.</td></tr>
+<tr><td>Average</td><td>Θ(n²)</td><td>Elements typically move through part of the sorted subarray: about n²/4.</td></tr>
+<tr><td>Worst</td><td>Θ(n²)</td><td>Decreasing input: each element is compared with all before it → n(n − 1)/2.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>In place.</td></tr>
+</tbody></table></div>
+<p><b>Key note:</b> comparisons are between n − 1 and n(n − 1)/2. Element assignments = comparisons + n − 1.</p>
+</section>
+<section class="blk reveal no-print" id="try-insertion"><div class="sh"><span class="mono">05</span><h2>Try insertion sort</h2></div>
+<div class="lab" data-widget="sortviz" data-algo="insertion"></div><p class="mono">Compare "Sorted (best)" with "Reversed (worst)" and watch the comparison counter.</p>
+</section>
+<section class="blk reveal" id="bubble-sort"><div class="sh"><span class="mono">06</span><h2>Bubble sort</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.17</span>Bubble Sort</div><div class="algo-io"><p><b>Input:</b> An array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] sorted in nondecreasing order</p></div><ol class="code"><li>i ← 1; sorted ← false</li><li>while i ≤ n − 1 and not sorted</li><li>    sorted ← true</li><li>    for j ← n down to i + 1</li><li>        if A[j] &lt; A[j−1] then</li><li>            interchange A[j] and A[j−1]</li><li>            sorted ← false</li><li>        end if</li><li>    end for</li><li>    i ← i + 1</li><li>end while</li></ol></div>
+<p><dfn data-g="g-bubble-sort">Bubble sort</dfn> repeatedly compares adjacent elements and interchanges them if they are in the wrong order. This version scans <b>right to left</b>, so after each pass the smallest element of the unsorted part has moved to the front. The flag <code>sorted</code> stops it early if a whole pass makes no interchange.</p>
+<p><b>Complexity.</b> Best Θ(n) on sorted input (one pass, n − 1 comparisons). Average and worst Θ(n²). Space Θ(1).</p>
+</section>
+<section class="blk reveal no-print" id="try-bubble"><div class="sh"><span class="mono">07</span><h2>Try bubble sort</h2></div>
+<div class="lab" data-widget="sortviz" data-algo="bubble"></div>
+</section>
+<section class="blk reveal" id="compare"><div class="sh"><span class="mono">08</span><h2>Side by side</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr></thead><tbody>
+<tr><td>Selection</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td></tr>
+<tr><td>Insertion</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td></tr>
+<tr><td>Bubble</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">09</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Saying selection sort is faster on sorted input.</b> It still makes n(n − 1)/2 comparisons; only the interchanges drop to 0.</p></div><div><p><b>Forgetting bubble sort's early stop.</b> Without the sorted flag, its best case would be Θ(n²) too.</p></div><div><p><b>Confusing the scan direction.</b> This bubble sort scans from n down to i + 1, so small elements move to the front.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">10</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">selection</span><p>Run selection sort on [5, 3, 8, 1]. How many comparisons and interchanges?</p>
+<details><summary>Answer</summary><div class="ans"><p>i = 1: min is 1 at position 4, swap → [1, 3, 8, 5]. i = 2: min 3 is in place. i = 3: min 5 at position 4, swap → [1, 3, 5, 8]. Comparisons 3 + 2 + 1.</p><p class="final">6 comparisons, 2 interchanges</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">insertion</span><p>How many comparisons does insertion sort make on [1, 2, 3, 4, 5]? On [5, 4, 3, 2, 1]?</p>
+<details><summary>Answer</summary><div class="ans"><p>Sorted: one per element from A[2] on, n − 1. Reversed: n(n − 1)/2.</p><p class="final">4 and 10</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">bubble</span><p>Bubble sort on [2, 1, 3, 4]: how many passes does it make?</p>
+<details><summary>Answer</summary><div class="ans"><p>Pass 1 swaps 1 and 2 (sorted ← false). Pass 2 makes no swap, so sorted stays true and the loop stops.</p><p class="final">2 passes</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">11</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Which sort makes the same number of comparisons on every input of size n?","o":["Insertion sort","Selection sort","Bubble sort"],"a":1,"w":"Always n(n − 1)/2."},{"q":"Insertion sort on already sorted input makes…","o":["n − 1 comparisons","n(n − 1)/2 comparisons","0 comparisons"],"a":0,"w":"One comparison per element from A[2]."},{"q":"Bubble sort is Θ(n) in the best case because…","o":["it scans right to left","the sorted flag stops it after a pass with no swaps","it uses binary search"],"a":1,"w":"One clean pass ends the loop."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">12</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithms 1.4, 1.5 and 1.17.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="merge-sort.html"><span class="mono">← Previous</span><b>Merge and bottom-up merge sort</b></a><a class="nx" href="radix-sort.html"><span class="mono">Next →</span><b>Radix sort</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#selection-sort">Selection sort</a><a href="#try-selection">Try selection sort</a><a href="#insertion-sort">Insertion sort</a><a href="#try-insertion">Try insertion sort</a><a href="#bubble-sort">Bubble sort</a><a href="#try-bubble">Try bubble sort</a><a href="#compare">Side by side</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

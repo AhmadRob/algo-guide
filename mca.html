@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ford–Fulkerson and MCA · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Ford–Fulkerson keeps augmenting along any path in the residual graph until none is left. Its running time depends on the capacity values, which can make it exponential. MCA fixes that by always choosing the path with the widest bottleneck.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html" aria-current="page">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">Δ</div><div class="crumb"><span class="mono">Part 6</span><span class="mono">Iterative improvement</span></div><h1>Ford–Fulkerson and MCA</h1><p class="lede"><b>Ford–Fulkerson</b> keeps augmenting along any path in the residual graph until none is left. Its running time depends on the capacity <b>values</b>, which can make it exponential. <b>MCA</b> fixes that by always choosing the path with the widest bottleneck.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Lecture 18 Nov 2026</span><span class="mono">§15.4</span><span class="mono">Algorithm 15.1</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 10</b></summary><div class="story-body"><p>The Fox now wants the <b>maximum</b> loot per hour from vault to hideout. The plan: keep finding a route that still has spare room, and push more loot along it. The only question is which route to pick.</p></div></details>
+<ul class="why"><li><span>Every max-flow algorithm in the course is Ford–Fulkerson with a rule for choosing the path.</span></li><li><span>The 500 / 1 example shows why the rule matters: 1000 steps versus 2.</span></li></ul>
+</section>
+<section class="blk reveal" id="recall"><div class="sh"><span class="mono">02</span><h2>Recall: residual graph and augmenting path</h2></div>
+<ul><li><b><dfn data-g="g-residual-capacity">Residual capacity</dfn>:</b> r(u, v) = c(u, v) − f(u, v). Sending flow on u → v also creates room r(v, u) = f(u, v) going back: an undo edge.</li><li><b><dfn data-g="g-residual-graph">Residual graph</dfn> R:</b> all edges with r(u, v) &gt; 0.</li><li><b><dfn data-g="g-augmenting-path">Augmenting path</dfn> p:</b> a path from s to t in R.</li><li><b>Bottleneck capacity Δ</b> (B in the notes): the smallest r(u, v) on p, how much more p can carry.</li></ul>
+<p><a href="residual-graphs.html">The full residual graphs page →</a></p>
+</section>
+<section class="blk reveal" id="ford-fulkerson"><div class="sh"><span class="mono">03</span><h2>Ford–Fulkerson</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 15.1</span>FORD–FULKERSON · input a network (G, s, t, c), output a flow</div><ol class="code wrap"><li>Initialize the residual graph: R ← G.</li><li>for each edge (u, v) ∈ E: f(u, v) ← 0</li><li>while there is an augmenting path p = s, …, t in R:</li><li>    Δ ← the bottleneck capacity of p</li><li>    for each edge (u, v) in p: f(u, v) ← f(u, v) + Δ</li><li>    update the residual graph R</li></ol></div>
+<p><b>Note:</b> <dfn data-g="g-ford-fulkerson">FF</dfn> works for <b>integer capacities</b>: each step adds at least 1, so it must stop.</p>
+<h4>FF on the example graph G</h4>
+<p>Capacities: s→a 6, s→b 5, b→a 5, a→c 9, c→b 9, b→d 6, c→d 3, c→t 2, d→t 8.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Augmenting path</th><th>B</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>s, a, c, t</td><td>2</td><td>2</td></tr><tr><td>2</td><td>s, b, d, t</td><td>5</td><td>7</td></tr><tr><td>3</td><td>s, a, c, d, t</td><td>3</td><td>10</td></tr>
+</tbody></table></div>
+<p>So <b>|f*| = 2 + 5 + 3 = 10</b>. After step 1, R has s → a = 4 with undo a → s = 2, a → c = 7 with c → a = 2, and c → t = 0 with t → c = 2.</p>
+</section>
+<section class="blk reveal" id="why-slow"><div class="sh"><span class="mono">04</span><h2>Why FF can be slow</h2></div>
+<p>The time of FF depends on the <b>values</b> of the input, not just its size. In the notes' example, every edge has capacity 500 except b → a, which has capacity 1. With bad luck, FF picks p = s, b, a, t (B = 1), then p = s, a, b, t (B = 1) through the undo edge a → b, and keeps zig-zagging: <b>1000 iterations</b> to reach |f*| = 1000.</p>
+<ul><li>Each iteration adds at least 1, so there are at most |f*| iterations.</li><li>Each augmenting path is found in O(m) by DFS.</li><li>So the total is <b>O(m·|f*|)</b>, which is <b>exponential in the input size</b>: writing 1000 takes about 10 bits, but FF may need 1000 steps.</li></ul>
+</section>
+<section class="blk reveal" id="mca"><div class="sh"><span class="mono">05</span><h2>Maximum capacity augmentation (§15.4)</h2></div>
+<p><dfn data-g="g-mca">MCA</dfn> improves FF. It is a heuristic by Edmonds and Karp: <b>choose the augmenting path with the maximum bottleneck capacity</b>.</p>
+<p><b>On the 500 / 1 example:</b> p = s, a, t with B = 500, then p = s, b, t with B = 500. |f*| = 1000 in just <b>2 iterations</b>.</p>
+<p><b>On graph G:</b></p>
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Widest augmenting path</th><th>B</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>s, a, c, b, d, t</td><td>6</td><td>6</td></tr><tr><td>2</td><td>s, b, c, t or s, b, c, d, t (tie)</td><td>2</td><td>8</td></tr><tr><td>3</td><td>s, b, c, t or s, b, a, c, t (tie)</td><td>2</td><td>10</td></tr>
+</tbody></table></div>
+<p>No more augmenting paths, so |f*| = 6 + 2 + 2 = 10, the same value as FF. In steps 2 and 3 the path uses b → c against the edge c → b: an undo edge that reroutes some of the 6 units sent in step 1.</p>
+<div class="tip"><p><b>Background: Dijkstra's algorithm.</b> MCA finds the widest path with a version of Dijkstra's shortest-path algorithm (§7.2), in O(n²); see <a href="mpla.html#mca-time">MCA's running time</a>. Dijkstra's algorithm was a class presentation (Ali Alsinan). <a href="class-presentations.html">All presentations →</a></p></div>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">06</span><h2>Try it</h2></div>
+<div class="lab" data-widget="maxflow" data-modes="ff,mca,unlucky" data-nets="notes,zigzag"></div><p class="mono">Pick "500 / 1" and compare "FF, unlucky choices" with MCA.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Calling O(m·|f*|) polynomial.</b> |f*| is a value, not a size: it can be exponential in the number of bits.</p></div><div><p><b>Ignoring undo edges</b> when looking for paths. Both MCA steps 2 and 3 on G need one.</p></div><div><p><b>Thinking MCA finds a bigger flow.</b> It finds the same max flow, in fewer steps.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">bottleneck</span><p>A path has residual capacities 7, 3, 9, 4. What is Δ, and what is the new |f| if the old one was 12?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">Δ = 3, |f| = 15</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">running time</span><p>FF runs on a graph with m = 50 edges and |f*| = 10⁶. Bound its running time. How many bits does 10⁶ take?</p>
+<details><summary>Answer</summary><div class="ans"><p>O(m·|f*|) = O(5 × 10⁷). 10⁶ needs about 20 bits, so the time is exponential in that part of the input size.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">MCA</span><p>In the 500 / 1 network, which path does MCA choose first, and why not s, b, a, t?</p>
+<details><summary>Answer</summary><div class="ans"><p>s, a, t (or s, b, t) has bottleneck 500. s, b, a, t has bottleneck 1 because of b → a.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"FF’s running time is…","o":["O(m·|f*|)","O(n·m²)","O(n³)"],"a":0,"w":"At most |f*| augmentations of O(m) each."},{"q":"MCA chooses the path with…","o":["the fewest edges","the largest bottleneck","the smallest bottleneck"],"a":1,"w":"Maximum capacity augmentation."},{"q":"On the 500 / 1 network, MCA needs…","o":["2 iterations","500 iterations","1000 iterations"],"a":0,"w":"Two paths of bottleneck 500."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – MCA: The Heist Edition</i>, lecture of 18 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.4, Algorithm 15.1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="residual-graphs.html"><span class="mono">← Previous</span><b>Residual graphs</b></a><a class="nx" href="mpla.html"><span class="mono">Next →</span><b>MPLA, Dinic and MPM</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#recall">Recall: residual graph and augmenting path</a><a href="#ford-fulkerson">Ford–Fulkerson</a><a href="#why-slow">Why FF can be slow</a><a href="#mca">Maximum capacity augmentation (§15.4)</a><a href="#try-it">Try it</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

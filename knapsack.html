@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The knapsack problem · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="Three ways to fill one bag. Dynamic programming is always right but pseudo-polynomial. Fractional greedy is optimal when items can be cut. XKS is a fast greedy for whole items that is never worse than half the optimum.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html" aria-current="page">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">V[i,j]</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Approximation</span></div><h1>The knapsack problem</h1><p class="lede">Three ways to fill one bag. <b>Dynamic programming</b> is always right but pseudo-polynomial. <b>Fractional greedy</b> is optimal when items can be cut. <b>XKS</b> is a fast greedy for whole items that is never worse than half the optimum.</p><div class="meta"><span class="mono">≈ 7 min read</span><span class="mono dots" aria-label="Difficulty 3 of 3"><i class="f"></i><i class="f"></i><i class="f"></i> difficulty</span><span class="mono">Lecture 14 Oct 2026</span><span class="mono">§6.6, §7.1</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<details class="story"><summary><span class="mono">Story mode</span><b>The heist, part 4</b></summary><div class="story-body"><p>The Fox has one bag of capacity C, and every piece of loot has a size and a value. Which pieces should go in? Tonight the Fox tries two plans: a careful planning table that is always right (dynamic programming), and a quick greedy grab that is at most 2 times worse.</p></div></details>
+<ul class="why"><li><span>Knapsack shows the gap between pseudo-polynomial and polynomial time.</span></li><li><span>The XKS proof is a model ratio-2 argument for a maximization problem.</span></li></ul>
+</section>
+<section class="blk reveal" id="dp"><div class="sh"><span class="mono">02</span><h2>Dynamic programming (§6.6)</h2></div>
+<p><b>Subproblem:</b> V[i, j] = the max value from filling a knapsack of capacity j with items {u₁, …, u<sub>i</sub>}.</p>
+<div class="tbl-wrap"><table><thead><tr><th>V[i, j] =</th><th>when</th></tr></thead><tbody>
+<tr><td>0</td><td>i = 0 or j = 0</td></tr>
+<tr><td>V[i − 1, j]</td><td>j &lt; s<sub>i</sub> (u<sub>i</sub> does not fit)</td></tr>
+<tr><td>max{ V[i − 1, j], V[i − 1, j − s<sub>i</sub>] + v<sub>i</sub> }</td><td>otherwise: skip u<sub>i</sub>, or take it</td></tr>
+</tbody></table></div>
+<p>Fill an (n + 1) × (C + 1) table row by row. Row 0 and column 0 are all 0, and the answer is in the last cell, V[n, C]. For a walkthrough of how such a table is filled (a different example), see this <a href="https://www.youtube.com/watch?v=qxWu-SeAqe4">knapsack DP video</a>.</p>
+<p><b>Time: Θ(nC)</b>, which is <dfn data-g="g-pseudo-polynomial">pseudo-polynomial</dfn>: it grows with the number C, not with the input size (C takes only log C bits). <b>Space: O(nC)</b>, reducible to <b>Θ(C)</b>, since each row only needs the row above it.</p>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">03</span><h2>Try it</h2></div>
+<div class="lab" data-widget="knapdp" data-c="9" data-items="[[3,2],[4,3],[5,1],[2,7]]"></div><p class="mono">The notes' example: C = 9, items u₁ … u₄ as (value, size). The two amber cells are the ones each new cell reads.</p>
+</section>
+<section class="blk reveal" id="example-table"><div class="sh"><span class="mono">04</span><h2>The example, filled in</h2></div>
+<div class="tbl-wrap"><table class="dp"><thead><tr><th>i \ j</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody>
+<tr><th>0</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>1 (3, 2)</th><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><th>2 (4, 3)</th><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><th>3 (5, 1)</th><td>0</td><td>5</td><td>5</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+<tr><th>4 (2, 7)</th><td>0</td><td>5</td><td>5</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+</tbody></table></div>
+<p>V[4, 9] = <b>12</b>: take u₁, u₂ and u₃ (size 6).</p>
+</section>
+<section class="blk reveal" id="fractional"><div class="sh"><span class="mono">05</span><h2>Fractional knapsack (§7.1)</h2></div>
+<p>In <dfn data-g="g-fractional-knapsack">fractional knapsack</dfn> items can be cut, so any part of an item may be taken. Sort by v<sub>i</sub>/s<sub>i</sub> in decreasing order, take whole items while they fit, then take just the fraction of the next item that fills the bag. This greedy is <b>optimal</b>, in Θ(n log n) for the sort.</p>
+<p><b>On the C = 9 example:</b> take u₃, u₁ and u₂ (size 6, value 12), then 3/7 of u₄ (value 2 · 3/7 ≈ 0.86). Total ≈ <b>12.86</b>, a little more than the 0/1 optimum of 12.</p>
+</section>
+<section class="blk reveal" id="xks"><div class="sh"><span class="mono">06</span><h2>XKS: a ratio-2 greedy</h2></div>
+<div class="algo"><div class="algo-h"><span class="mono">XKS</span>approximate 0/1 knapsack</div><ol class="code wrap"><li>Sort the items by v<sub>i</sub>/s<sub>i</sub> (value per unit of size) in decreasing order.</li><li>Consider the items one by one, and add u<sub>i</sub> to S if it fits in the space left.</li><li>Return the better of the greedy bag G and the single most valuable item v<sub>max</sub>.</li></ol></div>
+<p>On the example the ratios are u₃ = 5, u₁ = 1.5, u₂ ≈ 1.33 and u₄ ≈ 0.29. <dfn data-g="g-xks">XKS</dfn> takes u₃, u₁ and u₂ (size 6), and u₄ does not fit: value 12, optimal here.</p>
+<div class="trap"><p><b>Steps 1–2 alone are not enough.</b> With C = 100, item A (value 2, size 1) and item B (value 100, size 100), greedy takes A first and then B does not fit: 2 instead of 100. That is why step 3 also considers the single best item (assume every s<sub>i</sub> ≤ C).</p></div>
+<div class="thm"><span class="mono">Theorem (HW)</span><p><b>R(XKS) ≤ 2.</b></p></div>
+<div class="proof"><b>Proof.</b> If greedy fits every item, it is optimal. Otherwise let u<sub>k</sub> be the first item, in ratio order, that does not fit. Greedy already took u₁, …, u<sub>k−1</sub>, so G ≥ v₁ + … + v<sub>k−1</sub>.<ol><li>Opt ≤ Frac, because every 0/1 bag is also a fractional bag.</li><li>Frac ≤ v₁ + … + v<sub>k−1</sub> + v<sub>k</sub>, because fractional greedy takes u₁, …, u<sub>k−1</sub> whole and only part of u<sub>k</sub>.</li><li>So Opt ≤ G + v<sub>k</sub> ≤ G + v<sub>max</sub> ≤ 2·max(G, v<sub>max</sub>) = 2·XKS(I).</li></ol>For maximization R = Opt(I)/XKS(I), so R(XKS) ≤ 2.</div>
+</section>
+<section class="blk reveal deep" id="reviews"><div class="sh"><span class="mono">07</span><h2>HW and quiz review</h2></div>
+<p><b>3-SAT ∝ 3-Color</b> (CLRS §34, Exercise 34-3, parts c and d–f). <a href="co-np.html#3sat-to-3color">The full reduction →</a></p>
+<h4>Quiz Q1: complexity of each problem</h4>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Problem</th><th>Complexity</th><th>Why</th></tr></thead><tbody>
+<tr><td>a</td><td>sorted array of n integers: find the average</td><td>Θ(n)</td><td>every number must be added; sorting does not help</td></tr>
+<tr><td>b</td><td>n distinct integers: find one that is neither the max nor the min</td><td>Θ(1)</td><td>look at any 3 elements; the middle one works</td></tr>
+<tr><td>c</td><td>n integers: is the list sorted?</td><td>Θ(n)</td><td>one pass comparing neighbours</td></tr>
+<tr><td>d</td><td>two arrays of size n: a common element, if any</td><td>Θ(n log n)</td><td>sort one (n log n), binary search each item of the other (n log n)</td></tr>
+</tbody></table></div>
+<p><b>Q2.</b> T(n) = 9T(n/3) + 3n². log₃ 9 = 2 and 3n² = Θ(n²): Master Theorem case 2, <b>T(n) = Θ(n² log n)</b>.</p>
+<h4>Q3: True, False or Unknown</h4>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Statement</th><th>Answer</th></tr></thead><tbody>
+<tr><td>a</td><td>P ≠ NP</td><td>Unknown</td></tr>
+<tr><td>b</td><td>If A is NP-complete and A ∝ B, then B is NP-hard.</td><td>True</td></tr>
+<tr><td>c</td><td>If a problem is in P, its complement is also in P.</td><td>True</td></tr>
+<tr><td>d</td><td>If a problem is NP-complete, it is reduced to every problem in NP.</td><td>False (the notes mark both F and U)</td></tr>
+</tbody></table></div>
+<p>For (d) the direction is backwards: every problem in NP reduces to an NP-complete problem, not the other way round.</p>
+<p><b>HW: P, NP and co-NP.</b> The notes show the four possible relationships (see <a href="co-np.html#class-picture">the class picture</a>). HW marks: (a) F if P ≠ NP, since (a) needs P = NP. (c): P ≠ NP ⇔ co-P ≠ co-NP, and co-P = P because P is closed under complement. (d) T.</p>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">08</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Calling Θ(nC) polynomial.</b> It is pseudo-polynomial: exponential in the number of bits of C.</p></div><div><p><b>Using fractional greedy for 0/1 knapsack.</b> It is only optimal when items can be cut.</p></div><div><p><b>Forgetting v<sub>max</sub> in XKS.</b> Without it the ratio is unbounded.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">DP</span><p>Items (value, size): (6, 2), (10, 3), (12, 4); C = 5. Fill the last row of the DP table and give the answer.</p>
+<details><summary>Answer</summary><div class="ans"><p>Row 1: 0 0 6 6 6 6. Row 2: 0 0 6 10 10 16. Row 3: j = 4: max(10, 0 + 12) = 12; j = 5: max(16, V[2, 1] + 12 = 12) = 16.</p><p class="final">Row 3: 0 0 6 10 12 16; answer 16 (take items 1 and 2)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">fractional</span><p>Same items, C = 5, fractional. What is the optimum?</p>
+<details><summary>Answer</summary><div class="ans"><p>Ratios: 3, 3.33, 3. Take item 2 (size 3, value 10), then item 1 (size 2, value 6): the bag is full.</p><p class="final">16 (no cut needed here)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">XKS</span><p>C = 10. Items (value, size): (3, 1), (20, 10). What do steps 1–2 return, and what does XKS return?</p>
+<details><summary>Answer</summary><div class="ans"><p>Ratios 3 and 2. Greedy takes (3, 1), then (20, 10) does not fit: G = 3. v<sub>max</sub> = 20.</p><p class="final">Steps 1–2: 3. XKS: max(3, 20) = 20 (optimal)</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Knapsack DP runs in Θ(nC). This is…","o":["polynomial","pseudo-polynomial","exponential in n"],"a":1,"w":"Polynomial in the value of C, not in its bit size."},{"q":"Fractional knapsack is solved optimally by…","o":["DP only","greedy by value/size","XKS"],"a":1,"w":"Sort by vᵢ/sᵢ and cut the last item."},{"q":"Why does XKS also look at v_max?","o":["to speed it up","without it the ratio is unbounded","to handle ties"],"a":1,"w":"The C = 100 example."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 – Knapsack Problem: The Heist Edition</i>, lecture of 14 Oct 2026 (online).</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §6.6 and §7.1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="approximate-etsp.html"><span class="mono">← Previous</span><b>Approximate Euclidean TSP</b></a><a class="nx" href="approximation-schemes.html"><span class="mono">Next →</span><b>Approximation schemes</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#dp">Dynamic programming (§6.6)</a><a href="#try-it">Try it</a><a href="#example-table">The example, filled in</a><a href="#fractional">Fractional knapsack (§7.1)</a><a href="#xks">XKS: a ratio-2 greedy</a><a href="#reviews" class=deep>HW and quiz review</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>

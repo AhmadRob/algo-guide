@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O, Ω, Θ and o · Algo.guide</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="We describe running time by how fast it grows as n grows, ignoring constant factors and lower-order terms. O is an upper bound, Ω a lower bound, Θ a tight bound, and o says one function is negligible next to another.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a><a href="class-presentations.html">Class presentations</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF) ↓</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF) ↓</a></div><div class="part"><h4><span class="mono">Part 1</span>Foundations and analysis</h4><ul><li><a href="what-is-an-algorithm.html">What an algorithm is</a></li><li><a href="asymptotic-notation.html" aria-current="page">O, Ω, Θ and o</a></li><li><a href="space-and-optimal.html">Space and optimal algorithms</a></li><li><a href="estimating-running-time.html">Estimating running time</a></li><li><a href="worst-average-amortized.html">Worst, average and amortized</a></li><li><a href="recurrences.html">Recurrences and the Master Theorem</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Searching and sorting</h4><ul><li><a href="searching.html">Linear and binary search</a></li><li><a href="merge-sort.html">Merge and bottom-up merge sort</a></li><li><a href="simple-sorts.html">Selection, insertion and bubble sort</a></li><li><a href="radix-sort.html">Radix sort</a></li><li><a href="quicksort.html">Quicksort</a></li><li><a href="sorting-compared.html">Comparing the sorts</a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Hardness</h4><ul><li><a href="graphs-review.html">Graphs and trees review</a></li><li><a href="p-and-np.html">Decision problems, P and NP</a></li><li><a href="reductions.html">Reductions and NP-completeness</a></li><li><a href="sat-3sat.html">Circuit-SAT, SAT and 3SAT</a></li><li><a href="clique-vc-is.html">Clique, vertex cover and independent set</a></li><li><a href="co-np.html">Co-NP and the class map</a></li><li><a href="proof-template.html">The NP-completeness proof template</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Approximation</h4><ul><li><a href="approximation-algorithms.html">Approximation algorithms</a></li><li><a href="approximate-vertex-cover.html">Approximate vertex cover</a></li><li><a href="approximate-etsp.html">Approximate Euclidean TSP</a></li><li><a href="knapsack.html">The knapsack problem</a></li><li><a href="approximation-schemes.html">Approximation schemes</a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Randomization</h4><ul><li><a href="randomized-algorithms.html">Randomized algorithms</a></li><li><a href="pattern-matching-selection.html">Pattern matching and selection</a></li><li><a href="primality-test.html">Primality testing</a></li></ul></div><div class="part"><h4><span class="mono">Part 6</span>Iterative improvement</h4><ul><li><a href="network-flow.html">Networks, flows and cuts</a></li><li><a href="residual-graphs.html">Residual graphs</a></li><li><a href="mca.html">Ford–Fulkerson and MCA</a></li><li><a href="mpla.html">MPLA, Dinic and MPM</a></li><li><a href="matching.html">Matching</a></li><li><a href="matching-algorithms.html">Bipartite matching algorithms</a></li><li><a href="closing-remarks.html">Hopcroft–Karp and general matching</a></li></ul></div><p class="note">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">Θ</div><div class="crumb"><span class="mono">Part 1</span><span class="mono">Foundations and analysis</span></div><h1>O, Ω, Θ and o</h1><p class="lede">We describe running time by how fast it <b>grows</b> as n grows, ignoring constant factors and lower-order terms. O is an upper bound, Ω a lower bound, Θ a tight bound, and o says one function is negligible next to another.</p><div class="meta"><span class="mono">≈ 5 min read</span><span class="mono dots" aria-label="Difficulty 2 of 3"><i class="f"></i><i class="f"></i><i class=""></i> difficulty</span><span class="mono">Notes §1.8, §1.8.6</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Real seconds depend on the machine, language and compiler. Growth rates do not.</span></li><li><span>For large inputs, the growth rate decides whether a program is usable at all.</span></li><li><span>Every bound in the rest of this guide is written in this notation.</span></li></ul>
+</section>
+<section class="blk reveal" id="time-complexity"><div class="sh"><span class="mono">02</span><h2>Time complexity</h2></div>
+<p>Time complexity describes how an algorithm's running time grows as the input size n grows. We look at the <b>growth rate</b> and ignore constant factors and lower-order terms. For example, n² log n + 10n² + n is simply of order <b>n² log n</b>, because for large n the other terms stop mattering.</p>
+<p><b>Why it matters.</b> Take 2<sup>20</sup> (about a million) elements, with each comparison costing one microsecond. Bottom-up merge sort needs about <b>20 seconds</b>; selection sort needs about <b>6.4 days</b>. For small inputs the difference is invisible.</p>
+<p>An <dfn data-g="g-elementary-operation">elementary operation</dfn> is any step whose cost is bounded by a constant: arithmetic, comparisons and assignments on fixed-size operands. We count these instead of real time. The common growth rates, from slowest to fastest, are <b>log n, n, n log n, n², n³, 2ⁿ</b>.</p>
+</section>
+<section class="blk reveal no-print" id="try-it"><div class="sh"><span class="mono">03</span><h2>Try it</h2></div>
+<div class="lab" data-widget="growth"></div><p class="mono">Drag the slider. 2ⁿ explodes even for moderate n, while n log n stays practical.</p>
+</section>
+<section class="blk reveal" id="o-omega-theta"><div class="sh"><span class="mono">04</span><h2>O, Ω and Θ</h2></div>
+<div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">O</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≤ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>c</var>some constant > 0</div><div><var>n₀</var>some starting point</div><div><var>O</var>think "≤"</div></div></div>
+<p><dfn data-g="g-big-o">O</dfn> means f grows <b>no faster</b> than g. It is only an upper bound: it does not say the running time is actually that large. Insertion sort is O(n²), but on sorted input it runs in O(n).</p>
+<div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">Ω</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≥ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>Ω</var>think "≥"</div></div></div>
+<p><dfn data-g="g-big-omega">Ω</dfn> means f grows <b>at least as fast</b> as g. Also, f = Ω(g) exactly when g = O(f). Ω is used for problems too: "sorting by comparisons is Ω(n log n)" means no comparison-based sorting algorithm can beat n log n.</p>
+<div class="rule"><div class="eq"><span><var>c</var>₁·<var>g</var>(<var>n</var>) ≤ <var>f</var>(<var>n</var>) ≤ <var>c</var>₂·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀ ⇔ <var>f</var> = <var class="r">Θ</var>(<var>g</var>)</span></div><div class="terms"><div><var>Θ</var>think "="</div></div></div>
+<p><dfn data-g="g-big-theta">Θ</dfn> means f grows <b>at the same rate</b> as g. The key fact: <b>f = Θ(g) if and only if f = O(g) and f = Ω(g)</b>. Selection sort is Θ(n²) and bottom-up merge sort is Θ(n log n). Insertion sort has no single Θ for its overall running time, because it ranges from n to n².</p>
+<h4>Worked example</h4>
+<p>Show 3n² + 5n = Θ(n²). Upper: 5n ≤ n² when n ≥ 5, so 3n² + 5n ≤ 4n². Lower: 3n² + 5n ≥ 3n². So c₁ = 3, c₂ = 4, n₀ = 5 work.</p>
+</section>
+<section class="blk reveal" id="limit-test"><div class="sh"><span class="mono">05</span><h2>The limit shortcut</h2></div>
+<div class="rule"><div class="eq"><span><var class="r">L</var> = lim<sub><var>n</var>→∞</sub> <var>f</var>(<var>n</var>) / <var>g</var>(<var>n</var>)</span></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>If the limit L is…</th><th>then</th></tr></thead><tbody>
+<tr><td>not ∞</td><td>f = O(g)</td></tr>
+<tr><td>not 0</td><td>f = Ω(g)</td></tr>
+<tr><td>a constant strictly between 0 and ∞</td><td>f = Θ(g)</td></tr>
+<tr><td>0</td><td>f = o(g)</td></tr>
+</tbody></table></div>
+<p>Example: lim (n log n) / n² = lim (log n) / n = 0, so n log n = o(n²), and therefore also O(n²) but not Ω(n²).</p>
+</section>
+<section class="blk reveal" id="little-o-and-classes"><div class="sh"><span class="mono">06</span><h2>Little-o and complexity classes</h2></div>
+<p>"f is Θ(g)" is an equivalence relation (reflexive, symmetric, transitive). So it splits functions into <dfn data-g="g-complexity-class">complexity classes</dfn>: two functions are in the same class exactly when they are Θ of each other. All degree-2 polynomials belong to the class n².</p>
+<div class="defn"><span class="mono">Definition</span><p>f(n) = <dfn data-g="g-little-o">o(g(n))</dfn> if for <b>every</b> constant c &gt; 0 there is an n₀ such that f(n) &lt; c·g(n) for all n ≥ n₀.</p></div>
+<p>Informally, f becomes insignificant next to g (think "&lt;"). Big-O needs <b>some</b> c; little-o needs <b>every</b> c. If lim f/g = 0, then f = o(g). Also <b>f = o(g) exactly when f = O(g) but g ≠ O(f)</b>. We write f ≺ g for f = o(g).</p>
+<div class="rule"><div class="eq"><span style="font-size:.78em">1 ≺ log log n ≺ log n ≺ √n ≺ n<sup>3/4</sup> ≺ n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n! ≺ 2<sup>n²</sup></span></div></div>
+</section>
+<section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
+<div class="mist"><div><p><b>Reading O as "exactly".</b> O is only an upper bound. Insertion sort is O(n²), and also O(n³).</p></div><div><p><b>Saying "insertion sort is Θ(n²)" without a case.</b> It is Θ(n²) in the worst case, but Θ(n) in the best case. Its overall running time has no single Θ.</p></div><div><p><b>Mixing up some c and every c.</b> O needs one constant that works; o must work for every constant.</p></div></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">definition</span><p>Prove that 2n² + 3n + 1 = Θ(n²) by giving c₁, c₂ and n₀.</p>
+<details><summary>Answer</summary><div class="ans"><p>For n ≥ 1: 3n ≤ 3n² and 1 ≤ n², so 2n² + 3n + 1 ≤ 6n². Also 2n² + 3n + 1 ≥ 2n².</p><p class="final">c₁ = 2, c₂ = 6, n₀ = 1</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">limit test</span><p>Compare n<sup>1.5</sup> and n log n using the limit test.</p>
+<details><summary>Answer</summary><div class="ans"><p>lim (n log n) / n<sup>1.5</sup> = lim (log n) / √n = 0.</p><p class="final">n log n = o(n<sup>1.5</sup>): n log n ≺ n<sup>1.5</sup></p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">order</span><p>Order from slowest to fastest growth: n!, √n, n log n, 2ⁿ, log log n, n².</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">log log n ≺ √n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n!</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">true or false</span><p>True or false: (a) n = O(n²). (b) n² = O(n). (c) n = o(n). (d) 5n = Θ(n).</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) True: an upper bound may be loose. (b) False. (c) False: n/n → 1, not 0. (d) True.</p><p class="final">T, F, F, T</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"f = Θ(g) exactly when…","o":["f = O(g)","f = O(g) and f = Ω(g)","f = o(g)"],"a":1,"w":"Θ is the tight bound: both upper and lower."},{"q":"lim f(n)/g(n) = 7. Then:","o":["f = o(g)","f = Θ(g)","g = o(f)"],"a":1,"w":"A constant strictly between 0 and ∞ gives Θ."},{"q":"Which is the slowest growing?","o":["√n","log n","n^(3/4)"],"a":1,"w":"log n ≺ √n ≺ n^(3/4)."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.8 Time complexity, §1.8.6 complexity classes and o-notation.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="what-is-an-algorithm.html"><span class="mono">← Previous</span><b>What an algorithm is</b></a><a class="nx" href="space-and-optimal.html"><span class="mono">Next →</span><b>Space and optimal algorithms</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#time-complexity">Time complexity</a><a href="#try-it">Try it</a><a href="#o-omega-theta">O, Ω and Θ</a><a href="#limit-test">The limit shortcut</a><a href="#little-o-and-classes">Little-o and complexity classes</a><a href="#common-mistakes">Common mistakes</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>
