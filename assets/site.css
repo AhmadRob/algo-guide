@@ -841,6 +841,8 @@ dl.gl dd{margin:2px 0 0;color:var(--soft);font-size:.96rem;padding-bottom:12px;b
 .pres-g ol{margin:0;padding-inline-start:1.3em}
 .pres-g li{margin:4px 0}
 .pres-g .rel{font:500 .76rem var(--m);color:var(--mid);margin-top:8px}
+.lab>.widget{padding:20px 26px 22px;margin:0}
+@media(max-width:640px){.lab>.widget{padding:16px 16px 18px}}
 
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}
