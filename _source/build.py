@@ -39,7 +39,7 @@ def built(slug): return os.path.exists(os.path.join(SRC, "pages", slug + ".html"
 
 def sidebar(cur):
     links = [("index.html", "Home"), ("glossary.html", "Glossary"), ("complexities.html", "Complexities"),
-             ("practice.html", "Practice"), ("flashcards.html", "Flashcards"),
+             ("practice.html", "Practice"), ("homework.html", "Homework"), ("flashcards.html", "Flashcards"),
              ("class-presentations.html", "Class presentations"), (NOTES_PDF, "Notes (PDF) ↓"), (CHEAT_PDF, "Cheat sheet (PDF) ↓")]
     h = ['<nav class="side" id="side" aria-label="All topics"><div class="side-links">']
     for u, t in links:
@@ -162,6 +162,69 @@ def red_card(rid, viz=True):
         h.append(f'<div class="lab no-print" data-widget="redviz" data-red="{r["viz"]}" data-title="{esc(r["name"])} · step by step"></div>')
     return "".join(h)
 
+
+# ---------- homework exercises ----------
+HW = json.load(open(os.path.join(SRC, "homework.json")))
+HW_NAMES = {1: "Analysis, searching and sorting", 2: "Recurrences and NP-completeness", 3: "P, NP and reductions",
+            4: "Approximation and randomized algorithms", 5: "Network flow and matching"}
+
+def hw_fig(f, uid):
+    if isinstance(f, list):
+        return '<div class="hwf-row">' + "".join(hw_fig(x, f"{uid}-{i}") for i, x in enumerate(f)) + "</div>"
+    W, H = f["w"], f["h"]
+    out = [f'<svg class="hwf{" sm" if f.get("small") else ""}" viewBox="0 0 {W} {H}" role="img" aria-label="Exercise figure">']
+    if "pts" in f:                                   # points on a grid (Euclidean TSP)
+        gx, gy = f["grid"]; sx = (W - 40) / (gx - 1); sy = (H - 42) / (gy - 1)
+        X = lambda x: 20 + x * sx; Y = lambda y: H - 15 - y * sy
+        out += [f'<line class="hwf-grid" x1="{X(i):.1f}" y1="{Y(0):.1f}" x2="{X(i):.1f}" y2="{Y(gy-1):.1f}"/>' for i in range(gx)]
+        out += [f'<line class="hwf-grid" x1="{X(0):.1f}" y1="{Y(j):.1f}" x2="{X(gx-1):.1f}" y2="{Y(j):.1f}"/>' for j in range(gy)]
+        for k, (x, y) in f["pts"].items():
+            out.append(f'<circle class="hwf-pt" cx="{X(x):.1f}" cy="{Y(y):.1f}" r="4.5"/><text class="hwf-pl" x="{X(x)+7:.1f}" y="{Y(y)-7:.1f}">{k}</text>')
+        return "".join(out) + "</svg>"
+    N, d = f["nodes"], f.get("dir")
+    if d:
+        out.append(f'<defs><marker id="ar{uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="hwf-ah"/></marker></defs>')
+    R = 12 if f.get("small") else 14
+    for e in f["edges"]:
+        u, v = e[0], e[1]; lab = e[2] if len(e) > 2 else None; t = e[3] if len(e) > 3 else 0.5
+        (x1, y1), (x2, y2) = N[u], N[v]; dx, dy = x2 - x1, y2 - y1; L = (dx * dx + dy * dy) ** .5 or 1
+        ax, ay, bx, by = x1 + dx / L * R, y1 + dy / L * R, x2 - dx / L * (R + (2 if d else 0)), y2 - dy / L * (R + (2 if d else 0))
+        out.append(f'<line class="hwf-e{" dash" if f.get("dash") else ""}" x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}"{f" marker-end=\"url(#ar{uid})\"" if d else ""}/>')
+        if lab:
+            tt = t if t > 0 else 0.5; off = 11 if t >= 0 else -11
+            mx, my = x1 + dx * (abs(tt) if abs(tt) != 0.5 else .5), y1 + dy * (abs(tt) if abs(tt) != 0.5 else .5)
+            nx, ny = -dy / L, dx / L
+            out.append(f'<text class="hwf-el" x="{mx + nx*off:.1f}" y="{my + ny*off:.1f}">{lab}</text>')
+    for k, (x, y) in N.items():
+        out.append(f'<g class="hwf-n"><circle cx="{x}" cy="{y}" r="{R}"/><text x="{x}" y="{y}">{k}</text></g>')
+    if f.get("cap"): out.append(f'<text class="hwf-cap" x="{W/2}" y="{H-2}">{f["cap"]}</text>')
+    return "".join(out) + "</svg>"
+
+def hw_item(x, link=False):
+    uid = f'{x["hw"]}-{re.sub(r"[^0-9a-z]", "", x["q"])}'
+    fig = f'<figure class="hwf-wrap">{hw_fig(x["fig"], uid)}</figure>' if x.get("fig") else ""
+    to = ""
+    if link:
+        t = BY[x["slug"]]; to = f'<p class="hw-to mono"><a href="{x["slug"]}.html#practice">Topic: {esc(t["title"])} →</a></p>'
+    return (f'<div class="q hw" id="hw{uid}"><span class="qn">HW {x["hw"]} · Q{x["q"]}</span><span class="tag">{esc(x["t"])}</span>'
+            f'<p>{x["q_html"]}</p>{fig}<details><summary>Answer</summary><div class="ans">{x["a"]}<p class="final">{x["final"]}</p></div></details>{to}</div>')
+
+def hw_block(slug):
+    xs = [x for x in HW if x["slug"] == slug]
+    if not xs: return ""
+    return ('<div class="hw-h"><span class="mono">From the homework</span><a class="mono" href="homework.html">All five sets →</a></div>'
+            + "".join(hw_item(x) for x in xs))
+
+def gen_homework():
+    h = ['<div class="hero"><div class="ghost" aria-hidden="true">HW</div><div class="crumb"><span class="mono">Homework</span></div><h1>Homework</h1>'
+         f'<p class="lede">The five ICS 553 homework sets, Fall 2026: {len(HW)} exercises with full worked answers. Each one also appears on the topic page it belongs to. Figures are redrawn from the assignments.</p></div>'
+         '<div class="tip"><p><b>How to use these.</b> Try each exercise before opening the answer. Where the submitted answer had a mistake, the answer here is corrected and says what to watch for.</p></div>']
+    for n in range(1, 6):
+        xs = [x for x in HW if x["hw"] == n]
+        h.append(f'<section class="blk reveal" id="hw{n}"><div class="sh"><span class="mono">HW {n}</span><h2>{HW_NAMES[n]}</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>'
+                 + "".join(hw_item(x, True) for x in xs) + "</section>")
+    return "".join(h)
+
 def expand(body, used):
     body = re.sub(r'<redcard id="([\w-]+)"\s*/>', lambda m: red_card(m.group(1)), body)
     body = re.sub(r'<pseudo k="(\w+)"\s*/>', lambda m: pseudo_block(m.group(1)), body)
@@ -180,6 +243,12 @@ def topic_page(t):
     m = re.match(r'\s*<!--meta (.*?)-->', raw, re.S)
     meta = json.loads(m.group(1)); body = raw[m.end():]
     used = set(); body = expand(body, used)
+    hb = hw_block(t["slug"])
+    if hb:
+        i0 = body.find('kind="practice"'); j0 = body.find("</sec>", i0)
+        if i0 < 0: raise SystemExit("no practice section in " + t["slug"])
+        body = body[:j0] + hb + body[j0:]
+    t["hw"] = sum(1 for x in HW if x["slug"] == t["slug"])
     secs, toc, n = [], [], 0
     def sec(m):
         nonlocal n
@@ -221,7 +290,7 @@ def topic_page(t):
             f'<aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div>{"".join(toc)}</aside></div>' + TAIL)
     open(os.path.join(OUT, t["slug"] + ".html"), "w").write(page)
 
-GEN = {"glossary": lambda: gen_glossary(), "practice": lambda: gen_practice(), "flashcards": lambda: gen_flashcards()}
+GEN = {"glossary": lambda: gen_glossary(), "practice": lambda: gen_practice(), "flashcards": lambda: gen_flashcards(), "homework": lambda: gen_homework()}
 
 def plain_page(slug, title, desc, wide=False):
     raw = GEN[slug]() if slug in GEN else open(os.path.join(SRC, "pages", slug + ".html")).read()

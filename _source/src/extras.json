@@ -31,6 +31,12 @@
   "desc": "One flashcard per glossary term, grouped by part."
  },
  {
+  "slug": "homework",
+  "title": "Homework",
+  "ptitle": "Homework · Algo.guide",
+  "desc": "The five ICS 553 homework sets as exercises, with figures and full worked answers."
+ },
+ {
   "slug": "class-presentations",
   "title": "Class presentations",
   "ptitle": "Class presentations · Algo.guide",

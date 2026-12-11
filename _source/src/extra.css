@@ -352,3 +352,25 @@ footer.foot .credit{max-width:76ch;text-wrap:pretty}
 .mx td,.mx th{text-align:center;font-variant-numeric:tabular-nums;padding:5px 9px}
 .mx td.z{color:var(--red);font-weight:700}
 .mx td.sub{color:var(--mid);font:500 .8rem var(--m)}
+/* ---------- homework exercises ---------- */
+.hw-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--hair2)}
+.hw-h .mono:first-child{color:var(--red);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hw-h a{color:var(--mid);text-decoration:none}.hw-h a:hover{color:var(--red)}
+.q.hw .qn{color:var(--red)}
+.hw-to{margin:10px 0 0}.hw-to a{color:var(--mid);text-decoration:none}.hw-to a:hover{color:var(--red)}
+.hwf-wrap{margin:14px 0 6px}
+.hwf-row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
+.q figure svg.hwf{display:block;width:100%;max-width:480px;height:auto;margin:0}
+.q .hwf-row svg.hwf{max-width:230px;flex:1 1 190px;width:auto}
+.q figure svg.hwf.sm{max-width:600px}
+.hwf-e{stroke:var(--d-edge);stroke-width:1.6}
+.hwf-e.dash{stroke-dasharray:4 4}
+.hwf-ah{fill:var(--d-edge)}
+.hwf-n circle{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.hwf-n text{font:600 13.5px var(--f);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.hwf.sm .hwf-n text{font-size:10.5px}
+.hwf-el{font:500 13px var(--m);fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.hwf-cap{font:700 13px var(--f);fill:var(--mid);text-anchor:middle}
+.hwf-grid{stroke:var(--hair2);stroke-width:1}
+.hwf-pt{fill:var(--ink)}
+.hwf-pl{font:italic 500 13px var(--f);fill:var(--ink)}

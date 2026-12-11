@@ -10,6 +10,7 @@ A free study guide to design and analysis of algorithms, built from my notes for
 - Every topic: why it matters, the rules and algorithms, worked examples, common mistakes, practice with answers and a short quiz. A **Quick revision** switch hides the background sections.
 - 32 step-by-step labs: the nine searching and sorting visualizers, ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, 3-coloring and n-queens backtracking, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
 - 106 worked problems with full answers, a 104-question quiz bank and a 147-term glossary.
+- The five ICS 553 homework sets as 51 exercises with redrawn figures and full worked answers: on a Homework page and on each topic page.
 - **Story mode**: the Heist Edition stories for the after-midterm topics, closed by default.
 - Glossary, every bound on one page, a practice page with a random quiz, flashcards, the class presentations, the full notes PDF and a 2-page cheat sheet.
 - Light and dark theme, search (press `/`), and layouts that work on phones.
@@ -25,6 +26,7 @@ The pages are generated. The source is in `_source/` (Jekyll does not publish fo
 - `_source/src/pages/*.html`: one content file per page, with a small JSON header and `<sec>` blocks.
 - `_source/src/topics.json`: parts and topic order (drives the sidebar, home page and pager).
 - `_source/src/gloss/*.json`: glossary terms by part.
+- `_source/src/hw_data.py`: the homework exercises; run it inside `src/` to regenerate `homework.json`.
 - `_source/src/js/*.js` and `*.css`: the labs and styles.
 - `_source/src/static/`: files copied as they are: icons, the link-preview image `og.png` and the cheat sheet PDF.
 
