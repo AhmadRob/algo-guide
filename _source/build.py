@@ -29,7 +29,10 @@ CREDIT = ('Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by 
 NOTES_PDF = "ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf"
 CHEAT_PDF = "Algorithms-Cheat-Sheet.pdf"
 
-def esc(s): return html.escape(s, quote=True)
+def esc(s):
+    s = html.escape(s, quote=True)
+    for t in ("sub", "sup"): s = s.replace(f"&lt;{t}&gt;", f"<{t}>").replace(f"&lt;/{t}&gt;", f"</{t}>")
+    return s
 
 def built(slug): return os.path.exists(os.path.join(SRC, "pages", slug + ".html"))
 
@@ -51,10 +54,12 @@ def sidebar(cur):
     h.append(f'<p class="note">{CREDIT}</p></nav>')
     return "".join(h)
 
-TOPNAV = ('<nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a>'
-          '<a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>')
+def topnav(cur=""):
+    items = [("glossary", "Glossary"), ("complexities", "Complexities"), ("practice", "Practice"), ("flashcards", "Flashcards")]
+    return ('<nav class="topnav" aria-label="Guide pages">' +
+            "".join(f'<a href="{u}.html"{" aria-current=page" if u == cur else ""}>{t}</a>' for u, t in items) + '</nav>')
 
-def head(title, desc):
+def head(title, desc, cur=""):
     return f'''<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -80,7 +85,7 @@ def head(title, desc):
 <header class="top">
   <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
-  {TOPNAV}
+  {topnav(cur)}
   <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
   <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
 </header>
@@ -168,7 +173,7 @@ def topic_page(t):
     def sec(m):
         nonlocal n
         attrs = m.group(1)
-        sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1)
+        sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1); title = html.unescape(title)
         kind = (re.search(r'kind="([^"]+)"', attrs) or [None, ""])[1]
         cls = "blk reveal" + (" deep" if " deep" in attrs else "") + (" no-print" if "noprint" in attrs else "")
         n += 1; secs.append((sid, title))
@@ -210,10 +215,23 @@ GEN = {"glossary": lambda: gen_glossary(), "practice": lambda: gen_practice(), "
 def plain_page(slug, title, desc, wide=False):
     raw = GEN[slug]() if slug in GEN else open(os.path.join(SRC, "pages", slug + ".html")).read()
     used = set(); body = expand(raw, used)
+    body = body.replace('<section class="blk"', '<section class="blk reveal"')
     body = body.replace("{{STATS}}", stats()).replace("{{PARTS}}", parts_cards())
-    page = (head(title, desc) + '<div class="shell">' + sidebar(slug) +
+    page = (head(title, desc, slug) + '<div class="shell">' + sidebar(slug) +
             f'<main id="main" tabindex="-1"><div class="col{" wide" if wide else ""}">{body}{FOOT}</div></main></div>' + TAIL)
     open(os.path.join(OUT, slug + ".html"), "w").write(page)
+
+SUB = {"XVC": "Approximate vertex cover", "XETSP": "Approximate Euclidean TSP", "XKS": "Approximate knapsack",
+       "PAS": "Polynomial approximation scheme", "FPAS": "Fully polynomial approximation scheme", "P": "Polynomial time",
+       "NP": "Nondeterministic polynomial time", "UNSAT": "Unsatisfiable formulas", "SAT": "Satisfiability",
+       "3SAT": "SAT with three literals per clause", "Prime-Test": "Fermat primality test", "sample(A)": "Random element of A"}
+
+def gl_name(t):
+    m = re.match(r"^(.*?) \(([^)]+)\)$", t)
+    if m:
+        a, b = m.group(1), m.group(2)
+        return (a, b[:1].upper() + b[1:]) if len(b) > len(a) else (a, b)
+    return t, SUB.get(t, "")
 
 def gen_glossary():
     first = {}
@@ -222,26 +240,33 @@ def gen_glossary():
     sk = lambda k: GLOSS[k]["t"].lower().lstrip("0123456789/ |(")
     keys = sorted(GLOSS, key=lambda k: (not sk(k)[:1].isascii() or not sk(k)[:1].isalpha(), sk(k)))
     letters = []
-    h = ['<div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Glossary</h1>'
-         f'<p class="lede">{len(GLOSS)} terms from the whole course, A to Z. Each links to the page that explains it.</p></div>']
-    cur = None; body = []
+    h = ['<div class="hero"><div class="crumb"><span class="mono">Glossary</span></div><h1>Glossary</h1>'
+         f'<p class="lede">Every term in the guide, in plain words. {len(GLOSS)} entries, each linked to the page that explains it.</p></div>'
+         '<input class="gl-filter" id="glf" type="search" placeholder="Filter terms…" aria-label="Filter the glossary">']
+    cur = None; body = ['<div class="gl">']
     for k in keys:
         L = sk(k)[:1].upper()
         if not (L.isascii() and L.isalpha()): L = "Θ…"
+        gid = "gl-sym" if L == "Θ…" else "gl-" + L
         if L != cur:
-            if cur is not None: body.append("</dl>")
-            body.append(f'<h3 class="gl-l" id="letter-{"sym" if L == "Θ…" else L}">{L}</h3><dl class="gl">'); letters.append(L); cur = L
+            if cur is not None: body.append("</dl></div>")
+            body.append(f'<div class="gl-group" id="{gid}"><h3>{L}</h3><dl>'); letters.append((L, gid)); cur = L
         t = first.get(k)
-        link = f' <a class="gl-to" href="{t["slug"]}.html">{esc(t["title"])} →</a>' if t else ""
-        body.append(f'<dt id="{k}">{esc(GLOSS[k]["t"])}</dt><dd>{esc(GLOSS[k]["d"])}{link}</dd>')
-    body.append("</dl>")
-    nav = '<nav class="gl-nav" aria-label="Letters">' + "".join(f'<a href="#letter-{"sym" if L == "Θ…" else L}">{L}</a>' for L in letters) + "</nav>"
-    return "".join(h) + nav + "".join(body)
+        link = f' <a href="{t["slug"]}.html">→ {esc(t["title"])}</a>' if t else ""
+        nm, sub = gl_name(GLOSS[k]["t"])
+        small = f'<small>{esc(sub)}</small>' if sub else ""
+        body.append(f'<div class="ent" id="{k}"><dt>{esc(nm)}{small}</dt><dd>{esc(GLOSS[k]["d"])}{link}</dd></div>')
+    body.append("</dl></div></div>")
+    nav = '<nav class="gl-letters" aria-label="Letters">' + "".join(f'<a href="#{gid}">{L}</a>' for L, gid in letters) + "</nav>"
+    js = ("<script>{const f=document.getElementById('glf');f.addEventListener('input',()=>{const v=f.value.toLowerCase().trim();"
+          "document.querySelectorAll('.gl .ent').forEach(e=>{e.style.display=!v||e.textContent.toLowerCase().includes(v)?'':'none'});"
+          "document.querySelectorAll('.gl-group').forEach(g=>{g.style.display=[...g.querySelectorAll('.ent')].some(e=>e.style.display!=='none')?'':'none'})})}</script>")
+    return "".join(h) + nav + "".join(body) + js
 
 def gen_practice():
-    h = ['<div class="hero"><div class="crumb"><span class="mono">Practice</span></div><h1>Practice</h1>'
-         f'<p class="lede">{sum(len(t.get("qs", [])) for t in TOPICS)} worked problems from every topic, with answers, and a random mixed quiz drawn from {sum(len(t.get("quiz", [])) for t in TOPICS)} questions.</p></div>',
-         '<section class="blk" id="test-me"><div class="sh"><h2>Test me</h2></div><div class="lab no-print" data-widget="testme"></div></section>']
+    h = ['<div class="hero"><div class="ghost" aria-hidden="true">?</div><div class="crumb"><span class="mono">Practice</span></div><h1>Practice</h1>'
+         f'<p class="lede">All {sum(len(t.get("qs", [])) for t in TOPICS)} worked problems in the guide, in order, with full answers. Try each one first, then open the answer. Or take a random mixed quiz from {sum(len(t.get("quiz", [])) for t in TOPICS)} questions.</p></div>',
+         '<section class="blk" id="test-me"><div class="sh"><h2>Test me: a random mixed quiz</h2></div><div class="lab no-print" data-widget="testme"></div></section>']
     for i, p in enumerate(PARTS):
         h.append(f'<section class="blk" id="part-{i+1}"><div class="sh"><span class="mono">Part {i+1}</span><h2>{esc(p["title"])}</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>')
         for t in (BY[x["slug"]] for x in p["topics"]):
@@ -251,9 +276,9 @@ def gen_practice():
     return "".join(h)
 
 def gen_flashcards():
-    return ('<div class="hero"><div class="crumb"><span class="mono">Practice</span></div><h1>Flashcards</h1>'
-            f'<p class="lede">{len(GLOSS)} cards, one per glossary term, grouped by part. Mark the ones you know; the rest come back. Your progress stays in this browser.</p></div>'
-            '<section class="blk"><div data-widget="flashcards"></div><p class="mono">Tap the card or press Space to flip. Arrow keys move between cards.</p></section>')
+    return ('<div class="hero"><div class="ghost" aria-hidden="true">↻</div><div class="crumb"><span class="mono">Flashcards</span></div><h1>Flashcards</h1>'
+            f'<p class="lede">{len(GLOSS)} cards, one per glossary term. Flip a card, then mark it <b>known</b> or <b>review again</b>. Your progress stays in this browser. Use ← and → to move.</p></div>'
+            '<div class="lab-pad" style="padding:0"><div data-widget="flashcards"></div></div>')
 
 def stats():
     n_terms = len(GLOSS)

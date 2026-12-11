@@ -21,7 +21,7 @@
 },
 "g-residual-graph": {
 "t": "Residual graph",
-"d": "R = (V, E_f) with E_f = {(u, v) | r(u, v) > 0}: every pair that still has room, forward or backward. |E_f| ≤ 2·|E|."
+"d": "The graph on the same vertices with an edge (u, v) wherever r(u, v) > 0: every pair that still has room, forward or backward. It has at most 2·|E| edges."
 },
 "g-undo-edge": {
 "t": "Undo edge",

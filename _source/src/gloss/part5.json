@@ -37,7 +37,7 @@
 },
 "g-flt": {
 "t": "Fermat's Little Theorem",
-"d": "If p is prime and 1 ≤ a < p, then a^(p−1) ≡ 1 (mod p)."
+"d": "If p is prime and 1 ≤ a < p, then aᵖ⁻¹ ≡ 1 (mod p)."
 },
 "g-modexp": {
 "t": "Repeated squaring (ModExp)",
@@ -45,7 +45,7 @@
 },
 "g-pseudoprime": {
 "t": "Pseudoprime to base b",
-"d": "A composite n with b^(n−1) ≡ 1 (mod n), such as 341 to base 2."
+"d": "A composite n with bⁿ⁻¹ ≡ 1 (mod n), such as 341 to base 2."
 },
 "g-carmichael": {
 "t": "Carmichael number",
@@ -53,6 +53,6 @@
 },
 "g-prime-test": {
 "t": "Prime-Test",
-"d": "Pick a random base a; if a^(n−1) ≡ 1 (mod n) say probably prime, else definitely composite. Monte Carlo."
+"d": "Pick a random base a; if aⁿ⁻¹ ≡ 1 (mod n) say probably prime, else definitely composite. Monte Carlo."
 }
 }

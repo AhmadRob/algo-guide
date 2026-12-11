@@ -77,6 +77,6 @@
 },
 "g-hopcroft-karp": {
 "t": "Hopcroft–Karp (BIMATCH3)",
-"d": "Bipartite maximum matching in O(n^2.5)."
+"d": "Bipartite maximum matching in O(n²·⁵)."
 }
 }

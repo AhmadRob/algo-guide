@@ -6,14 +6,14 @@ const big=v=>v<1e6?Math.round(v).toLocaleString("en"):v.toExponential(2).replace
 W["growth"]=el=>{
  /* work with log10 of each count so 2ⁿ never overflows */
  const L2=Math.log10(2),F=[["log n",e=>Math.log10(e)],["n",e=>e*L2],["n log n",e=>e*L2+Math.log10(e)],["n²",e=>2*e*L2],["n³",e=>3*e*L2],["2ⁿ",e=>2**e*L2]];
- const ops=l=>l<6?Math.round(10**l).toLocaleString("en"):`${(10**(l%1)).toFixed(2)} × 10^${Math.floor(l)}`;
- const tm=l=>l<15?human(10**l):`≈ 10^${Math.round(l-6-7.5)} years`;
+ const ops=l=>l<6?Math.round(10**l).toLocaleString("en"):`${(10**(l%1)).toFixed(2)} × 10<sup>${Math.floor(l)}</sup>`;
+ const tm=l=>l<15?human(10**l):`≈ 10<sup>${Math.round(l-6-7.5)}</sup> years`;
  el.innerHTML=`<div class="lab-head"><span class="mono">Growth rates · 1 µs per operation</span><span class="mono" data-o="n"></span></div>
-  <div class="lab-pad"><label class="gr-sl"><span class="mono">n = 2^e</span><input type="range" min="1" max="30" value="20" aria-label="Exponent e"></label>
-  <div class="gr-rows"></div><p class="mono" style="margin:10px 0 0">Bars use a log scale up to 10^30 operations.</p>
+  <div class="lab-pad"><label class="gr-sl"><span class="mono">n = 2<sup>e</sup></span><input type="range" min="1" max="30" value="20" aria-label="Exponent e"></label>
+  <div class="gr-rows"></div><p class="mono" style="margin:10px 0 0">Bars use a log scale up to 10<sup>30</sup> operations.</p>
   <div class="tip" style="margin-bottom:0"><p data-o="cmp"></p></div></div>`;
  const rg=$("input",el),rows=$(".gr-rows",el);
- const draw=()=>{const e=+rg.value,n=2**e;$('[data-o="n"]',el).textContent=`n = 2^${e} = ${n.toLocaleString("en")}`;
+ const draw=()=>{const e=+rg.value,n=2**e;$('[data-o="n"]',el).innerHTML=`n = 2<sup>${e}</sup> = ${n.toLocaleString("en")}`;
   rows.innerHTML=F.map(([l,f])=>{const v=f(e),w=Math.max(1.5,Math.min(100,v/30*100));return `<div class="gr-row"><b>${l}</b><div class="gr-bar${v>30?" over":""}"><i style="width:${w}%"></i></div><span class="mono">${ops(v)} ops</span><span class="mono t">${tm(v)}</span></div>`}).join("");
   $('[data-o="cmp"]',el).innerHTML=`Sorting n = ${n.toLocaleString("en")} items: <b>bottom-up merge sort</b> (about n log n comparisons) takes <b>${human(n*e)}</b>, while <b>selection sort</b> (n(n − 1)/2 comparisons) takes <b>${human(n*(n-1)/2)}</b>.`};
  rg.oninput=draw;draw()};

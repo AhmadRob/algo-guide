@@ -1,4 +1,4 @@
-<!--meta {"ghost":"n^2.5","lede":"The Hungarian tree method written as one loop, <b>BIMATCH2</b>: grow a tree from a free vertex by BFS, then augment or remove the tree. It runs in O(n³). General graphs need a different algorithm, and Hopcroft–Karp is faster for bipartite ones.","meta":["Lecture 3 Dec 2026","§16.4–16.6","Algorithm 16.2"],"diff":2}-->
+<!--meta {"ghost":"HK","lede":"The Hungarian tree method written as one loop, <b>BIMATCH2</b>: grow a tree from a free vertex by BFS, then augment or remove the tree. It runs in O(n³). General graphs need a different algorithm, and Hopcroft–Karp is faster for bipartite ones.","meta":["Lecture 3 Dec 2026","§16.4–16.6","Algorithm 16.2"],"diff":2}-->
 <sec id="why-it-matters" t="Why it matters">
 <story t="The heist, finale"><p>The Fox's team-pairing plan, written as one clean loop, and a last look at which method to use for which crew.</p></story>
 <ul class="why"><li><span>BIMATCH2 is the algorithm to write in an exam answer for bipartite matching.</span></li><li><span>Knowing which algorithm fits which graph is the last step of the course.</span></li></ul>
@@ -34,7 +34,7 @@
 <details><summary>Answer</summary><div class="ans"><p>Each tree is grown by BFS in O(m), and each free x-vertex roots at most one tree before it is matched or removed: at most |X| = O(n) trees.</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
-<div class="quiz" data-quiz='[{"q":"BIMATCH2 grows trees by…","o":["depth-first search","breadth-first search","Dijkstra"],"a":1,"w":"BFS from a free x-vertex."},{"q":"Hopcroft–Karp runs in…","o":["O(n³)","O(n^2.5)","O(n·m)"],"a":1,"w":"BIMATCH3, §16.6."},{"q":"For general graphs use…","o":["BIMATCH2","GMatching","BIMATCH1"],"a":1,"w":"BIMATCH2 needs a bipartite graph."}]'></div>
+<div class="quiz" data-quiz='[{"q":"BIMATCH2 grows trees by…","o":["depth-first search","breadth-first search","Dijkstra"],"a":1,"w":"BFS from a free x-vertex."},{"q":"Hopcroft–Karp runs in…","o":["O(n³)","O(n<sup>2.5</sup>)","O(n·m)"],"a":1,"w":"BIMATCH3, §16.6."},{"q":"For general graphs use…","o":["BIMATCH2","GMatching","BIMATCH1"],"a":1,"w":"BIMATCH2 needs a bipartite graph."}]'></div>
 </sec>
 <sec id="sources" t="Sources" deep>
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1CSbzkulNc5K9LJE-BxOrjGKyLDhBiKWL/view?usp=sharing"><i>ICS 553 – Closing Remarks: The Heist Edition</i></a>, lecture of 3 Dec 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §16.4–16.6, Algorithm 16.2.</li></ul>

@@ -85,6 +85,6 @@
 },
 "g-master-theorem": {
 "t": "Master theorem",
-"d": "Solves T(n) = aT(n/b) + f(n) by comparing f(n) with n^(log_b a)."
+"d": "Solves T(n) = aT(n/b) + f(n) by comparing f(n) with n raised to the power log_b a."
 }
 }

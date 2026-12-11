@@ -311,9 +311,9 @@ const modSat3={
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
     `|c| = 3: keep it.`,
-    `|c| = 2, c = (l1 ∨ l2): (l1 ∨ l2 ∨ z), (l1 ∨ l2 ∨ ¬z)`,
+    `|c| = 2, c = (l₁ ∨ l₂): (l₁ ∨ l₂ ∨ z), (l₁ ∨ l₂ ∨ ¬z)`,
     `|c| = 1, c = (l): (l ∨ y ∨ z), (l ∨ y ∨ ¬z), (l ∨ ¬y ∨ z), (l ∨ ¬y ∨ ¬z)`,
-    `|c| = n > 3: a chain with n − 3 new variables: (l1 ∨ l2 ∨ z1), (¬z1 ∨ l3 ∨ z2), …, (¬z(n−3) ∨ l(n−1) ∨ ln)`,
+    `|c| = n > 3: a chain with n − 3 new variables: (l₁ ∨ l₂ ∨ z₁), (¬z₁ ∨ l₃ ∨ z₂), …, (¬zₙ₋₃ ∨ lₙ₋₁ ∨ lₙ)`,
     `The original formula is satisfiable ⇔ the new formula is satisfiable.`],
   legend:[],
   gen(inst){
@@ -435,7 +435,7 @@ function drawClique(M,o){
   const hot=o.hot||null;
   let s='';
   const HUE=['blue','green','amber','rose'];
-  for(let i=0;i<m;i++)if(i<shown)s+=sText(20+colw*i+colw/2,22,'C'+(i+1),'lab-h h-'+HUE[i%4]);
+  for(let i=0;i<m;i++)if(i<shown)s+=sText(20+colw*i+colw/2,22,'C'+String(i+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),'lab-h h-'+HUE[i%4]);
   if(o.edges)M.E.forEach(([a,b])=>{
     const both=hot&&hot.has(a)&&hot.has(b);
     s+=sLine(pos[a],pos[b],hot?(both?'te hot':'te dim'):'te');
@@ -452,7 +452,7 @@ const modClique={
   read:h=>({text:h.querySelector('[data-i=text]').value}),
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
-    `For each literal l in clause Ci, make a vertex (l, i).`,
+    `For each literal l in clause Cᵢ, make a vertex (l, i).`,
     `Join (l, i) and (l′, j) if and only if i ≠ j and l′ ≠ ¬l.`,
     `Set k = m, the number of clauses.`,
     `(⇒) Pick one true literal from each clause: they form a clique of size m.`,
@@ -636,7 +636,7 @@ const modVC={
   read:h=>({text:h.querySelector('[data-i=text]').value}),
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
-    `Variable edges: for each variable xi, make vertices xi and ¬xi and join them.`,
+    `Variable edges: for each variable xᵢ, make vertices xᵢ and ¬xᵢ and join them.`,
     `Clause cliques: for each clause c, make |c| vertices, one per literal, and join them all.`,
     `Connections: join each clause vertex to the variable vertex of its literal.`,
     `k = n + Σ(|c| − 1).`,
@@ -940,8 +940,8 @@ const modVC3={
     {l:'Three clauses',inst:{text:'(x | y | ~z) & (~x | y | z) & (x | ~y | ~z)'}}],
   inputHtml:modVC.inputHtml,read:modVC.read,write:modVC.write,
   steps:[
-    `Variable edges: for each variable xi, make vertices xi and ¬xi and join them.`,
-    `Clause triangles: for each clause, make 3 vertices cj,l and join all three.`,
+    `Variable edges: for each variable xᵢ, make vertices xᵢ and ¬xᵢ and join them.`,
+    `Clause triangles: for each clause, make 3 vertices cⱼ,ₗ and join all three.`,
     `Connections: join each clause vertex cj,l to the variable vertex l.`,
     `k = n + 2m: 1 per variable edge, 2 per triangle.`,
     `(⇒) Cover each true literal, and in each triangle leave out one true-literal vertex.`,
@@ -1065,7 +1065,7 @@ const modCol3={
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
     `Palette triangle T, F, B: three different colors, named after their vertex.`,
-    `Variable gadget: xi – ¬xi, and both joined to B.`,
+    `Variable gadget: xᵢ – ¬xᵢ, and both joined to B.`,
     `OR gadget (a, b → r): p – a, q – b, triangle p – q – r.`,
     `Clause (a ∨ b ∨ c): r1 = OR(a, b), r2 = OR(r1, c); join r2 to F and B.`,
     `(⇒) Color literals by the assignment, then each OR gadget by the rules.`,

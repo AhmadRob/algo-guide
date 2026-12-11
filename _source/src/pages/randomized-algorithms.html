@@ -1,4 +1,4 @@
-<!--meta {"ghost":"⚄","lede":"A randomized algorithm also reads a string of <b>random bits</b>. <b>Las Vegas</b> algorithms are always right but may give no answer; <b>Monte Carlo</b> algorithms always answer and are rarely wrong. Randomness also removes bad inputs: no input can force randomized quicksort into its worst case.","meta":["Lecture 28 Oct 2026","§13"],"diff":2}-->
+<!--meta {"ghost":"50/50","lede":"A randomized algorithm also reads a string of <b>random bits</b>. <b>Las Vegas</b> algorithms are always right but may give no answer; <b>Monte Carlo</b> algorithms always answer and are rarely wrong. Randomness also removes bad inputs: no input can force randomized quicksort into its worst case.","meta":["Lecture 28 Oct 2026","§13"],"diff":2}-->
 <sec id="why-it-matters" t="Why it matters">
 <story t="The heist, part 6"><p>The Fox starts flipping coins. A random choice can make the plan fast, and it makes the Fox impossible to predict: no guard can set up a trap that always works. The price is that the Fox is sometimes unlucky.</p></story>
 <ul class="why"><li><span>Randomized algorithms are often much simpler than the best deterministic ones.</span></li><li><span>The error probability can be pushed as low as you like by repeating.</span></li></ul>
@@ -54,7 +54,7 @@
 <details><summary>Answer</summary><div class="ans"><p>Always correct, random running time.</p><p class="final">Las Vegas (randomized quicksort)</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
-<div class="quiz" data-quiz='[{"q":"Monte Carlo algorithms…","o":["are always correct","always answer, rarely wrong","may give no answer"],"a":1,"w":"The error probability can be made negligible."},{"q":"Prob(success) of the above-median algorithm with k samples:","o":["1/2ᵏ","1 − 1/2ᵏ","k/n"],"a":1,"w":"It fails only if all k samples fail."},{"q":"If I_p(x) = I_p(y), then…","o":["x = y for sure","x and y may still differ","x ≠ y"],"a":1,"w":"That is a possible false match."}]'></div>
+<div class="quiz" data-quiz='[{"q":"Monte Carlo algorithms…","o":["are always correct","always answer, rarely wrong","may give no answer"],"a":1,"w":"The error probability can be made negligible."},{"q":"Prob(success) of the above-median algorithm with k samples:","o":["1/2ᵏ","1 − 1/2ᵏ","k/n"],"a":1,"w":"It fails only if all k samples fail."},{"q":"If I<sub>p</sub>(x) = I<sub>p</sub>(y), then…","o":["x = y for sure","x and y may still differ","x ≠ y"],"a":1,"w":"That is a possible false match."}]'></div>
 </sec>
 <sec id="sources" t="Sources" deep>
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1tG6G4ffgiU1owGL88WfWZtr83oL5hRbq/view?usp=sharing"><i>ICS 553 – Randomized Algorithms: The Heist Edition</i></a>, lecture of 28 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13 (§13.11).</li></ul>
