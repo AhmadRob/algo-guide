@@ -1,0 +1,90 @@
+{
+"g-algorithm": {
+"t": "Algorithm",
+"d": "A finite set of steps that, carried out on an input, produces one or more outputs in a finite amount of time."
+},
+"g-definiteness": {
+"t": "Definiteness",
+"d": "Each step of an algorithm says exactly what to do."
+},
+"g-effectiveness": {
+"t": "Effectiveness",
+"d": "Each step can, in principle, be done by a person with pencil and paper in finite time."
+},
+"g-finiteness": {
+"t": "Finiteness",
+"d": "An algorithm stops after a finite number of operations."
+},
+"g-instance": {
+"t": "Instance",
+"d": "One specific input to a problem. An array of n integers is an instance of sorting."
+},
+"g-input-size": {
+"t": "Input size",
+"d": "A conventional measure of how big an instance is: number of entries, vertices and edges, or bits for number problems."
+},
+"g-elementary-operation": {
+"t": "Elementary operation",
+"d": "A step whose cost is bounded by a constant: arithmetic, a comparison or an assignment on fixed-size operands."
+},
+"g-big-o": {
+"t": "O-notation",
+"d": "f(n) = O(g(n)) if f(n) ≤ c·g(n) for some c > 0 and all n ≥ n₀. An upper bound: think ≤."
+},
+"g-big-omega": {
+"t": "Ω-notation",
+"d": "f(n) = Ω(g(n)) if f(n) ≥ c·g(n) for some c > 0 and all n ≥ n₀. A lower bound: think ≥."
+},
+"g-big-theta": {
+"t": "Θ-notation",
+"d": "f(n) = Θ(g(n)) if c₁·g(n) ≤ f(n) ≤ c₂·g(n) for n ≥ n₀. A tight bound: f is both O(g) and Ω(g)."
+},
+"g-little-o": {
+"t": "o-notation",
+"d": "f(n) = o(g(n)) if for every c > 0, f(n) < c·g(n) for large n. f becomes insignificant next to g: think <."
+},
+"g-complexity-class": {
+"t": "Complexity class",
+"d": "A set of functions that are all Θ of each other, such as all degree-2 polynomials in the class n²."
+},
+"g-space-complexity": {
+"t": "Space complexity",
+"d": "The extra memory cells an algorithm needs, not counting the input. Always S(n) = O(T(n))."
+},
+"g-optimal-algorithm": {
+"t": "Optimal algorithm",
+"d": "An algorithm whose running time matches the lower bound for its problem, up to a constant factor."
+},
+"g-basic-operation": {
+"t": "Basic operation",
+"d": "An elementary operation whose count is highest, within a constant factor. Its count gives the order of the running time."
+},
+"g-geometric-series": {
+"t": "Geometric series",
+"d": "A sum where each term is a constant multiple of the last. Ratio > 1: Θ(last term). Ratio < 1: Θ(first term)."
+},
+"g-worst-case": {
+"t": "Worst-case analysis",
+"d": "The maximum cost over all inputs of size n."
+},
+"g-average-case": {
+"t": "Average-case analysis",
+"d": "The expected cost over all inputs of size n, for an assumed input distribution (usually uniform)."
+},
+"g-amortized": {
+"t": "Amortized analysis",
+"d": "The average cost of an operation over one whole run, in the worst case. Needs no assumption about the input."
+},
+"g-recurrence": {
+"t": "Recurrence relation",
+"d": "A formula for T(n) in terms of T on smaller inputs, such as T(n) = 2T(n/2) + n."
+},
+"g-divide-and-conquer": {
+"t": "Divide and conquer",
+"d": "Divide the input into parts, solve each part recursively, then combine the results."
+},
+"g-master-theorem": {
+"t": "Master theorem",
+"d": "Solves T(n) = aT(n/b) + f(n) by comparing f(n) with n^(log_b a)."
+}
+}

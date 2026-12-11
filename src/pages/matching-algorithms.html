@@ -1,0 +1,48 @@
+<!--meta {"ghost":"X|Y","lede":"In a <b>bipartite</b> graph, maximum matching is easy. <b>BIMATCH1</b> turns it into a max-flow problem with unit capacities. The <b>Hungarian tree method</b> grows alternating path trees from free vertices and augments, until no augmenting path is left.","meta":["Lecture 2 Dec 2026","§16.3, §16.4","Algorithm 16.1"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 13"><p>The crew now splits into two groups: drivers (X) and safecrackers (Y). Every team is one driver plus one safecracker who trust each other. The Fox wants as many teams as possible.</p></story>
+<ul class="why"><li><span>Assigning workers to jobs, students to projects or drivers to riders are all bipartite matching.</span></li><li><span>BIMATCH1 shows the power of reductions in the other direction: a new problem solved by an old algorithm.</span></li></ul>
+</sec>
+<sec id="theorem" t="When is a matching maximum?">
+<div class="thm"><span class="mono">Theorem</span><p>M is a max matching <b>if and only if</b> it has <b>no augmenting path</b>.</p></div>
+<p>If an augmenting path exists, M ⊕ p is bigger, so M was not max. The theorem says the other direction holds too: when no augmenting path is left, you can stop.</p>
+</sec>
+<sec id="bipartite" t="Bipartite graphs">
+<div class="defn"><span class="mono">Definition</span><p>G = (V, E) is <g k="g-bipartite">bipartite</g> if V can be split into X and Y such that every edge (a, b) has a and b in different parts. Every edge joins a driver to a safecracker; none joins two drivers.</p></div>
+<p>Examples: K₃,₂ and the 3 × 4 grid are bipartite; a 5-cycle is not (an odd cycle cannot alternate sides). Matching in a bipartite graph can be solved in polynomial time, by the two methods below.</p>
+</sec>
+<sec id="bimatch1" t="Matching by network flow (§16.3)">
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 16.1</span>BIMATCH1 · input bipartite G = (X ∪ Y, E), output a maximum matching M</div><ol class="code wrap"><li>Direct all edges of G from X to Y.</li><li>Add a source s and an edge (s, x) for each x ∈ X.</li><li>Add a sink t and an edge (y, t) for each y ∈ Y.</li><li>Give every directed edge capacity c(u, v) = 1.</li><li>Find a max flow. M is the set of X → Y edges carrying one unit, so |M| = |f|.</li></ol></div>
+<p><b>Running time:</b> building M from f is O(m); finding f depends on the max-flow algorithm, O(n³) with MPM. Total <b>O(n³)</b>, with n = |X| + |Y| and m ≤ |X|·|Y|.</p>
+<div class="lab no-print" data-widget="maxflow" data-modes="mpla,ff" data-nets="bip"></div>
+</sec>
+<sec id="hungarian" t="The Hungarian tree method (§16.4)">
+<div class="algo"><div class="algo-h"><span class="mono">Alg.</span>Hungarian tree method</div><ol class="code wrap"><li>Let M be any matching (it could be empty).</li><li>Find an augmenting path p.</li><li>M ← M ⊕ p. By the lemma, this grows M by 1.</li><li>Repeat 2–3 until there is no augmenting path.</li><li>Return M: it is max by the theorem.</li></ol></div>
+<p>An <b>alternating path tree</b> (apt) is a rooted tree in which every root-to-leaf path is alternating with respect to M. To grow one in bipartite G = (X ∪ Y, E) with matching M:</p>
+<ol><li>Choose a free r ∈ X and add it to the tree T. Label (r, outer).</li><li>From r, add each y ∈ Y adjacent to r. Label (y, inner).</li><li>For each such y, add its matching edge (y, z) to T. Label (z, outer).</li><li>Repeat from the outer vertices until the tree cannot grow (<b>blocked</b>), or a <b>free y</b> is found. A free y means the path from r to y is an augmenting path.</li></ol>
+<div class="defn"><span class="mono">Definition</span><p>If the leaves of an apt are matched and the apt is blocked, it is a <g k="g-hungarian-tree">Hungarian tree</g>: no augmenting path starts at its root.</p></div>
+</sec>
+<sec id="example" t="Example from the notes">
+<p>X = {a, c, e, g, i}, Y = {b, d, f, h, j}. The starting matching has a–b, d–e and f–g, so |M| = 3. (The full graph in the notes is hand-drawn; the lab below uses every edge the method touches.)</p>
+<ul><li><b>Root r = c:</b> c's neighbours b, d, f are inner; their partners a, e, g are outer. a is blocked, but g reaches j, which is <b>free</b>. Augmenting path <b>p = c, f, g, j</b>.</li><li><b>M ← M ⊕ p:</b> f–g leaves M; c–f and g–j join. |M| = 4.</li><li><b>Root r = i:</b> i → f, matched to c; c → b and d, matched to a and e. The tree is blocked and its leaves are matched: a <b>Hungarian tree</b>, so no augmenting path starts at i.</li><li><b>Done:</b> no more free r ∈ X. M = {a–b, d–e, c–f, g–j}, |M| = 4.</li></ul>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="bimatch" data-g="notes"></div><p class="mono">Blue rings are outer vertices, teal rings inner ones. Thick edges are in M.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Starting a tree from a matched vertex.</b> The root must be free.</p></div><div><p><b>Labeling Y vertices outer.</b> In a bipartite apt, Y vertices are inner and their partners in X are outer.</p></div><div><p><b>Forgetting the unit capacities</b> in BIMATCH1: they are what stop a vertex from being matched twice.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">BIMATCH1</span><p>X = {x1, x2, x3}, Y = {y1, y2, y3}, edges x1y1, x1y2, x2y1, x3y2, x3y3. Build the network and give a max matching.</p>
+<details><summary>Answer</summary><div class="ans"><p>s → x1, x2, x3; X → Y edges as given; y1, y2, y3 → t; all capacities 1. One max flow sends x1→y2, x2→y1, x3→y3.</p><p class="final">M = {x1y2, x2y1, x3y3}, |M| = 3 (perfect)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">bipartite</span><p>Is a 6-cycle bipartite? A 7-cycle?</p>
+<details><summary>Answer</summary><div class="ans"><p>An even cycle alternates sides; an odd one cannot.</p><p class="final">6-cycle: yes. 7-cycle: no.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">theorem</span><p>A matching has no augmenting path. What can you conclude?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">It is a maximum matching</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In BIMATCH1, every edge gets capacity…","o":["1","|X|","the edge weight"],"a":0,"w":"So each vertex is matched at most once."},{"q":"A Hungarian tree means…","o":["an augmenting path was found","no augmenting path starts at its root","M is perfect"],"a":1,"w":"Blocked with matched leaves."},{"q":"M is maximum iff…","o":["it is perfect","it has no augmenting path","it has no alternating cycle"],"a":1,"w":"The theorem."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1M69OQkc9UnMJ5kaYTw3kIsLLRdG1ACTQ/view?usp=sharing"><i>ICS 553 – Matching Algorithms: The Heist Edition</i></a>, lecture of 2 Dec 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §16.3, §16.4, Algorithm 16.1.</li></ul>
+</sec>

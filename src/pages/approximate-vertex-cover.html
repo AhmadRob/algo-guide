@@ -1,0 +1,61 @@
+<!--meta {"ghost":"C","lede":"<b>Best Fit</b> packs into the fullest bin that still fits. For vertex cover, the obvious greedy rule can be arbitrarily bad, but taking <b>both ends</b> of each chosen edge (XVC) is never worse than twice the optimum. Then the Euclidean TSP is introduced.","meta":["Lecture 7 Oct 2026","Notes §14, §14.4.2"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 2"><p>The Fox is back. Now the crew packs loot smarter (Best Fit), posts lookouts so every corridor is watched (vertex cover), and plans the shortest getaway route through all the safe houses (Euclidean TSP).</p></story>
+<ul class="why"><li><span>XVC is the classic ratio-2 algorithm, and its proof pattern (each chosen edge forces one optimal vertex) appears again and again.</span></li><li><span>Greedy VC shows that an intuitive rule can have no bound at all.</span></li></ul>
+</sec>
+<sec id="recall-ffd" t="Recall: FFD">
+<div class="rule"><div class="eq"><span><var>FFD</var>(<var>I</var>) ≤ (11/9)·<var>Opt</var>(<var>I</var>) + 4</span></div></div>
+<p><b>Exercise (on Quiz 2):</b> n items fit optimally in 18 bins. How many bins with FFD? FFD(I) ≤ (11/9)·18 + 4 = 22 + 4 = <b>26 bins</b>.</p>
+</sec>
+<sec id="best-fit" t="Best Fit and Best Fit Decreasing">
+<p><g k="g-best-fit">Best Fit</g> is like FF, but packs a<sub>i</sub> into the <b>most filled</b> bin whose level is ≤ 1 − s<sub>i</sub> (so it still fits).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Rule</th><th>Bound</th></tr></thead><tbody>
+<tr><td>BF</td><td>fullest bin that fits</td><td>R(BF) = 17/10, BF(I) ≤ (17/10)·Opt(I)</td></tr>
+<tr><td>BFD</td><td>sort by decreasing size, then BF</td><td>R(BFD) = 11/9, BFD(I) ≤ (11/9)·Opt(I)</td></tr>
+</tbody></table></div>
+<p><b>Example:</b> bins at levels 0.5, 0.6 and 0.3 and an item of 0.3. FF puts it in the first bin (0.5 → 0.8). BF puts it in the fullest bin it fits, the one at 0.6 (→ 0.9). Try BF and BFD in the <a href="approximation-algorithms.html#try-it">bin packing lab</a>.</p>
+</sec>
+<sec id="vertex-cover" t="Vertex cover approximation">
+<p>A <g k="g-vertex-cover">vertex cover</g> C is a set of vertices that touches every edge; the goal is the smallest C. In the notes' graph G (vertices a, b, c, d, e), <b>C = {a, b, d}</b> covers all seven edges.</p>
+<h4>Greedy VC</h4>
+<div class="algo"><div class="algo-h"><span class="mono">Greedy VC</span></div><ol class="code"><li>C ← ∅</li><li>choose an edge (x, y) ∈ E</li><li>add x to C; delete x and all its edges</li><li>repeat 2–3 until E = ∅</li></ol></div>
+<div class="trap"><p><b>R(<g k="g-greedy-vc">Greedy VC</g>) is unbounded.</b> On a star, greedy may keep picking the leaf instead of the center: n − 1 vertices against an optimum of 1.</p></div>
+<h4>XVC: take both ends</h4>
+<div class="algo"><div class="algo-h"><span class="mono">XVC</span></div><ol class="code"><li>C ← ∅</li><li>choose an edge (x, y) ∈ E</li><li>add x and y to C; remove x, y and their edges</li><li>repeat 2–3 until E = ∅</li></ol></div>
+<div class="thm"><span class="mono">Theorem</span><p><b>R(<g k="g-xvc">XVC</g>) = 2.</b></p></div>
+<div class="proof"><b>Proof.</b> The chosen edges share no vertex (both ends are removed each time). For every chosen edge (x, y), x or y must be in the optimal cover C*, so |C*| is at least the number of chosen edges, and |C| = 2 × that number. So R(XVC) = |C| / |C*| ≤ 2·|C*| / |C*| = 2.</div>
+<p>On the star, XVC takes the center and one leaf: 2 against 1.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="vcapprox"></div><p class="mono">Run Greedy VC and XVC on the star to see why greedy has no bound.</p>
+</sec>
+<sec id="etsp" t="The Euclidean TSP">
+<p><g k="g-etsp">ETSP</g> (§14.4.2): given points in the plane, find a tour t of shortest length.</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Costs</th><th>Example</th></tr></thead><tbody>
+<tr><td>TSP</td><td>anything</td><td>sides 2, 3 and 10, even though 10 &gt; 2 + 3</td></tr>
+<tr><td>ETSP</td><td>straight-line distances</td><td>with sides 2 and 3 the third side is ≤ 5</td></tr>
+</tbody></table></div>
+<p><b>ETSP ∈ NPC.</b> Its <g k="g-triangle-inequality">triangle inequality</g> is what makes a ratio-2 algorithm possible: see <a href="approximate-etsp.html">approximate ETSP</a>.</p>
+</sec>
+<sec id="hw2-review" t="HW 2 review" deep>
+<p>The question texts are not in the notes; these are the professor's worked lines.</p>
+<p><b>Q6</b> (a graph with edge weights w₁, w₂, …; values up to 2ⁿ): decision version <b>O(nᵃ)</b>; optimization by binary search <b>O(nᵃ · log n)</b>; by linear search <b>O(nᵃ · 2ⁿ)</b>; written with m = n², <b>O(m<sup>a/2</sup> · 2<sup>m/2</sup>)</b>.</p>
+<p><b>Q7:</b> P = NP ⇔ some Π ∈ NPC is also in P (both directions hold). If P = NP, the NPC class sits inside P = NP.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Adding only one end in XVC.</b> That is Greedy VC, which has no bound.</p></div><div><p><b>Forgetting the chosen edges are disjoint.</b> That is what makes |C*| ≥ (number of chosen edges).</p></div><div><p><b>Using BF's bound for FF.</b> FF ≤ 1.7·Opt + 2; BF ≤ (17/10)·Opt.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">FFD bound</span><p>The optimum is 27 bins. What is the most FFD can use?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">(11/9)·27 + 4 = 33 + 4 = 37 bins</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">XVC</span><p>XVC picks 5 edges on some graph. What can you say about |C| and |C*|?</p>
+<details><summary>Answer</summary><div class="ans"><p>|C| = 10. The 5 edges are disjoint, so the optimal cover needs at least 5 vertices.</p><p class="final">|C| = 10, |C*| ≥ 5, ratio ≤ 2</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">greedy</span><p>Give an instance where Greedy VC uses 7 vertices but the optimum is 1.</p>
+<details><summary>Answer</summary><div class="ans"><p>A star with 7 leaves, where each chosen edge lists the leaf first.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"R(XVC) is…","o":["1.5","2","unbounded"],"a":1,"w":"Each chosen edge forces one optimal vertex."},{"q":"Best Fit puts an item into…","o":["the first bin that fits","the emptiest bin","the fullest bin that still fits"],"a":2,"w":"Most filled bin with level ≤ 1 − sᵢ."},{"q":"What makes ETSP easier to approximate than TSP?","o":["it is in P","the triangle inequality","it has fewer cities"],"a":1,"w":"Shortcuts never make a route longer."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1Hxn3bPTA4AW0kiSzd0soqA4XaoAURii9/view?usp=sharing"><i>ICS 553 – Approximate Vertex Cover: The Heist Edition</i></a>, lecture of 7 Oct 2026.</li><li>ICS 553 course notes §14, §14.4.2.</li></ul>
+</sec>

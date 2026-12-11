@@ -58,6 +58,7 @@
 <div class="algo"><div class="algo-h"><span class="mono">Algorithm 1.17</span>Bubble Sort</div><div class="algo-io"><p><b>Input:</b> An array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] sorted in nondecreasing order</p></div><ol class="code"><li>i ← 1; sorted ← false</li><li>while i ≤ n − 1 and not sorted</li><li>    sorted ← true</li><li>    for j ← n down to i + 1</li><li>        if A[j] &lt; A[j−1] then</li><li>            interchange A[j] and A[j−1]</li><li>            sorted ← false</li><li>        end if</li><li>    end for</li><li>    i ← i + 1</li><li>end while</li></ol></div>
 <p><dfn data-g="g-bubble-sort">Bubble sort</dfn> repeatedly compares adjacent elements and interchanges them if they are in the wrong order. This version scans <b>right to left</b>, so after each pass the smallest element of the unsorted part has moved to the front. The flag <code>sorted</code> stops it early if a whole pass makes no interchange.</p>
 <p><b>Complexity.</b> Best Θ(n) on sorted input (one pass, n − 1 comparisons). Average and worst Θ(n²). Space Θ(1).</p>
+<div class="tip"><p><b>Background.</b> Selection sort and bubble sort were class presentations (by Maryam and Somiah Aljaafary). <a href="class-presentations.html">All class presentations →</a></p></div>
 </section>
 <section class="blk reveal no-print" id="try-bubble"><div class="sh"><span class="mono">07</span><h2>Try bubble sort</h2></div>
 <div class="lab" data-widget="sortviz" data-algo="bubble"></div>

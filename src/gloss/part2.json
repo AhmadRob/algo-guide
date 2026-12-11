@@ -1,0 +1,58 @@
+{
+"g-linear-search": {
+"t": "Linear search",
+"d": "Check A[1], A[2], … in order until x is found. Θ(n) in the worst case; works on unsorted arrays."
+},
+"g-binary-search": {
+"t": "Binary search",
+"d": "On a sorted array, compare x with the middle element and discard half. At most ⌊log n⌋ + 1 comparisons."
+},
+"g-decision-tree": {
+"t": "Decision tree",
+"d": "A tree with one node per comparison an algorithm may make. Its height bounds the worst-case number of comparisons."
+},
+"g-merge": {
+"t": "Merge",
+"d": "Combine two sorted runs into one sorted run using an auxiliary array. Θ(n): exactly 2n assignments."
+},
+"g-bottom-up-merge-sort": {
+"t": "Bottom-up merge sort",
+"d": "Merge runs of size 1, then 2, 4, 8, … until one run is left. Θ(n log n) time, Θ(n) extra space."
+},
+"g-selection-sort": {
+"t": "Selection sort",
+"d": "Repeatedly find the smallest unsorted element and put it in front. Always n(n − 1)/2 comparisons: Θ(n²)."
+},
+"g-insertion-sort": {
+"t": "Insertion sort",
+"d": "Insert each element into the sorted part before it, shifting larger ones right. Θ(n) best, Θ(n²) worst."
+},
+"g-bubble-sort": {
+"t": "Bubble sort",
+"d": "Swap adjacent elements that are out of order; stop when a pass makes no swap. Θ(n) best, Θ(n²) worst."
+},
+"g-radix-sort": {
+"t": "Radix sort",
+"d": "Distribute numbers into 10 lists by each digit, least significant first, and concatenate. Θ(kn); not comparison-based."
+},
+"g-split": {
+"t": "Split (partition)",
+"d": "Put the pivot A[low] in its final position w, with smaller-or-equal elements left of it and larger ones right. Exactly n − 1 comparisons."
+},
+"g-quicksort": {
+"t": "Quicksort",
+"d": "Split around a pivot, then sort each side recursively. Θ(n log n) on average, Θ(n²) in the worst case."
+},
+"g-pivot": {
+"t": "Pivot",
+"d": "The element a partition step places in its final position; in split it is A[low]."
+},
+"g-in-place": {
+"t": "In place",
+"d": "Sorting with only O(1) extra memory beyond the array (recursion stack aside)."
+},
+"g-comparison-sort": {
+"t": "Comparison-based sort",
+"d": "A sort that learns about the order only by comparing elements. Needs Ω(n log n) comparisons in the worst case."
+}
+}

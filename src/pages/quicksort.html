@@ -1,0 +1,42 @@
+<!--meta {"ghost":"w","lede":"<b>Split</b> puts the pivot A[low] in its final position, with smaller-or-equal elements to its left and larger ones to its right. <b>Quicksort</b> then sorts each side the same way. There is no combine step.","meta":["Algorithms 5.5, 5.6"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>It is usually the fastest sort in practice, and it sorts in place.</span></li><li><span>Its worst case (Θ(n²)) and average case (Θ(n log n)) differ, which makes it the classic average-case analysis.</span></li></ul>
+</sec>
+<sec id="split" t="Split">
+<pseudo k="quick"/>
+<p><g k="g-split">Split</g> uses A[low] as the <g k="g-pivot">pivot</g> x. It scans the rest with j, while i marks the boundary between elements ≤ x and elements &gt; x. Whenever A[j] ≤ x, i is increased and A[i] and A[j] are interchanged. After the scan, the pivot is exchanged with A[i], so it lands in its correct position w = i.</p>
+<p><b>Complexity.</b> Split makes exactly <b>n − 1 comparisons</b>, so it is Θ(n). It uses only local variables: Θ(1) space.</p>
+</sec>
+<sec id="quicksort" t="Quicksort">
+<p><g k="g-quicksort">Quicksort</g> first uses split to place the pivot in its correct position. It then recursively sorts the subarray to the left of the pivot and the one to its right. When a subarray has fewer than two elements, nothing is done. Unlike merge sort, there is no combine step, because partitioning already places the pivot correctly.</p>
+<div class="tip"><p><b>Background.</b> Quicksort was a class presentation, given as a video (by Hatem). <a href="class-presentations.html">All class presentations →</a></p></div>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="sortviz" data-algo="quick"></div><p class="mono">Try "Sorted (worst)": every split puts the pivot at the left end.</p>
+</sec>
+<sec id="analysis" t="Analysis">
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Recurrence</th><th>Result</th></tr></thead><tbody>
+<tr><td>Worst (pivot always at one end, e.g. sorted input)</td><td>T(n) = T(n − 1) + (n − 1)</td><td>n(n − 1)/2 = Θ(n²)</td></tr>
+<tr><td>Best (pivot always in the middle)</td><td>T(n) = 2T(n/2) + n − 1</td><td>Θ(n log n)</td></tr>
+<tr><td>Average</td><td>C(n) = (n − 1) + (2/n) Σ<sub>i=0..n−1</sub> C(i)</td><td>≈ 2n ln n = Θ(n log n)</td></tr>
+</tbody></table></div>
+<p><b>Average case.</b> Assume distinct elements and that all permutations are equally likely. Then the pivot is equally likely to land at any position, each with probability 1/n. Splitting costs n − 1, and the two sides have sizes i and n − 1 − i; averaging over the n positions gives the recurrence above, which solves to about 2n ln n ≈ 1.39 n log₂ n.</p>
+<p><b>Space.</b> Quicksort sorts in place, but its recursion stack needs O(n) space in the worst case.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Thinking sorted input is easy for quicksort.</b> With A[low] as pivot, sorted input is the worst case.</p></div><div><p><b>Adding a combine step.</b> After both recursive calls the array is already sorted.</p></div><div><p><b>Calling quicksort optimal.</b> Its worst case is Θ(n²), so it does not meet the definition.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">split</span><p>Apply split to A = [5, 3, 8, 1, 9, 2]. Give the array after split, w, and the number of comparisons.</p>
+<details><summary>Answer</summary><div class="ans"><p>x = 5, i = 1. j = 2: 3 ≤ 5, i = 2. j = 3: 8 &gt; 5. j = 4: 1 ≤ 5, i = 3, swap → [5, 3, 1, 8, 9, 2]. j = 5: 9 &gt; 5. j = 6: 2 ≤ 5, i = 4, swap → [5, 3, 1, 2, 9, 8]. Swap A[1], A[4].</p><p class="final">[2, 3, 1, 5, 9, 8], w = 4, 5 comparisons</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">worst case</span><p>How many comparisons does quicksort make on [1, 2, 3, 4, 5]?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each split leaves the pivot at the left end: 4 + 3 + 2 + 1.</p><p class="final">10 = n(n − 1)/2</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">recurrence</span><p>Solve the best-case recurrence T(n) = 2T(n/2) + n − 1 with the Master Theorem.</p>
+<details><summary>Answer</summary><div class="ans"><p>a = 2, b = 2, f(n) = Θ(n): log₂ 2 = 1 = k, Case 2.</p><p class="final">Θ(n log n)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Split on n elements makes…","o":["n − 1 comparisons","n log n comparisons","between 1 and n comparisons"],"a":0,"w":"Every element except the pivot is compared once."},{"q":"Quicksort average case:","o":["Θ(n)","Θ(n log n)","Θ(n²)"],"a":1,"w":"About 2n ln n comparisons."},{"q":"Worst-case extra space of quicksort (recursion stack):","o":["O(1)","O(log n)","O(n)"],"a":2,"w":"Unbalanced splits make the recursion n deep."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithms 5.5 split and 5.6 quicksort, quicksort recurrences.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 5.</li></ul>
+</sec>

@@ -1,0 +1,61 @@
+<!--meta {"ghost":"⚄","lede":"A randomized algorithm also reads a string of <b>random bits</b>. <b>Las Vegas</b> algorithms are always right but may give no answer; <b>Monte Carlo</b> algorithms always answer and are rarely wrong. Randomness also removes bad inputs: no input can force randomized quicksort into its worst case.","meta":["Lecture 28 Oct 2026","§13"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 6"><p>The Fox starts flipping coins. A random choice can make the plan fast, and it makes the Fox impossible to predict: no guard can set up a trap that always works. The price is that the Fox is sometimes unlucky.</p></story>
+<ul class="why"><li><span>Randomized algorithms are often much simpler than the best deterministic ones.</span></li><li><span>The error probability can be pushed as low as you like by repeating.</span></li></ul>
+</sec>
+<sec id="definition" t="What a randomized algorithm is">
+<div class="defn"><span class="mono">Definition</span><p>A <g k="g-randomized-algorithm">randomized algorithm</g> receives the input <b>and a string of random bits</b>. The random bits steer its choices, so two runs on the same input may behave differently.</p></div>
+<p><b>Sampling A[1..n]:</b> x = <g k="g-sample">sample(A)</g> means x = A[j], where j is chosen uniformly at random from {1, 2, …, n}. Every element has the same chance, 1/n.</p>
+</sec>
+<sec id="lv-vs-mc" t="Las Vegas vs Monte Carlo">
+<p><b>Example: is f identically zero?</b> Given an n-variable polynomial f(x₁, …, x<sub>n</sub>), is f zero for every input? Try random values (r₁, …, r<sub>n</sub>). If f(r) ≠ 0, output <b>false</b>: this is certain, because one nonzero value proves f is not zero. If f(r) = 0, f might be zero, or we were unlucky. Here the two kinds of algorithm differ:</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Answers</th><th>Correct?</th></tr></thead><tbody>
+<tr><td><b><g k="g-las-vegas">Las Vegas</g></b></td><td>sometimes gives no answer</td><td>always, when it answers</td></tr>
+<tr><td><b><g k="g-monte-carlo">Monte Carlo</g></b></td><td>always</td><td>most of the time; the error probability can be made negligible</td></tr>
+</tbody></table></div>
+<p class="view">Memory aid: Las Vegas never cheats you, but may send you home with nothing. Monte Carlo always pays out, but now and then the payout is fake.</p>
+</sec>
+<sec id="expected-time" t="Average vs expected running time">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>For</th><th>Fixed</th><th>Averaged over</th></tr></thead><tbody>
+<tr><td>Average running time</td><td>a deterministic algorithm</td><td>the algorithm</td><td>the possible inputs</td></tr>
+<tr><td><g k="g-expected-time">Expected running time</g></td><td>a randomized algorithm</td><td>the input</td><td>the algorithm's own random choices</td></tr>
+</tbody></table></div>
+<p>The difference matters. A bad average case can be triggered by a bad input. A bad expected case can only come from bad luck, since no input forces it.</p>
+</sec>
+<sec id="above-median" t="Monte Carlo: an element above the median">
+<p>Given A[1..n] of distinct integers, n even, select one integer of A that is larger than Median(A).</p>
+<div class="algo"><div class="algo-h"><span class="mono">Alg. MC</span></div><ol class="code"><li>x ← −∞</li><li>repeat k times: y ← sample(A); if y &gt; x then x ← y</li><li>return x</li></ol></div>
+<p>So x is the largest of k random samples. One sample fails (y ≤ median) with probability 1/2, because half the elements are ≤ the median. The algorithm fails only if all k samples fail:</p>
+<div class="rule"><div class="eq"><span>Prob(success) = 1 − 1/2<sup><var>k</var></sup></span></div></div>
+<p>With <b>k = log n</b>, Prob(success) = 1 − 1/2<sup>log n</sup> = <b>1 − 1/n</b>, and the time is <b>Θ(log n)</b>. It always answers quickly, and is wrong only with probability 1/n.</p>
+<div class="lab no-print" data-widget="mcmedian"></div>
+</sec>
+<sec id="randomized-quicksort" t="Randomized quicksort">
+<p>Recall <a href="quicksort.html">quicksort and split</a> (§5.6). <g k="g-randomized-quicksort">Randomized quicksort</g> makes one change: choose the pivot at random, x = sample(A).</p>
+<p><b>Expected running time: Θ(n log n).</b> The worst case is still Θ(n²), but <b>no permutation of the input causes it</b>. Ordinary quicksort has bad inputs (for example, an already sorted array). Randomized quicksort has none; it can only be slow by bad luck, which is very unlikely.</p>
+</sec>
+<sec id="string-equality" t="Testing string equality (§13.11)">
+<p>Two parties A and B each hold one long string, x and y, and must decide over a network whether x = y. Sending the whole string would be slow.</p>
+<div class="algo"><div class="algo-h"><span class="mono">String equality</span></div><ol class="code wrap"><li>A extracts a random fingerprint of x, h(x).</li><li>A sends h(x) to B.</li><li>B tests whether h(x) = h(y) and notifies A.</li><li>If h(x) ≠ h(y), output x ≠ y. Otherwise the Monte Carlo way outputs x = y.</li></ol></div>
+<p><b>A <g k="g-fingerprint">fingerprint</g> function:</b> let I(x) be the integer represented by the bit string x, and p a prime. Define <b>h(x) = I(x) mod p = I<sub>p</sub>(x)</b>.</p>
+<ul><li>The number of bits to send is <b>O(log p)</b>: if p is not large, I<sub>p</sub>(x) is short.</li><li>If I<sub>p</sub>(x) ≠ I<sub>p</sub>(y) then x ≠ y, but the converse is not true.</li></ul>
+<div class="defn"><span class="mono">Definition</span><p>If x ≠ y and h(x) = h(y), we have a <g k="g-false-match">false match</g> (a failure).</p></div>
+<p>A Las Vegas version could only answer "x ≠ y"; when the fingerprints match, it would give no answer.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Swapping LV and MC.</b> Las Vegas is never wrong; Monte Carlo always answers.</p></div><div><p><b>Calling expected time an average over inputs.</b> It averages over the algorithm's coin flips for a fixed input.</p></div><div><p><b>Thinking randomized quicksort has a better worst case.</b> It is still Θ(n²); what changes is that no input causes it.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">MC</span><p>In the above-median algorithm with n = 1024, how many samples give success probability 1 − 1/n? What is the time?</p>
+<details><summary>Answer</summary><div class="ans"><p>k = log₂ 1024 = 10, success 1 − 1/1024.</p><p class="final">k = 10, Θ(log n)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">fingerprint</span><p>x = 1011 and y = 0110 with p = 5. Compute the fingerprints. Is this a false match?</p>
+<details><summary>Answer</summary><div class="ans"><p>I(x) = 11, 11 mod 5 = 1. I(y) = 6, 6 mod 5 = 1. Equal fingerprints, but x ≠ y.</p><p class="final">Yes, a false match</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">LV or MC</span><p>An algorithm sorts with random pivots and always returns a correctly sorted array, but its time varies. Las Vegas or Monte Carlo?</p>
+<details><summary>Answer</summary><div class="ans"><p>Always correct, random running time.</p><p class="final">Las Vegas (randomized quicksort)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Monte Carlo algorithms…","o":["are always correct","always answer, rarely wrong","may give no answer"],"a":1,"w":"The error probability can be made negligible."},{"q":"Prob(success) of the above-median algorithm with k samples:","o":["1/2ᵏ","1 − 1/2ᵏ","k/n"],"a":1,"w":"It fails only if all k samples fail."},{"q":"If I_p(x) = I_p(y), then…","o":["x = y for sure","x and y may still differ","x ≠ y"],"a":1,"w":"That is a possible false match."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1tG6G4ffgiU1owGL88WfWZtr83oL5hRbq/view?usp=sharing"><i>ICS 553 – Randomized Algorithms: The Heist Edition</i></a>, lecture of 28 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13 (§13.11).</li></ul>
+</sec>

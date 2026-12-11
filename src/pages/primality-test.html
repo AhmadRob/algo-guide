@@ -1,0 +1,62 @@
+<!--meta {"ghost":"aⁿ⁻¹","lede":"Fermat's Little Theorem says every prime p has a<sup>p−1</sup> ≡ 1 (mod p). Testing it for a random base is a fast <b>Monte Carlo</b> primality test: \"composite\" is always right, \"prime\" is right with probability at least 1/2 per try, unless n is a Carmichael number.","meta":["Lecture 4 Nov 2026"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 8"><p>The vault's lock only opens for a prime code, and the numbers are far too big to factor. The Fox can't prove a number is prime quickly, but a quick random test can catch almost every fake.</p></story>
+<ul class="why"><li><span>Trial division is exponential in the number of bits. This test is polynomial: Θ(log³ n).</span></li><li><span>Cryptography needs huge primes, and finds them with tests like this one.</span></li></ul>
+</sec>
+<sec id="flt" t="Fermat's Little Theorem">
+<div class="thm"><span class="mono">FLT</span><p>If p is prime, then for every a with 1 ≤ a &lt; p: <b>a<sup>p−1</sup> mod p = 1</b>, that is, a<sup>p−1</sup> ≡ 1 (mod p).</p></div>
+<p>A useful rule: (a·b) mod n = ((a mod n)·(b mod n)) mod n. You can reduce after every step, so the numbers never get big.</p>
+<p><b>Example:</b> compute 2<sup>1663</sup> mod 11. Since 11 is prime, <g k="g-flt">FLT</g> gives 2<sup>10</sup> ≡ 1. Write 1663 = 10·166 + 3:</p>
+<div class="rule"><div class="eq"><span>2<sup>1663</sup> = (2<sup>10</sup>)<sup>166</sup> · 2<sup>3</sup> ≡ 1 · 8 = <var class="r">8</var> (mod 11)</span></div></div>
+<p class="view">The notes write (2<sup>10</sup>)<sup>1660</sup>; it should be (2<sup>10</sup>)<sup>166</sup>, because 10·166 = 1660.</p>
+</sec>
+<sec id="modexp" t="Fast modular exponentiation">
+<p>Finding a<sup>m</sup> mod n needs <b>Θ(log m) = Θ(log n)</b> multiplications (since m &lt; n) with <g k="g-modexp">repeated squaring</g>. Each multiplication takes Θ(log² n), so the total is <b>Θ(log³ n)</b>.</p>
+<p><b>The idea:</b> square again and again to get a, a², a⁴, a⁸, a¹⁶, …, then multiply only the powers that match the 1-bits of m. For m = 19 = (10011)₂: a¹⁹ = a¹·a²·a¹⁶.</p>
+<div class="algo"><div class="algo-h"><span class="mono">ModExp(a, m, n)</span>output: a<sup>m</sup> mod n</div><ol class="code wrap"><li>Let m = (b<sub>k</sub>, b<sub>k−1</sub>, …, b₀)₂.</li><li>p ← a mod n; x ← 1</li><li>for i ← 0 to k: if b<sub>i</sub> = 1 then x ← x·p mod n; then p ← p·p mod n</li><li>output x</li></ol></div>
+<h4>Trace from the notes: 3<sup>19</sup> mod 11</h4>
+<div class="tbl-wrap"><table><thead><tr><th>i</th><th>b<sub>i</sub></th><th>x</th><th>p (after squaring)</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1·3 = 3</td><td>3·3 = 9</td></tr><tr><td>1</td><td>1</td><td>3·9 = 27 ≡ 5</td><td>9·9 = 81 ≡ 4</td></tr><tr><td>2</td><td>0</td><td>5</td><td>4·4 = 16 ≡ 5</td></tr><tr><td>3</td><td>0</td><td>5</td><td>5·5 = 25 ≡ 3</td></tr><tr><td>4</td><td>1</td><td>5·3 = 15 ≡ 4</td><td>3·3 = 9</td></tr>
+</tbody></table></div>
+<p>So <b>3<sup>19</sup> ≡ 4 (mod 11)</b>.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="modexp"></div><p class="mono">The Fermat presets run the Prime-Test check a<sup>n−1</sup> mod n on 341 and 561.</p>
+</sec>
+<sec id="pseudoprimes" t="Pseudoprimes and Carmichael numbers">
+<p>FLT works in one direction only: every prime passes the test, but some composites pass it too.</p>
+<div class="defn"><span class="mono">Definition</span><p>If b<sup>n−1</sup> ≡ 1 (mod n) and n is not prime, n is a <g k="g-pseudoprime">pseudoprime to base b</g>.</p></div>
+<p><b>Example:</b> 341 = 11·31 is not prime, but 2<sup>340</sup> ≡ 1 (mod 341), so it is a pseudoprime to base 2. Base 3 exposes it.</p>
+<div class="defn"><span class="mono">Definition</span><p>If n is composite and a pseudoprime to all possible bases, n is a <g k="g-carmichael">Carmichael number</g> (after Robert Carmichael). Example: <b>561 = 3·11·17</b>. Strictly, "all bases" means all bases that share no factor with n.</p></div>
+</sec>
+<sec id="prime-test" t="Prime-Test(n)">
+<div class="algo"><div class="algo-h"><span class="mono">Prime-Test(n)</span>Monte Carlo</div><ol class="code"><li>a ← random(2, …, n − 2)</li><li>if a<sup>n−1</sup> ≡ 1 (mod n) then return prime (probably)</li><li>else return composite (definitely)</li></ol></div>
+<p>"Composite" is always right, because a prime would satisfy FLT. "Prime" can be wrong when n is a pseudoprime to the chosen base a.</p>
+<div class="thm"><span class="mono">Error bound</span><p>If n is <b>not</b> a Carmichael number, Prob(<g k="g-prime-test">Prime-Test</g>(n) is correct) ≥ 1/2. Re-running it k times makes the error probability at most <b>(1/2)<sup>k</sup></b>.</p></div>
+<p>Carmichael numbers are excluded because they fool the test for every base that shares no factor with n.</p>
+<p><b>Note:</b> below 10¹⁰ there are about 455 × 10⁶ primes and only 149 × 10³ pseudoprimes to base 2: about <b>1/3000</b>. Even the fixed base 2 is rarely fooled.</p>
+</sec>
+<sec id="midterm-review" t="Midterm exam review" deep>
+<p>The question texts are not in the notes; these are the professor's worked answers. The notes also show a score table with remarks: Q1 "RG(a, b)", Q2 "RC".</p>
+<ul><li><b>#1.</b> (b) C = 11, A = 12 + 8 + 12 = 32. (c) 4 times. C and A are probably counts of comparisons and assignments, as in Quiz 1.</li>
+<li><b>#2.</b> a) n²(2√n) = <b>Θ(n<sup>2.5</sup>)</b>. b) ① <b>Θ((n²)!)</b>: log((n²)!) ≈ 2n² log n vs log((n!)²) = 2n log n. b) ② <b>Θ(n<sup>1.2</sup>)</b>: since log n &lt; n<sup>0.0001</sup>, n log n grows slower than n·n<sup>0.1</sup>. b) ③ Master Theorem with log₄ 2 = 1/2, case 2 → <b>Θ(√n log n)</b>.</li>
+<li><b>#3.</b> a) Yes · No, B ∈ NP-hard · U, F; the notes draw NP = co-NP with P inside, picture (b) of the class map. b) |V| = 18 + 3m, |E| = 9 + 6m, k = 9 + 2m: the <a href="clique-vc-is.html#3sat-to-vc">3SAT → VC</a> reduction with 9 variables and m clauses. c) f = (x₁ ∨ x₂ ∨ y) ∧ (x₁ ∨ x₂ ∨ ¬y) ∧ (¬x₁ ∨ x₃ ∨ z) ∧ (¬z ∨ x₄ ∨ ¬x₅) ∧ (x₁ ∨ ¬x₃ ∨ x₄): y pads the 2-literal clause and z splits the 4-literal clause, as in <a href="sat-3sat.html#sat-to-3sat">SAT → 3SAT</a>.</li>
+<li><b>#4.</b> IS(G, k) = S → VC(G, |V| − k), with C = V − S.</li></ul>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Reading FLT backwards.</b> a<sup>n−1</sup> ≡ 1 does not prove n is prime; pseudoprimes pass too.</p></div><div><p><b>Treating "prime" and "composite" answers alike.</b> Composite is certain; prime is only probable.</p></div><div><p><b>Computing a<sup>m</sup> before reducing.</b> Reduce mod n after every multiplication.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">FLT</span><p>Compute 2<sup>100</sup> mod 7.</p>
+<details><summary>Answer</summary><div class="ans"><p>7 is prime, so 2⁶ ≡ 1. 100 = 6·16 + 4, so 2<sup>100</sup> ≡ 2⁴ = 16 ≡ 2.</p><p class="final">2</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">Prime-Test</span><p>Run the Fermat check on n = 15 with a = 2.</p>
+<details><summary>Answer</summary><div class="ans"><p>2⁴ = 16 ≡ 1 (mod 15), so 2<sup>14</sup> = (2⁴)³·2² ≡ 4 ≠ 1.</p><p class="final">Composite (definitely)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">ModExp</span><p>How many squarings does ModExp do for m = 1000?</p>
+<details><summary>Answer</summary><div class="ans"><p>1000 = (1111101000)₂ has 10 bits: one squaring per bit.</p><p class="final">10 (Θ(log m))</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Prime-Test answers \"composite\". This is…","o":["probably right","always right","right half the time"],"a":1,"w":"A prime would satisfy FLT."},{"q":"561 is…","o":["prime","a Carmichael number","a pseudoprime to base 2 only"],"a":1,"w":"561 = 3·11·17 fools every coprime base."},{"q":"Time of ModExp for a^m mod n (bit operations):","o":["Θ(log n)","Θ(log³ n)","Θ(n)"],"a":1,"w":"Θ(log n) multiplications of Θ(log² n) each."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1cn24xF15R3cI7gF24zw_j9OavlpSjLVd/view?usp=sharing"><i>ICS 553 – Primality Test: The Heist Edition</i></a>, lecture of 4 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13.</li></ul>
+</sec>

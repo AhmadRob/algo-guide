@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Algo.guide builder.
+Source fragments live in src/pages/<slug>.html. Each starts with a JSON meta comment:
+  <!--meta {"ghost":"r", "lede":"...", "meta":["..."], "diff":2}-->
+Body markup shortcuts:
+  <sec id="x" t="Title" [deep] [noprint] [kind="practice"|"check"]> ... </sec>
+  <story t="The heist, part 9½"> ... </story>
+  <g k="g-key">term</g>   -> glossary tooltip (key must exist in src/glossary.json)
+Output goes to site/.
+"""
+import json, re, html, os, glob
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
+
+PARTS = json.load(open(os.path.join(SRC, "topics.json")))
+GLOSS = json.load(open(os.path.join(SRC, "glossary.json")))
+GPART = {k: 6 for k in GLOSS}
+for _f in sorted(glob.glob(os.path.join(SRC, "gloss", "*.json"))):
+    _d = json.load(open(_f)); GLOSS.update(_d)
+    for _k in _d: GPART[_k] = int(re.search(r"part(\d)", _f).group(1))
+EXTRA = json.load(open(os.path.join(SRC, "extras.json")))  # non-topic pages
+
+TOPICS = [dict(t, part=i + 1, ptitle=p["title"]) for i, p in enumerate(PARTS) for t in p["topics"]]
+BY = {t["slug"]: t for t in TOPICS}
+
+CREDIT = ('Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> '
+          'at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.')
+NOTES_PDF = "ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf"
+CHEAT_PDF = "Algorithms-Cheat-Sheet.pdf"
+
+def esc(s): return html.escape(s, quote=True)
+
+def built(slug): return os.path.exists(os.path.join(SRC, "pages", slug + ".html"))
+
+def sidebar(cur):
+    links = [("index.html", "Home"), ("glossary.html", "Glossary"), ("complexities.html", "Complexities"),
+             ("practice.html", "Practice"), ("flashcards.html", "Flashcards"),
+             ("class-presentations.html", "Class presentations"), (NOTES_PDF, "Notes (PDF) ↓"), (CHEAT_PDF, "Cheat sheet (PDF) ↓")]
+    h = ['<nav class="side" id="side" aria-label="All topics"><div class="side-links">']
+    for u, t in links:
+        h.append(f'<a href="{u}"{" aria-current=\"page\"" if u == cur + ".html" else ""}>{t}</a>')
+    h.append('</div>')
+    for i, p in enumerate(PARTS):
+        h.append(f'<div class="part"><h4><span class="mono">Part {i+1}</span>{esc(p["title"])}</h4><ul>')
+        for t in p["topics"]:
+            a = ' aria-current="page"' if t["slug"] == cur else ""
+            soon = "" if built(t["slug"]) else ' class="soon"'
+            h.append(f'<li{soon}><a href="{t["slug"]}.html"{a}>{esc(t["title"])}</a></li>')
+        h.append('</ul></div>')
+    h.append(f'<p class="note">{CREDIT}</p></nav>')
+    return "".join(h)
+
+TOPNAV = ('<nav class="topnav" aria-label="Guide pages"><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a>'
+          '<a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></nav>')
+
+def head(title, desc):
+    return f'''<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="claude:search" content="A free study guide to design and analysis of algorithms with one page per topic: pseudocode, step-by-step visualizers, worked examples, common mistakes, practice and a glossary. Minimal off-white and deep blue design with array cells and pointers, like a modern textbook or field guide.">
+<meta name="description" content="{esc(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script>try{{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--red)"/></marker>
+<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--amber)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Algo<em>.</em>guide</b><span class="mono">algorithms, simply</span></a>
+  {TOPNAV}
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+'''
+
+FOOT = (f'<footer class="foot"><p class="credit">{CREDIT}</p><div class="links"><a href="index.html">Algo.guide</a>'
+        f'<a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a>'
+        f'<a href="{NOTES_PDF}">Notes (PDF)</a><a href="{CHEAT_PDF}">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer>')
+
+TAIL = '''<script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=2"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>'''
+
+ALGOS = {a["id"]: a for a in json.load(open(os.path.join(SRC, "algos.json")))}
+
+def pseudo_block(k):
+    a = ALGOS[k]
+    io = "".join(f'<p><b>{lab}:</b> {esc(x)}</p>' for lab, x in zip(["Input", "Output"], a.get("io", [])))
+    lines = "".join(f'<li>{"    " * ind}{esc(t)}</li>' for ind, t in a["pseudo"])
+    return (f'<div class="algo"><div class="algo-h"><span class="mono">{esc(a["tag"])}</span>{esc(a["name"])}</div>'
+            f'<div class="algo-io">{io}</div><ol class="code">{lines}</ol></div>')
+
+RD = json.load(open(os.path.join(SRC, "red_data.json")))
+REDS = {r["id"]: r for r in RD["RED"] + RD["HWRED"]}
+
+def items(lst):
+    out, ol = [], []
+    for x in lst:
+        if isinstance(x, str): out.append(f"<p>{esc(x)}</p>")
+        elif "nt" in x: out.append(f'<div class="tip"><p><b>{esc(x["nt"])}.</b> {esc(x["b"])}</p></div>')
+        elif "h" in x: out.append(f"<h5>{esc(x['h'])}</h5>")
+        elif "ul" in x: out.append("<ul>" + "".join(f"<li>{esc(y)}</li>" for y in x["ul"]) + "</ul>")
+    return "".join(out)
+
+def red_card(rid, viz=True):
+    r = REDS[rid]; cx = RD["CX"].get(rid, {})
+    h = [f'<div class="redcard" id="{rid}"><div class="rc-head"><span class="mono">{esc(r["tag"])}</span><h3>{esc(r["name"])}</h3><p>{esc(r["tagline"])}</p>'
+         f'<div class="rc-ft"><span>{esc(r["from"])}</span><b>→</b><span>{esc(r["to"])}</span></div></div><div class="rc-body">']
+    def part(title, body, cls=""):
+        h.append(f'<div class="rc-part {cls}"><div class="rc-lab mono">{title}</div><div>{body}</div></div>')
+    part("Problems", items(r["problem"]))
+    if r.get("idea"): part("Idea", items(r["idea"]))
+    if r.get("lemma"): part("Lemma", f'<p><b>{esc(r["lemma"][0])}</b></p><ol>' + "".join(f"<li>{esc(x)}</li>" for x in r["lemma"][1:]) + "</ol>")
+    con = (f'<p>{esc(r["cintro"])}</p>' if r.get("cintro") else "") + "<ol>" + "".join(f"<li>{esc(x)}</li>" for x in r["construction"]) + "</ol>" + items(r.get("after", []))
+    part("Construction", con)
+    part("Value of k", items(r["k"]))
+    part("In NP", items(r["inNP"]))
+    part("(⇒)", items(r["fwd"]), "fwd")
+    part("(⇐)", items(r["bwd"]), "bwd")
+    part("Time", items(r["time"]))
+    if cx:
+        part("Exact bounds", f'<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Bound</th><th>Why</th></tr></thead><tbody>'
+             f'<tr><td>Verify a witness</td><td>{esc(cx["ver"][0])}</td><td>{esc(cx["ver"][1])}</td></tr>'
+             f'<tr><td>Build f(x)</td><td>{esc(cx["con"][0])}</td><td>{esc(cx["con"][1])}</td></tr></tbody></table></div>'
+             f'<p class="mono rc-size">k: {esc(cx["k"])} · size of f(x): {esc(cx["size"])}</p>')
+    part("Example", items(r["example"]))
+    if r.get("note"): h.append(items(r["note"]))
+    h.append("</div></div>")
+    if viz and r.get("viz"):
+        h.append(f'<div class="lab no-print" data-widget="redviz" data-red="{r["viz"]}" data-title="{esc(r["name"])} · step by step"></div>')
+    return "".join(h)
+
+def expand(body, used):
+    body = re.sub(r'<redcard id="([\w-]+)"\s*/>', lambda m: red_card(m.group(1)), body)
+    body = re.sub(r'<pseudo k="(\w+)"\s*/>', lambda m: pseudo_block(m.group(1)), body)
+    def g(m):
+        k = m.group(1)
+        if k not in GLOSS: raise SystemExit(f"unknown glossary key {k}")
+        used.add(k)
+        return f'<dfn data-g="{k}">{m.group(2)}</dfn>'
+    body = re.sub(r'<g k="([\w-]+)">(.*?)</g>', g, body, flags=re.S)
+    body = re.sub(r'<story t="([^"]*)">', lambda m: f'<details class="story"><summary><span class="mono">Story mode</span><b>{m.group(1)}</b></summary><div class="story-body">', body)
+    body = body.replace('</story>', '</div></details>')
+    return body
+
+def topic_page(t):
+    raw = open(os.path.join(SRC, "pages", t["slug"] + ".html")).read()
+    m = re.match(r'\s*<!--meta (.*?)-->', raw, re.S)
+    meta = json.loads(m.group(1)); body = raw[m.end():]
+    used = set(); body = expand(body, used)
+    secs, toc, n = [], [], 0
+    def sec(m):
+        nonlocal n
+        attrs = m.group(1)
+        sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1)
+        kind = (re.search(r'kind="([^"]+)"', attrs) or [None, ""])[1]
+        cls = "blk reveal" + (" deep" if " deep" in attrs else "") + (" no-print" if "noprint" in attrs else "")
+        n += 1; secs.append((sid, title))
+        toc.append(f'<a href="#{sid}"{" class=deep" if " deep" in attrs else ""}>{esc(title)}</a>')
+        extra = ""
+        if kind == "practice":
+            extra = '<span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span>'
+        if kind == "check": extra = '<span class="score"></span>'
+        return f'<section class="{cls}" id="{sid}"><div class="sh"><span class="mono">{n:02d}</span><h2>{esc(title)}</h2>{extra}</div>'
+    body = re.sub(r'<sec\b([^>]*)>', sec, body).replace('</sec>', '</section>')
+    words = len(re.sub(r'<[^>]+>', ' ', body).split())
+    mins = max(3, round(words / 190))
+    t["mins"] = mins; t["secs"] = secs; t["lede_txt"] = re.sub(r'<[^>]+>', '', meta["lede"])
+    t["used"] = used
+    t["qs"] = re.findall(r'<div class="q">.*?</details></div>', body, re.S)
+    t["quiz"] = [dict(q, p=f'Part {t["part"]} · {t["ptitle"]}', u=t["slug"] + ".html", tt=t["title"]) for raw_q in re.findall(r"data-quiz='(.*?)'", body, re.S) for q in json.loads(html.unescape(raw_q))]
+    i = TOPICS.index(t)
+    prv = next((x for x in reversed(TOPICS[:i]) if built(x["slug"])), None)
+    nxt = next((x for x in TOPICS[i+1:] if built(x["slug"])), None)
+    pager = '<nav class="pager" aria-label="Previous and next topic">'
+    pager += f'<a href="{prv["slug"]}.html"><span class="mono">← Previous</span><b>{esc(prv["title"])}</b></a>' if prv else '<span></span>'
+    pager += f'<a class="nx" href="{nxt["slug"]}.html"><span class="mono">Next →</span><b>{esc(nxt["title"])}</b></a>' if nxt else ''
+    pager += '</nav>'
+    d = meta.get("diff", 2)
+    dots = "".join(f'<i class="{"f" if k < d else ""}"></i>' for k in range(3))
+    metas = "".join(f'<span class="mono">{esc(x)}</span>' for x in meta.get("meta", []))
+    hero = (f'<div class="hero"><div class="ghost" aria-hidden="true">{meta.get("ghost","")}</div>'
+            f'<div class="crumb"><span class="mono">Part {t["part"]}</span><span class="mono">{esc(t["ptitle"])}</span></div>'
+            f'<h1>{esc(t["title"])}</h1><p class="lede">{meta["lede"]}</p>'
+            f'<div class="meta"><span class="mono">≈ {mins} min read</span><span class="mono dots" aria-label="Difficulty {d} of 3">{dots} difficulty</span>{metas}</div>'
+            '<div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>')
+    page = (head(f'{t["title"]} · Algo.guide', t["lede_txt"]) + '<div class="shell has-toc">' + sidebar(t["slug"]) +
+            f'<main id="main" tabindex="-1"><div class="col">{hero}{body}{pager}{FOOT}</div></main>'
+            f'<aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div>{"".join(toc)}</aside></div>' + TAIL)
+    open(os.path.join(OUT, t["slug"] + ".html"), "w").write(page)
+
+GEN = {"glossary": lambda: gen_glossary(), "practice": lambda: gen_practice(), "flashcards": lambda: gen_flashcards()}
+
+def plain_page(slug, title, desc, wide=False):
+    raw = GEN[slug]() if slug in GEN else open(os.path.join(SRC, "pages", slug + ".html")).read()
+    used = set(); body = expand(raw, used)
+    body = body.replace("{{STATS}}", stats()).replace("{{PARTS}}", parts_cards())
+    page = (head(title, desc) + '<div class="shell">' + sidebar(slug) +
+            f'<main id="main" tabindex="-1"><div class="col{" wide" if wide else ""}">{body}{FOOT}</div></main></div>' + TAIL)
+    open(os.path.join(OUT, slug + ".html"), "w").write(page)
+
+def gen_glossary():
+    first = {}
+    for t in TOPICS:
+        for k in t.get("used", ()): first.setdefault(k, t)
+    sk = lambda k: GLOSS[k]["t"].lower().lstrip("0123456789/ |(")
+    keys = sorted(GLOSS, key=lambda k: (not sk(k)[:1].isascii() or not sk(k)[:1].isalpha(), sk(k)))
+    letters = []
+    h = ['<div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Glossary</h1>'
+         f'<p class="lede">{len(GLOSS)} terms from the whole course, A to Z. Each links to the page that explains it.</p></div>']
+    cur = None; body = []
+    for k in keys:
+        L = sk(k)[:1].upper()
+        if not (L.isascii() and L.isalpha()): L = "Θ…"
+        if L != cur:
+            if cur is not None: body.append("</dl>")
+            body.append(f'<h3 class="gl-l" id="letter-{"sym" if L == "Θ…" else L}">{L}</h3><dl class="gl">'); letters.append(L); cur = L
+        t = first.get(k)
+        link = f' <a class="gl-to" href="{t["slug"]}.html">{esc(t["title"])} →</a>' if t else ""
+        body.append(f'<dt id="{k}">{esc(GLOSS[k]["t"])}</dt><dd>{esc(GLOSS[k]["d"])}{link}</dd>')
+    body.append("</dl>")
+    nav = '<nav class="gl-nav" aria-label="Letters">' + "".join(f'<a href="#letter-{"sym" if L == "Θ…" else L}">{L}</a>' for L in letters) + "</nav>"
+    return "".join(h) + nav + "".join(body)
+
+def gen_practice():
+    h = ['<div class="hero"><div class="crumb"><span class="mono">Practice</span></div><h1>Practice</h1>'
+         f'<p class="lede">{sum(len(t.get("qs", [])) for t in TOPICS)} worked problems from every topic, with answers, and a random mixed quiz drawn from {sum(len(t.get("quiz", [])) for t in TOPICS)} questions.</p></div>',
+         '<section class="blk" id="test-me"><div class="sh"><h2>Test me</h2></div><div class="lab no-print" data-widget="testme"></div></section>']
+    for i, p in enumerate(PARTS):
+        h.append(f'<section class="blk" id="part-{i+1}"><div class="sh"><span class="mono">Part {i+1}</span><h2>{esc(p["title"])}</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>')
+        for t in (BY[x["slug"]] for x in p["topics"]):
+            if not t.get("qs"): continue
+            h.append(f'<h3 class="pr-t"><a href="{t["slug"]}.html">{esc(t["title"])}</a></h3>' + "".join(t["qs"]))
+        h.append("</section>")
+    return "".join(h)
+
+def gen_flashcards():
+    return ('<div class="hero"><div class="crumb"><span class="mono">Practice</span></div><h1>Flashcards</h1>'
+            f'<p class="lede">{len(GLOSS)} cards, one per glossary term, grouped by part. Mark the ones you know; the rest come back. Your progress stays in this browser.</p></div>'
+            '<section class="blk"><div data-widget="flashcards"></div><p class="mono">Tap the card or press Space to flip. Arrow keys move between cards.</p></section>')
+
+def stats():
+    n_terms = len(GLOSS)
+    labs = sum(len(re.findall(r'data-widget="(?!fig|flowfig)', open(os.path.join(SRC, "pages", t["slug"] + ".html")).read())) for t in TOPICS if built(t["slug"]))
+    nq = sum(len(t.get("qs", [])) for t in TOPICS)
+    return (f'<div class="stat-row"><div><b>{len(TOPICS)}</b><span>topics</span></div><div><b>{labs}</b><span>step-by-step labs</span></div>'
+            f'<div><b>{nq}</b><span>worked problems</span></div><div><b>{n_terms}</b><span>glossary terms</span></div></div>')
+
+def parts_cards():
+    h = ['<div class="parts">']
+    for i, p in enumerate(PARTS):
+        h.append(f'<div class="pcard reveal"><div><span class="pn">PART {i+1}</span><h3>{esc(p["title"])}</h3><p>{esc(p["blurb"])}</p></div><ol>')
+        for t in (BY[x["slug"]] for x in p["topics"]):
+            mins = f'<span>{t["mins"]} min</span>' if t.get("mins") else '<span>soon</span>'
+            h.append(f'<li><a href="{t["slug"]}.html">{esc(t["title"])}{mins}</a></li>')
+        h.append(f'</ol><div class="pg" aria-hidden="true">{i+1}</div></div>')
+    h.append('</div>')
+    return "".join(h)
+
+def data_js():
+    idx = []
+    for t in TOPICS:
+        if not built(t["slug"]): continue
+        idx.append({"t": t["title"], "d": t["lede_txt"], "u": t["slug"] + ".html", "k": "topic"})
+        for sid, st in t["secs"]:
+            idx.append({"t": st, "d": t["title"], "u": f'{t["slug"]}.html#{sid}', "k": "section"})
+    for k, g in GLOSS.items():
+        idx.append({"t": g["t"], "d": g["d"], "u": "glossary.html#" + k, "k": "term"})
+    for e in EXTRA:
+        idx.append({"t": e["title"], "d": e["desc"], "u": e["slug"] + ".html", "k": "page"})
+    gl = {k: dict(v, u="glossary.html#" + k) for k, v in GLOSS.items()}
+    cards = [[f'Part {GPART[k]} · {PARTS[GPART[k]-1]["title"]}', g["t"], g["d"], ""] for k, g in sorted(GLOSS.items(), key=lambda kv: (GPART[kv[0]], kv[1]["t"].lower()))]
+    quiz = [q for t in TOPICS for q in t.get("quiz", [])]
+    js = ("window.MG_GLOSS=" + json.dumps(gl, ensure_ascii=False) + ";\nwindow.MG_INDEX=" + json.dumps(idx, ensure_ascii=False) +
+          ";\nwindow.MG_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\nwindow.MG_QUIZ=" + json.dumps(quiz, ensure_ascii=False) + ";\n" +
+          "window.AG_PT=" + json.dumps(json.load(open(os.path.join(SRC, "pt_data.json"))), ensure_ascii=False) + ";\n")
+    open(os.path.join(OUT, "assets", "data.en.js"), "w").write(js)
+
+if __name__ == "__main__":
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    css = open(os.path.join(SRC, "base.css")).read() + "\n" + open(os.path.join(SRC, "extra.css")).read() + "\n" + open(os.path.join(SRC, "reduce.css")).read()
+    open(os.path.join(OUT, "assets", "site.css"), "w").write(css)
+    js = open(os.path.join(SRC, "base.js")).read() + "\n" + "".join(open(f).read() + "\n" for f in sorted(glob.glob(os.path.join(SRC, "js", "*.js")))) + open(os.path.join(SRC, "run.js")).read()
+    open(os.path.join(OUT, "assets", "site.js"), "w").write(js)
+    for t in TOPICS:
+        if built(t["slug"]): topic_page(t)
+    for e in EXTRA:
+        if e["slug"] in GEN or built(e["slug"]): plain_page(e["slug"], e["ptitle"], e["desc"], e.get("wide", False))
+    data_js()
+    print("built", sum(built(t["slug"]) for t in TOPICS), "topics,", sum(built(e["slug"]) for e in EXTRA), "pages")

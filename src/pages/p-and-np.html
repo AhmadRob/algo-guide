@@ -1,0 +1,48 @@
+<!--meta {"ghost":"P","lede":"Hardness is defined for <b>yes/no</b> questions. <b>P</b> holds the ones a deterministic algorithm solves in polynomial time. <b>NP</b> holds the ones where a proposed solution can be <b>checked</b> in polynomial time, even if finding one may be hard.","meta":["Notes: Class NP"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Before you spend weeks hunting for a fast algorithm, you can check whether the problem is likely to have one at all.</span></li><li><span>P and NP are the vocabulary of every reduction in this part.</span></li></ul>
+</sec>
+<sec id="decision-vs-optimization" t="Decision vs. optimization">
+<p>A <g k="g-decision-problem">decision problem</g> has a yes/no answer; an <g k="g-optimization-problem">optimization problem</g> asks for a best value. Both come from the same question about a graph G = (V, E):</p>
+<div class="tbl-wrap"><table><thead><tr><th>Decision</th><th>Optimization</th></tr></thead><tbody>
+<tr><td>Is G 3-colorable?</td><td>Find χ(G).</td></tr><tr><td>Is there a clique of size 5?</td><td>Find a maximum clique.</td></tr>
+</tbody></table></div>
+<p><b>From decision to optimization.</b> A decision algorithm gives an optimization algorithm by <b>binary search on k</b>. For coloring, call Colorable(G, k) for different k; the smallest k that returns yes is χ(G). For clique, the largest k for which Clique(G, k) says yes is the maximum clique size.</p>
+<div class="rule"><div class="eq"><span><var>O</var>(<var>n</var><sup>c</sup>) decision → <var class="r">O</var>(<var>n</var><sup>c</sup> log <var>n</var>) optimization</span></div></div>
+<p>Binary search makes only about log n calls. So if the decision problem is easy, the optimization problem is not much harder.</p>
+</sec>
+<sec id="tractable" t="Polynomial time">
+<p>A problem is <g k="g-tractable">tractable</g> if it can be solved in O(n<sup>k</sup>) time for some constant k, where n is the <b>input size</b>. Otherwise it is intractable. Sorting has input size n and runs in O(n log n), so it is tractable.</p>
+<div class="trap"><p><b>Factorization looks polynomial but isn't.</b> The simple algorithm tries d = 2, 3, …, ⌊√n⌋ and returns the first divisor: O(√n) steps. But the input is a number, so its size is the number of bits k, with n = Θ(2<sup>k</sup>). The time is O(√n) = O(2<sup>k/2</sup>): exponential. For number problems, the input size is the number of bits, not the value.</p></div>
+</sec>
+<sec id="class-p" t="Class P">
+<p>An algorithm is <b>deterministic</b> if it has only one choice at each step. <g k="g-class-p">P</g> is the set of all decision problems that a deterministic algorithm can solve in polynomial time.</p>
+<p>Examples: "Is the array sorted?" takes O(n). "Is G 2-colorable?" is polynomial, because a graph is 2-colorable exactly when it has no odd cycle.</p>
+<div class="thm"><span class="mono">Theorem</span><p><b>P is closed under complementation.</b> If a deterministic polynomial algorithm solves a problem, flipping its yes/no answer solves the complement in the same time. So Not-sorted and Not-2-colorable are in P too.</p></div>
+</sec>
+<sec id="class-np" t="Class NP">
+<p><g k="g-class-np">NP</g> is the set of all decision problems that a <b>nondeterministic</b> algorithm can solve in polynomial time. Such an algorithm works in two phases:</p>
+<ol><li><b>Guess</b> a solution in O(n<sup>i</sup>) time.</li><li><b>Verify</b> the guess in O(n<sup>j</sup>) time.</li></ol>
+<p>The total is O(n<sup>k</sup>) with k = max(i, j). In simple words, a problem is in NP if a proposed solution, a <g k="g-witness">witness</g>, can be checked quickly, even if finding one may be hard.</p>
+<figure><div data-widget="fig" data-fig="np"></div><figcaption>P sits inside NP; the NP-complete problems are the hardest ones in NP.</figcaption></figure>
+<h4>Example: k-Coloring is in NP</h4>
+<p><b>Informally:</b> if someone gives us a coloring C(x) for every vertex, we can check it in polynomial time by visiting each edge (x, y) and confirming C(x) ≠ C(y).</p>
+<p><b>Formally:</b> build a nondeterministic algorithm that (1) guesses a coloring C(x) for every x ∈ V, in polynomial time, then (2) verifies it by going through every edge (x, y) ∈ E and checking C(x) ≠ C(y), in O(n²). Both phases are polynomial, so k-Coloring ∈ NP.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Reading NP as "not polynomial".</b> It means nondeterministic polynomial. P ⊆ NP.</p></div><div><p><b>Showing a problem is in NP by solving it.</b> You only need a witness and a polynomial check.</p></div><div><p><b>Measuring number problems by value.</b> Size is bits.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">in NP</span><p>Show that Clique (does G have k mutually adjacent vertices?) is in NP.</p>
+<details><summary>Answer</summary><div class="ans"><p>Witness: a set S of k vertices. Verify: |S| = k and every pair in S is an edge, k(k − 1)/2 checks, O(n²).</p><p class="final">Polynomial check ⇒ Clique ∈ NP</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">optimization</span><p>Colorable(G, k) runs in O(n³). How fast can you compute χ(G)?</p>
+<details><summary>Answer</summary><div class="ans"><p>χ(G) is between 1 and n, so binary search needs about log n calls.</p><p class="final">O(n³ log n)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">P</span><p>Why is "Is G not 2-colorable?" in P?</p>
+<details><summary>Answer</summary><div class="ans"><p>2-colorability is in P (check for an odd cycle), and P is closed under complement: flip the answer.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"A problem is in NP when…","o":["it cannot be solved in polynomial time","a Yes answer can be verified in polynomial time","its complement is in P"],"a":1,"w":"Guess a witness, then verify it quickly."},{"q":"Brute-force factoring in O(√n) is…","o":["polynomial","exponential in the input size","linear"],"a":1,"w":"√n = 2^(k/2) for a k-bit number."},{"q":"Which class is closed under complement?","o":["P","NP-complete","none"],"a":0,"w":"Flip the deterministic algorithm’s answer."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Class NP: optimization vs. decision, P and NP.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 10.</li></ul>
+</sec>

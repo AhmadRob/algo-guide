@@ -1,0 +1,57 @@
+<!--meta {"ghost":"Θ","lede":"We describe running time by how fast it <b>grows</b> as n grows, ignoring constant factors and lower-order terms. O is an upper bound, Ω a lower bound, Θ a tight bound, and o says one function is negligible next to another.","meta":["Notes §1.8, §1.8.6"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Real seconds depend on the machine, language and compiler. Growth rates do not.</span></li><li><span>For large inputs, the growth rate decides whether a program is usable at all.</span></li><li><span>Every bound in the rest of this guide is written in this notation.</span></li></ul>
+</sec>
+<sec id="time-complexity" t="Time complexity">
+<p>Time complexity describes how an algorithm's running time grows as the input size n grows. We look at the <b>growth rate</b> and ignore constant factors and lower-order terms. For example, n² log n + 10n² + n is simply of order <b>n² log n</b>, because for large n the other terms stop mattering.</p>
+<p><b>Why it matters.</b> Take 2<sup>20</sup> (about a million) elements, with each comparison costing one microsecond. Bottom-up merge sort needs about <b>20 seconds</b>; selection sort needs about <b>6.4 days</b>. For small inputs the difference is invisible.</p>
+<p>An <g k="g-elementary-operation">elementary operation</g> is any step whose cost is bounded by a constant: arithmetic, comparisons and assignments on fixed-size operands. We count these instead of real time. The common growth rates, from slowest to fastest, are <b>log n, n, n log n, n², n³, 2ⁿ</b>.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="growth"></div><p class="mono">Drag the slider. 2ⁿ explodes even for moderate n, while n log n stays practical.</p>
+</sec>
+<sec id="o-omega-theta" t="O, Ω and Θ">
+<div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">O</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≤ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>c</var>some constant > 0</div><div><var>n₀</var>some starting point</div><div><var>O</var>think "≤"</div></div></div>
+<p><g k="g-big-o">O</g> means f grows <b>no faster</b> than g. It is only an upper bound: it does not say the running time is actually that large. Insertion sort is O(n²), but on sorted input it runs in O(n).</p>
+<div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">Ω</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≥ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>Ω</var>think "≥"</div></div></div>
+<p><g k="g-big-omega">Ω</g> means f grows <b>at least as fast</b> as g. Also, f = Ω(g) exactly when g = O(f). Ω is used for problems too: "sorting by comparisons is Ω(n log n)" means no comparison-based sorting algorithm can beat n log n.</p>
+<div class="rule"><div class="eq"><span><var>c</var>₁·<var>g</var>(<var>n</var>) ≤ <var>f</var>(<var>n</var>) ≤ <var>c</var>₂·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀ ⇔ <var>f</var> = <var class="r">Θ</var>(<var>g</var>)</span></div><div class="terms"><div><var>Θ</var>think "="</div></div></div>
+<p><g k="g-big-theta">Θ</g> means f grows <b>at the same rate</b> as g. The key fact: <b>f = Θ(g) if and only if f = O(g) and f = Ω(g)</b>. Selection sort is Θ(n²) and bottom-up merge sort is Θ(n log n). Insertion sort has no single Θ for its overall running time, because it ranges from n to n².</p>
+<h4>Worked example</h4>
+<p>Show 3n² + 5n = Θ(n²). Upper: 5n ≤ n² when n ≥ 5, so 3n² + 5n ≤ 4n². Lower: 3n² + 5n ≥ 3n². So c₁ = 3, c₂ = 4, n₀ = 5 work.</p>
+</sec>
+<sec id="limit-test" t="The limit shortcut">
+<div class="rule"><div class="eq"><span><var class="r">L</var> = lim<sub><var>n</var>→∞</sub> <var>f</var>(<var>n</var>) / <var>g</var>(<var>n</var>)</span></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>If the limit L is…</th><th>then</th></tr></thead><tbody>
+<tr><td>not ∞</td><td>f = O(g)</td></tr>
+<tr><td>not 0</td><td>f = Ω(g)</td></tr>
+<tr><td>a constant strictly between 0 and ∞</td><td>f = Θ(g)</td></tr>
+<tr><td>0</td><td>f = o(g)</td></tr>
+</tbody></table></div>
+<p>Example: lim (n log n) / n² = lim (log n) / n = 0, so n log n = o(n²), and therefore also O(n²) but not Ω(n²).</p>
+</sec>
+<sec id="little-o-and-classes" t="Little-o and complexity classes">
+<p>"f is Θ(g)" is an equivalence relation (reflexive, symmetric, transitive). So it splits functions into <g k="g-complexity-class">complexity classes</g>: two functions are in the same class exactly when they are Θ of each other. All degree-2 polynomials belong to the class n².</p>
+<div class="defn"><span class="mono">Definition</span><p>f(n) = <g k="g-little-o">o(g(n))</g> if for <b>every</b> constant c &gt; 0 there is an n₀ such that f(n) &lt; c·g(n) for all n ≥ n₀.</p></div>
+<p>Informally, f becomes insignificant next to g (think "&lt;"). Big-O needs <b>some</b> c; little-o needs <b>every</b> c. If lim f/g = 0, then f = o(g). Also <b>f = o(g) exactly when f = O(g) but g ≠ O(f)</b>. We write f ≺ g for f = o(g).</p>
+<div class="rule"><div class="eq"><span style="font-size:.78em">1 ≺ log log n ≺ log n ≺ √n ≺ n<sup>3/4</sup> ≺ n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n! ≺ 2<sup>n²</sup></span></div></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Reading O as "exactly".</b> O is only an upper bound. Insertion sort is O(n²), and also O(n³).</p></div><div><p><b>Saying "insertion sort is Θ(n²)" without a case.</b> It is Θ(n²) in the worst case, but Θ(n) in the best case. Its overall running time has no single Θ.</p></div><div><p><b>Mixing up some c and every c.</b> O needs one constant that works; o must work for every constant.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">definition</span><p>Prove that 2n² + 3n + 1 = Θ(n²) by giving c₁, c₂ and n₀.</p>
+<details><summary>Answer</summary><div class="ans"><p>For n ≥ 1: 3n ≤ 3n² and 1 ≤ n², so 2n² + 3n + 1 ≤ 6n². Also 2n² + 3n + 1 ≥ 2n².</p><p class="final">c₁ = 2, c₂ = 6, n₀ = 1</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">limit test</span><p>Compare n<sup>1.5</sup> and n log n using the limit test.</p>
+<details><summary>Answer</summary><div class="ans"><p>lim (n log n) / n<sup>1.5</sup> = lim (log n) / √n = 0.</p><p class="final">n log n = o(n<sup>1.5</sup>): n log n ≺ n<sup>1.5</sup></p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">order</span><p>Order from slowest to fastest growth: n!, √n, n log n, 2ⁿ, log log n, n².</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">log log n ≺ √n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n!</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">true or false</span><p>True or false: (a) n = O(n²). (b) n² = O(n). (c) n = o(n). (d) 5n = Θ(n).</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) True: an upper bound may be loose. (b) False. (c) False: n/n → 1, not 0. (d) True.</p><p class="final">T, F, F, T</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"f = Θ(g) exactly when…","o":["f = O(g)","f = O(g) and f = Ω(g)","f = o(g)"],"a":1,"w":"Θ is the tight bound: both upper and lower."},{"q":"lim f(n)/g(n) = 7. Then:","o":["f = o(g)","f = Θ(g)","g = o(f)"],"a":1,"w":"A constant strictly between 0 and ∞ gives Θ."},{"q":"Which is the slowest growing?","o":["√n","log n","n^(3/4)"],"a":1,"w":"log n ≺ √n ≺ n^(3/4)."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: §1.8 Time complexity, §1.8.6 complexity classes and o-notation.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

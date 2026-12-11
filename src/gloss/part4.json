@@ -1,0 +1,90 @@
+{
+"g-approximation-algorithm": {
+"t": "Approximation algorithm",
+"d": "A fast algorithm that returns a near-optimal answer with a performance bound: a promise it is never far from the optimum."
+},
+"g-difference-bound": {
+"t": "Difference bound",
+"d": "|A(I) − Opt(I)| ≤ k for every instance I, with k a constant. Not possible for every problem."
+},
+"g-approximation-ratio": {
+"t": "Approximation ratio",
+"d": "R(A) = A(I)/Opt(I) for minimization, Opt(I)/A(I) for maximization, for every instance. Always ≥ 1; closer to 1 is better."
+},
+"g-bin-packing": {
+"t": "Bin packing",
+"d": "Pack n items of sizes 0 < sᵢ ≤ 1 into the fewest unit-size bins. Opt ≥ ⌈Σ sᵢ⌉."
+},
+"g-first-fit": {
+"t": "First Fit (FF)",
+"d": "Put each item, in input order, into the first bin it fits in. FF(I) ≤ 1.7·Opt(I) + 2; O(n²)."
+},
+"g-ffd": {
+"t": "First Fit Decreasing (FFD)",
+"d": "Sort items largest first, then First Fit. FFD(I) ≤ (11/9)·Opt(I) + 4."
+},
+"g-best-fit": {
+"t": "Best Fit (BF)",
+"d": "Put each item into the fullest bin it still fits in. BF(I) ≤ (17/10)·Opt(I)."
+},
+"g-greedy-vc": {
+"t": "Greedy VC",
+"d": "Repeatedly pick an uncovered edge (x, y) and add only x. Its ratio is unbounded (a star breaks it)."
+},
+"g-xvc": {
+"t": "XVC",
+"d": "Repeatedly pick an uncovered edge and add both ends. R(XVC) = 2."
+},
+"g-etsp": {
+"t": "Euclidean TSP (ETSP)",
+"d": "TSP on points in the plane with straight-line distances, so the triangle inequality holds. NP-complete."
+},
+"g-mst": {
+"t": "Minimum spanning tree (MST)",
+"d": "A tree linking all vertices with the least total edge length. Kruskal: O(m log n). Prim: Θ(n²)."
+},
+"g-triangle-inequality": {
+"t": "Triangle inequality",
+"d": "z ≤ x + y for the sides of any triangle: a direct path is never longer than a detour."
+},
+"g-xetsp": {
+"t": "XETSP",
+"d": "Double an MST, walk an Euler cycle, and shortcut repeated vertices. R(XETSP) < 2."
+},
+"g-euler-cycle": {
+"t": "Euler cycle",
+"d": "A cycle that uses every edge exactly once. Exists when the graph is connected and every degree is even."
+},
+"g-knapsack": {
+"t": "0/1 knapsack",
+"d": "Choose whole items of sizes sᵢ and values vᵢ to maximize total value with total size ≤ C."
+},
+"g-pseudo-polynomial": {
+"t": "Pseudo-polynomial time",
+"d": "Polynomial in the numeric value of an input (like C), but exponential in its size in bits. Knapsack DP is Θ(nC)."
+},
+"g-fractional-knapsack": {
+"t": "Fractional knapsack",
+"d": "Knapsack where items can be cut. Greedy by value per size vᵢ/sᵢ is optimal; Θ(n log n)."
+},
+"g-xks": {
+"t": "XKS",
+"d": "Greedy knapsack by vᵢ/sᵢ, returning the better of the greedy bag and the single most valuable item. R(XKS) = 2."
+},
+"g-pas": {
+"t": "PAS",
+"d": "Polynomial approximation scheme: a family A_ε with R(A_ε) ≤ 1 + ε, polynomial in the input size for each fixed ε."
+},
+"g-fpas": {
+"t": "FPAS",
+"d": "Fully polynomial approximation scheme: polynomial in both the input size and 1/ε."
+},
+"g-subset-sum": {
+"t": "Subset sum",
+"d": "Find a subset of integers with the largest sum ≤ C: knapsack with value = size. NP-complete; has an FPAS."
+},
+"g-asymptotic-ratio": {
+"t": "Asymptotic ratio",
+"d": "R∞(A): the ratio bound for instances with large optimal values only. FF has R∞ = 1.7."
+}
+}

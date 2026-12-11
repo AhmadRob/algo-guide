@@ -1,0 +1,78 @@
+<!--meta {"ghost":"T(n)","lede":"A recursive algorithm's running time is a <b>recurrence</b>: the cost of its recursive calls plus the work outside them. Solve it by <b>expansion</b>, or read the answer off the <b>Master Theorem</b>.","meta":["Notes, part two"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Merge sort, binary search, quicksort and most divide-and-conquer algorithms are analysed this way.</span></li><li><span>The Master Theorem turns many recurrences into one comparison of two exponents.</span></li></ul>
+</sec>
+<sec id="divide-and-conquer" t="Divide and conquer">
+<p>A recursive algorithm calls itself on a smaller input, so its running time is a <g k="g-recurrence">recurrence relation</g>: a formula for T(n) in terms of T on smaller inputs. First write the recurrence from the algorithm, then solve it.</p>
+<p><g k="g-divide-and-conquer">Divide and conquer</g> has three steps: <b>divide</b> the input into p smaller parts, <b>conquer</b> by making p recursive calls (stopping at a small base size, usually 1), and <b>combine</b> the results.</p>
+</sec>
+<sec id="writing-recurrences" t="Writing a recurrence">
+<p>The recurrence is the cost of the recursive calls plus the cost of the work outside them.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Calls</th><th>Work outside</th><th>Recurrence</th></tr></thead><tbody>
+<tr><td>Factorial</td><td>one call on n − 1</td><td>one multiplication</td><td>T(n) = T(n − 1) + c</td></tr>
+<tr><td>Merge sort</td><td>two calls on n/2</td><td>Θ(n) merge</td><td>T(n) = 2T(n/2) + n</td></tr>
+<tr><td>Binary search (recursive)</td><td>one call on n/2</td><td>one comparison</td><td>T(n) = T(n/2) + 1</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="expansion" t="Solving by expansion">
+<p>Keep substituting the recurrence into itself until the pattern is clear, then stop at T(1). Assume n = 2<sup>k</sup>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Recurrence</th><th>Expansion</th><th>Answer</th></tr></thead><tbody>
+<tr><td>T(n) = T(n/2) + 1</td><td>= T(n/4) + 2 = … = T(1) + k</td><td>Θ(log n)</td></tr>
+<tr><td>T(n) = 2T(n/2) + n</td><td>= 4T(n/4) + 2n = … = n·T(1) + n·log n</td><td>Θ(n log n)</td></tr>
+<tr><td>T(n) = T(n − 1) + c</td><td>= T(n − 2) + 2c = … = c·n</td><td>Θ(n)</td></tr>
+<tr><td>T(n) = T(n − 1) + n</td><td>= n + (n − 1) + … + 1</td><td>Θ(n²)</td></tr>
+</tbody></table></div>
+<p>For merge sort, each level of the recursion costs n in total, and there are log n levels.</p>
+</sec>
+<sec id="master-theorem" t="The Master Theorem">
+<div class="rule"><div class="eq"><span><var class="r">T</var>(<var>n</var>) = <var>a</var>·<var>T</var>(<var>n</var>/<var>b</var>) + <var>f</var>(<var>n</var>)</span></div><div class="terms"><div><var>a ≥ 1</var>number of subproblems</div><div><var>b &gt; 1</var>shrink factor</div><div><var>f(n)</var>work outside the calls</div></div></div>
+<p>The <g k="g-master-theorem">Master Theorem</g> compares f(n) with <b>n<sup>log<sub>b</sub> a</sup></b>:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Condition</th><th>T(n)</th></tr></thead><tbody>
+<tr><td>1</td><td>f(n) is polynomially smaller than n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
+<tr><td>2</td><td>f(n) is the same order as n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup> · log n)</td></tr>
+<tr><td>3</td><td>f(n) is polynomially larger, and a·f(n/b) ≤ c·f(n) for some c &lt; 1</td><td>Θ(f(n))</td></tr>
+</tbody></table></div>
+<p><b>Use it:</b> identify a, b and f, compute n<sup>log<sub>b</sub> a</sup>, and compare. Merge sort: a = 2, b = 2, f = n, n<sup>log₂ 2</sup> = n matches f, so Θ(n log n). Binary search: a = 1, b = 2, f = 1, n<sup>log₂ 1</sup> = 1 matches f, so Θ(log n).</p>
+<div class="tip"><p>The three cases come from a geometric series: the cost per level is dominated by the <b>last</b> level (case 1), spread <b>evenly</b> over all log n levels (case 2), or dominated by the <b>first</b> level (case 3).</p></div>
+</sec>
+<sec id="master-with-logs" t="The version with log factors">
+<p>When f(n) = Θ(n<sup>k</sup> log<sup>p</sup> n), compute log<sub>b</sub> a and compare it with k, the power of n in f.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>When</th><th>T(n)</th></tr></thead><tbody>
+<tr><td>1</td><td>log<sub>b</sub> a &gt; k</td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
+<tr><td>2a</td><td>log<sub>b</sub> a = k and p &gt; −1</td><td>Θ(n<sup>k</sup> log<sup>p+1</sup> n)</td></tr>
+<tr><td>2b</td><td>log<sub>b</sub> a = k and p = −1</td><td>Θ(n<sup>k</sup> log log n)</td></tr>
+<tr><td>2c</td><td>log<sub>b</sub> a = k and p &lt; −1</td><td>Θ(n<sup>k</sup>)</td></tr>
+<tr><td>3a</td><td>log<sub>b</sub> a &lt; k and p ≥ 0</td><td>Θ(n<sup>k</sup> log<sup>p</sup> n) = Θ(f(n))</td></tr>
+<tr><td>3b</td><td>log<sub>b</sub> a &lt; k and p &lt; 0</td><td>Θ(n<sup>k</sup>)</td></tr>
+</tbody></table></div>
+<p>The simple version is the special case p = 0: in Case 2 it gives n<sup>k</sup> log n.</p>
+<h4>Examples</h4>
+<ul><li>2T(n/2) + n: log₂ 2 = 1 = k, p = 0 → Case 2 → <b>Θ(n log n)</b>.</li><li>T(n/2) + 1: log₂ 1 = 0 = k, p = 0 → Case 2 → <b>Θ(log n)</b>.</li><li>4T(n/2) + n: log₂ 4 = 2 &gt; 1 → Case 1 → <b>Θ(n²)</b>.</li><li>2T(n/2) + n²: log₂ 2 = 1 &lt; 2 → Case 3 → <b>Θ(n²)</b>.</li><li>2T(n/2) + n/log n: log₂ 2 = 1 = k, p = −1 → Case 2b → <b>Θ(n log log n)</b>.</li></ul>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="master"></div><p class="mono">Pick a preset or set a, b, k and p yourself.</p>
+</sec>
+<sec id="limits" t="When the theorem does not apply">
+<p>The theorem only works for recurrences of the form a·T(n/b) + f(n). For recurrences like T(n) = T(n − 1) + n, where the input shrinks by subtraction, use expansion instead. Quicksort's worst case, T(n) = T(n − 1) + (n − 1), is solved this way: n(n − 1)/2 = Θ(n²). <a href="quicksort.html">See quicksort →</a></p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Using the Master Theorem on T(n − 1).</b> It needs n/b with b &gt; 1. Expand instead.</p></div><div><p><b>Comparing f(n) with n<sup>a/b</sup>.</b> The exponent is log<sub>b</sub> a, not a/b.</p></div><div><p><b>Skipping the regularity check in Case 3</b> of the simple version: a·f(n/b) ≤ c·f(n) for some c &lt; 1.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">master</span><p>Solve T(n) = 8T(n/2) + n².</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 8 = 3 &gt; k = 2: Case 1.</p><p class="final">Θ(n³)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">master</span><p>Solve T(n) = 2T(n/2) + n log n.</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 2 = 1 = k, p = 1 &gt; −1: Case 2a gives n<sup>1</sup> log<sup>2</sup> n.</p><p class="final">Θ(n log² n)</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">master</span><p>Solve T(n) = T(n/2) + n.</p>
+<details><summary>Answer</summary><div class="ans"><p>log₂ 1 = 0 &lt; k = 1, p = 0: Case 3. Regularity: 1·(n/2) ≤ (1/2)·n.</p><p class="final">Θ(n)</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">expansion</span><p>Solve T(n) = T(n − 1) + n with T(1) = 1.</p>
+<details><summary>Answer</summary><div class="ans"><p>T(n) = n + (n − 1) + … + 2 + 1 = n(n + 1)/2.</p><p class="final">Θ(n²)</p></div></details></div>
+<div class="q"><span class="qn">Q5</span><span class="tag">writing</span><p>An algorithm splits its input into 3 parts of size n/3, recurses on each, then does Θ(n) work to combine. Write and solve its recurrence.</p>
+<details><summary>Answer</summary><div class="ans"><p>T(n) = 3T(n/3) + n. log₃ 3 = 1 = k, p = 0: Case 2.</p><p class="final">Θ(n log n)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"T(n) = 4T(n/2) + n is…","o":["Θ(n log n)","Θ(n²)","Θ(n)"],"a":1,"w":"log₂ 4 = 2 > 1: Case 1."},{"q":"Which recurrence can the Master Theorem NOT solve?","o":["T(n) = 2T(n/2) + 1","T(n) = T(n − 1) + n","T(n) = 9T(n/3) + n²"],"a":1,"w":"The input shrinks by subtraction, not division."},{"q":"T(n) = 2T(n/2) + n/log n is…","o":["Θ(n log n)","Θ(n log log n)","Θ(n)"],"a":1,"w":"Case 2 with p = −1."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Recursion and recurrence relations, Master Theorem (with log factors). <a href="https://drive.google.com/file/d/1biTvNh36NWJT3VEWXciHyflC-R3G_SuX/view?usp=sharing">Master Theorem notes (Google Drive)</a>.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1 and 5.</li></ul>
+</sec>

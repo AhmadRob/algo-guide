@@ -1,0 +1,82 @@
+{
+"g-source-sink": {
+"t": "Source and sink",
+"d": "The vertex s where flow starts and the vertex t where it ends."
+},
+"g-capacity-constraint": {
+"t": "Capacity constraint",
+"d": "f(u, v) ≤ c(u, v): no edge carries more than its capacity."
+},
+"g-flow-conservation": {
+"t": "Flow conservation",
+"d": "Every vertex except s and t passes on exactly what it receives: Σ f(u, v) over v = 0."
+},
+"g-flow-value": {
+"t": "Value of a flow |f|",
+"d": "The net flow leaving the source, f(s, V). Equals the net flow across every cut."
+},
+"g-ford-fulkerson": {
+"t": "Ford–Fulkerson",
+"d": "Augment along any augmenting path until none is left. O(m·|f*|) for integer capacities: can be exponential."
+},
+"g-mca": {
+"t": "MCA (maximum capacity augmentation)",
+"d": "Edmonds–Karp heuristic: augment along the path with the largest bottleneck. O(m·n²·log C*)."
+},
+"g-level-graph": {
+"t": "Level graph",
+"d": "From R, keep only edges (u, v) with Level(v) = Level(u) + 1, where Level is the BFS distance from s."
+},
+"g-mpla": {
+"t": "MPLA (minimum path length augmentation)",
+"d": "Edmonds–Karp: augment along shortest paths, phase by phase in level graphs. O(n·m²)."
+},
+"g-blocking-flow": {
+"t": "Blocking flow",
+"d": "A flow in H where every s–t path has at least one saturated edge."
+},
+"g-dinic": {
+"t": "Dinic's algorithm",
+"d": "Max flow by finding a blocking flow in each level graph. O(m·n²)."
+},
+"g-mpm": {
+"t": "MPM algorithm",
+"d": "Malhotra, Pramodh-Kumar and Maheshwari's max-flow algorithm. O(n³)."
+},
+"g-matching": {
+"t": "Matching",
+"d": "A set M of edges where no two share a vertex. Its size is |M|."
+},
+"g-free-vertex": {
+"t": "Free vertex",
+"d": "A vertex not touched by any edge of the matching."
+},
+"g-perfect-matching": {
+"t": "Perfect matching",
+"d": "A matching in which every vertex is matched."
+},
+"g-alternating-path": {
+"t": "Alternating path",
+"d": "A simple path whose edges alternate between matched and unmatched."
+},
+"g-augmenting-path-m": {
+"t": "Augmenting path (matching)",
+"d": "An alternating path whose two endpoints are free. Its length is odd; M ⊕ p has one more edge."
+},
+"g-symmetric-difference": {
+"t": "Symmetric difference A ⊕ B",
+"d": "(A ∪ B) − (A ∩ B): the edges in exactly one of the two sets."
+},
+"g-bipartite": {
+"t": "Bipartite graph",
+"d": "V splits into X and Y so that every edge joins X to Y."
+},
+"g-hungarian-tree": {
+"t": "Hungarian tree",
+"d": "A blocked alternating path tree whose leaves are all matched: no augmenting path starts at its root."
+},
+"g-hopcroft-karp": {
+"t": "Hopcroft–Karp (BIMATCH3)",
+"d": "Bipartite maximum matching in O(n^2.5)."
+}
+}

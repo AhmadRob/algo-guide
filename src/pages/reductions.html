@@ -1,0 +1,57 @@
+<!--meta {"ghost":"∝","lede":"A <b>reduction</b> A ∝ B turns every instance of A into an instance of B with the same answer, in polynomial time. So B is at least as hard as A. NP-complete problems are the ones every problem in NP reduces to.","meta":["Notes: NP-complete problems"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Reductions are how we prove a problem is hard: by showing a known hard problem hides inside it.</span></li><li><span>Once one problem is NP-complete, transitivity makes the next proof much shorter.</span></li></ul>
+</sec>
+<sec id="reduction" t="Polynomial-time reduction">
+<div class="defn"><span class="mono">Definition</span><p>For decision problems A and B, <b>A ∝ B</b> (A reduces to B) if there is a polynomial-time way to turn any instance of A into an instance of B so that the A instance is "yes" <b>exactly when</b> the B instance is "yes".</p></div>
+<p>In simple words, solving B lets us solve A, so B is <b>at least as hard</b> as A: a <g k="g-reduction">reduction</g>.</p>
+<h4>Example: Sum 15 ∝ Tic-Tac-Toe</h4>
+<p>In Sum 15, two players take turns picking numbers from 1 to 9; the first to hold three numbers that add up to 15 wins. Place 1 to 9 in a magic square, where every row, column and diagonal adds up to 15:</p>
+<div class="tbl-wrap" style="max-width:220px"><table class="magic"><tbody><tr><td>2</td><td>7</td><td>6</td></tr><tr><td>9</td><td>5</td><td>1</td></tr><tr><td>4</td><td>3</td><td>8</td></tr></tbody></table></div>
+<p>Three numbers sum to 15 exactly when they form a line in this square. So picking a number is marking a square, and a Sum 15 game is a tic-tac-toe game.</p>
+<div class="thm"><span class="mono">Transitivity</span><p>If Π₁ ∝ Π₂ and Π₂ ∝ Π₃, then <b>Π₁ ∝ Π₃</b>. Chain the two conversions; a polynomial of a polynomial is still polynomial.</p></div>
+</sec>
+<sec id="three-problems" t="Three problems">
+<p><b><g k="g-sat">SAT</g>.</b> Given a formula in <g k="g-cnf">CNF</g> (an AND of clauses, each an OR of <g k="g-literal">literals</g>), such as f = (x₁ ∨ x₂) ∧ (x̄₁ ∨ x₂ ∨ x₃), is there a truth assignment that makes f true? <b>SAT ∈ NP:</b> there are 2ⁿ assignments, too many to try, but one assignment (the witness) can be checked in polynomial time by evaluating the formula.</p>
+<p><b><g k="g-hamiltonian-cycle">Hamiltonian cycle (HC)</g>.</b> Given a graph G, is there a cycle that visits every vertex exactly once?</p>
+<p><b><g k="g-tsp">Traveling salesman (TS)</g>.</b> Given n cities, the distances between them and a threshold k, is there a tour (a cycle visiting each city exactly once) of total length ≤ k? In the notes' example G₃, TS(G₃, 10) = No but TS(G₃, 15) = Yes.</p>
+</sec>
+<sec id="hc-to-ts" t="HC ∝ TS">
+<p>Given an HC instance G = (V, E) with n vertices, build a TS instance G′ = (V, E′):</p>
+<ol><li>Make G′ complete: E′ = V × V.</li><li>Give each pair weight <b>1</b> if (x, y) is an edge of G, and weight <b>n</b> if it is not.</li><li>Set the threshold <b>k = n</b>.</li></ol>
+<p>This takes polynomial time. It works because a tour has exactly n edges:</p>
+<ul><li><b>(⇒)</b> If G has a Hamiltonian cycle, use it as the tour: all n edges weigh 1, so its length is n ≤ n.</li><li><b>(⇐)</b> If G′ has a tour of length ≤ n, every edge in it weighs 1, because a single weight-n edge would push the total to at least (n − 1) + n &gt; n. So all its edges are edges of G: a Hamiltonian cycle.</li></ul>
+<p>Therefore HC(G) = Yes iff TS(G′, n) = Yes. In the notes' examples with n = 6, HC(G₁) = Yes matches TS(G₁′, 6) = Yes, and HC(G₂) = No matches TS(G₂′, 6) = No.</p>
+<p>The card and stepper below use weight 2 for non-edges, as the study guide does; any weight above 1 works for the same reason.</p>
+<redcard id="red-hc"/>
+</sec>
+<sec id="np-complete" t="NP-complete">
+<div class="defn"><span class="mono">Definition</span><p>A decision problem A is <g k="g-np-complete">NP-complete</g> if:</p><ol><li>A ∈ NP, and</li><li>every problem B in NP reduces to A in polynomial time (B ∝ A for all B ∈ NP). This second property is called <g k="g-np-hard">NP-hard</g>.</li></ol></div>
+<p>So NP-complete means "in NP and NP-hard". Every problem in NP reduces in polynomial time to SAT; together with SAT ∈ NP, this makes SAT NP-complete. This is <g k="g-cooks-theorem">Cook's theorem</g>.</p>
+<div class="tip"><p><b>The shortcut.</b> Once one problem is NP-complete, to show a new problem A is NP-complete: show A ∈ NP, then reduce a <b>known</b> NP-complete problem to A. Transitivity does the rest. HC ∝ TS shows TS is NP-hard; TS is also in NP, so it is NP-complete. <a href="proof-template.html">The full proof template →</a></p></div>
+</sec>
+<sec id="reduction-map" t="The reduction map">
+<p>The map starts at Circuit-SAT → SAT, with SAT and 3SAT reducing to each other. SAT reduces to Clique and Vertex Cover. Clique, VC and Independent Set reduce to each other, and VC reduces to Set Cover. 3SAT reduces to VC, 3Color, HC and Subset Sum. HC reduces to TSP and Directed HC, and Subset Sum reduces to Knapsack.</p>
+<div class="lab no-print" data-widget="redmap"></div>
+<p><b>Homework reductions</b> in the lecture notes: Clique → IS, 3SAT → VC, HC → Directed HC. The study guide lists HC → Directed HC, 3SAT → VC and 3SAT → 3Color. All four are covered in this part; confirm which set was assigned.</p>
+</sec>
+<sec id="hc-to-dhc" t="HC → Directed HC (homework)">
+<redcard id="red-dhc"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Reducing in the wrong direction.</b> To show B is hard, reduce the known hard problem A to B (A ∝ B). B ∝ A says nothing about B.</p></div><div><p><b>Proving only one direction.</b> You need "A yes ⇒ B yes" and "B yes ⇒ A yes".</p></div><div><p><b>Forgetting membership.</b> NP-hard alone is not NP-complete; also show the problem is in NP.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">direction</span><p>You know 3SAT is NP-complete and want to prove X is NP-complete. Which reduction do you build?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">3SAT ∝ X (plus X ∈ NP)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">HC ∝ TS</span><p>G is the 4-cycle 1–2–3–4–1. List the weights in G′ and give k. What is the best tour's weight?</p>
+<details><summary>Answer</summary><div class="ans"><p>Edges 1–2, 2–3, 3–4, 4–1 weigh 1; the diagonals 1–3 and 2–4 weigh n = 4. k = 4. The tour 1-2-3-4-1 weighs 4.</p><p class="final">Best tour = 4 = k, so Yes</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">transitivity</span><p>SAT ∝ 3SAT and 3SAT ∝ VC are polynomial. What can you conclude?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">SAT ∝ VC, so VC is NP-hard</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"A ∝ B means…","o":["A is at least as hard as B","B is at least as hard as A","A and B are equal"],"a":1,"w":"Solving B solves A."},{"q":"In HC ∝ TS, why is k = n?","o":["A tour has n edges, each weighing at least 1","There are n² pairs","n is the number of non-edges"],"a":0,"w":"Weight ≤ n forces every edge to weigh 1."},{"q":"NP-complete =","o":["NP-hard","in NP and NP-hard","not in P"],"a":1,"w":"Both conditions are needed."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: NP-complete problems, polynomial-time reductions, the reduction map. <a href="https://docs.google.com/document/d/1hi3a7Hu05IdiPSSULDxicijZ4EimIX4-3TOm1WDWcpo/edit?usp=sharing">My notes on reductions (Google Docs)</a>.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): the ten reductions and their exact bounds.</li></ul>
+</sec>

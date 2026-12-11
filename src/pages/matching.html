@@ -1,0 +1,56 @@
+<!--meta {"ghost":"M⊕p","lede":"A <b>matching</b> pairs vertices along edges, with no vertex used twice. An <b>augmenting path</b> runs between two free vertices, alternating unmatched and matched edges, and flipping it along M ⊕ p grows the matching by exactly one.","meta":["Lecture 30 Nov 2026","§16"],"diff":2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 12"><p>The Fox pairs up the crew. Two crew members who trust each other can work as a team, and nobody can be in two teams. How many teams can the Fox form?</p></story>
+<ul class="why"><li><span>Matching is solved by the same idea as max flow: start somewhere and improve along augmenting paths.</span></li><li><span>The lemma |M ⊕ p| = |M| + 1 drives every matching algorithm in the course.</span></li></ul>
+</sec>
+<sec id="recall" t="Recall: iterative improvement">
+<p>Max flow and matching are both solved by starting with a solution and improving it step by step.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Max-flow algorithm</th><th>Time</th></tr></thead><tbody>
+<tr><td>Ford–Fulkerson</td><td>O(m·|f*|)</td></tr><tr><td>MCA</td><td>O(m·n²·log C*)</td></tr><tr><td>MPLA</td><td>O(n·m²)</td></tr><tr><td>Dinic's</td><td>O(m·n²)</td></tr><tr><td>MPM</td><td>O(n³)</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="definitions" t="Definitions">
+<p>Let G = (V, E) be a connected undirected graph with |V| = n and |E| = m.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><g k="g-matching">Matching</g></td><td>a subset M ⊆ E in which no two edges share a vertex</td></tr>
+<tr><td>Matched edge</td><td>e ∈ M</td></tr>
+<tr><td>Matched vertex</td><td>a vertex touching a matched edge; otherwise it is <g k="g-free-vertex">free</g></td></tr>
+<tr><td>Size</td><td>|M|, the number of edges in M</td></tr>
+<tr><td>Max matching</td><td>a matching of maximum cardinality</td></tr>
+<tr><td><g k="g-perfect-matching">Perfect matching</g></td><td>every vertex is matched: for every x there is a y with (x, y) ∈ M</td></tr>
+</tbody></table></div>
+<p><b>Example from the notes:</b> in the graph a–b–c–d over e–f–g–h, take M = {(b, c), (f, g)}: |M| = 2, with b, c, f, g matched and a, e, d, h free. The notes also ask for a perfect and a max matching of the 3 × 4 grid; both are the same 6-edge matching.</p>
+</sec>
+<sec id="paths" t="Alternating and augmenting paths">
+<div class="defn"><span class="mono">Definitions</span><p>An <g k="g-alternating-path">alternating path</g> p = u₀, u₁, …, u<sub>k</sub> with respect to M is a simple path whose edges alternate between matched and unmatched; |p| = k. If u₀ = u<sub>k</sub>, it is an <b>alternating cycle</b>. An <g k="g-augmenting-path-m">augmenting path</g> is an alternating path whose two endpoints are <b>free</b>.</p></div>
+<div class="tip"><p>For an augmenting path p, <b>|p| is odd</b> and p has <b>⌊|p|/2⌋ matched edges</b>: it starts and ends with an unmatched edge, so it has one more unmatched edge than matched.</p></div>
+<p><b>Example from the notes</b>, the 3 × 4 grid with rows a b c d / e f g h / i j k l and M = {(b, c), (f, g), (h, l), (i, j)}, |M| = 4 (not perfect, not max):</p>
+<ul><li>Alternating path: p = b, c, g, f, j, i, e, with |p| = 6.</li><li>Alternating cycle: C = b, c, g, f, b, with |C| = 4.</li><li>Augmenting path: p = a, b, c, g, f, e, with |p| = 5 and 2 = ⌊5/2⌋ matched edges.</li></ul>
+</sec>
+<sec id="lemma" t="XOR and the augmenting lemma">
+<div class="rule"><div class="eq"><span><var>A</var> ⊕ <var>B</var> = (<var>A</var> ∪ <var>B</var>) − (<var>A</var> ∩ <var>B</var>) = (<var>A</var> − <var>B</var>) ∪ (<var>B</var> − <var>A</var>)</span></div></div>
+<p>This is XOR, the <g k="g-symmetric-difference">symmetric difference</g>: keep the edges in exactly one of the two sets.</p>
+<div class="thm"><span class="mono">Lemma</span><p>Let M be a matching and p an augmenting path with respect to M. Then <b>M ⊕ p is a matching of size |M| + 1</b>.</p></div>
+<p><b>Why +1:</b> p has ⌊|p|/2⌋ matched edges and one more unmatched edge. M ⊕ p swaps them: the matched edges of p leave M, the unmatched ones join it.</p>
+<p><b>Example:</b> M = {(b, c), (f, g), (i, j), (h, l)} and p = a, b, c, g, f, e. M ⊕ p drops (b, c) and (f, g) and adds (a, b), (c, g) and (e, f): M ⊕ p = {(a, b), (c, g), (e, f), (i, j), (h, l)}, so <b>|M ⊕ p| = 4 + 1 = 5</b>.</p>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="bimatch" data-g="grid"></div><p class="mono">The grid is bipartite (a checkerboard), so the Hungarian tree method from the next page applies. It starts from the notes' M and grows it to a perfect matching.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling an alternating path augmenting</b> when an endpoint is matched. Both ends must be free.</p></div><div><p><b>Taking M ∪ p instead of M ⊕ p.</b> The matched edges of p must leave.</p></div><div><p><b>Confusing maximal and maximum.</b> A matching nothing can be added to may still not be the largest.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">augmenting</span><p>An augmenting path has 7 edges. How many are matched, and how does |M| change after M ⊕ p?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">⌊7/2⌋ = 3 matched; |M| grows by 1</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">perfect</span><p>Can a graph with 9 vertices have a perfect matching?</p>
+<details><summary>Answer</summary><div class="ans"><p>Each edge covers 2 vertices, so a perfect matching needs an even number of vertices.</p><p class="final">No</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">XOR</span><p>A = {ab, cd, ef}, B = {cd, ef, gh}. Compute A ⊕ B.</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">{ab, gh}</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"An augmenting path’s length is…","o":["always even","always odd","any length"],"a":1,"w":"It starts and ends with unmatched edges."},{"q":"|M ⊕ p| for an augmenting path p is…","o":["|M| − 1","|M|","|M| + 1"],"a":2,"w":"The lemma."},{"q":"A perfect matching matches…","o":["every vertex","at least half the vertices","the most edges possible"],"a":0,"w":"No free vertex is left."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1gHs0LMyHyGzDI6o3E4F29GFSDJoBCsb-/view?usp=sharing"><i>ICS 553 – Matching: The Heist Edition</i></a>, lecture of 30 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 16.</li></ul>
+</sec>

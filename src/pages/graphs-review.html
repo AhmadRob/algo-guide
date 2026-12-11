@@ -1,0 +1,51 @@
+<!--meta {"ghost":"G","lede":"The graph vocabulary the rest of the course uses: degrees and the handshaking theorem, trees and rooted trees, isomorphic graphs, and graph coloring with the clique lower bound.","meta":["Notes: graphs and trees (review)"],"diff":1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Almost every NP-complete problem in this course is a graph problem: coloring, clique, vertex cover, Hamiltonian cycle.</span></li><li><span>Flow and matching in Part 6 are graph problems too.</span></li></ul>
+</sec>
+<sec id="graphs" t="Graphs and trees">
+<p>A <g k="g-graph">graph</g> G = (V, E) is a set of vertices V and a set of edges E. A <g k="g-tree">tree</g> is a connected graph with no cycles.</p>
+<p><b>Example G₁:</b> V = {a, b, c, d} and E = {(a, b), (a, c), (b, c), (b, b), (c, d)}. It is <b>not a tree</b>: it has a cycle (a, b, c) and a self-loop on b.</p>
+<figure><div data-widget="fig" data-fig="g1"></div><figcaption>Graph G₁: a cycle a–b–c, a self-loop on b, and a pendant edge c–d.</figcaption></figure>
+<p>A <g k="g-simple-graph">simple graph</g> has no loops and no multiple edges between the same pair of vertices.</p>
+<figure><div data-widget="fig" data-fig="treeTypes"></div><figcaption>A tree, a graph that is not a tree (it has a cycle), and a graph that is not simple.</figcaption></figure>
+</sec>
+<sec id="degree" t="Degree and the handshaking theorem">
+<p>The <g k="g-degree">degree</g> of a vertex is the number of edges touching it, and a <b>self-loop counts twice</b>. In G₁: deg(a) = 2, deg(b) = 4 (two ordinary edges plus the loop counted twice), deg(c) = 3, deg(d) = 1. The degrees add up to 10.</p>
+<div class="thm"><span class="mono">Handshaking theorem (undirected)</span><p>The sum of all degrees equals <b>2|E|</b>, because every edge adds 1 to each of its two ends. So |E| = (sum of degrees)/2.</p></div>
+<p>In G₁, 10/2 = 5 edges, which matches the list.</p>
+<p><b>Directed graphs.</b> Each vertex has an in-degree (edges coming in) and an out-degree (edges going out). Every edge leaves exactly one vertex and enters exactly one, so <b>Σ in-degrees = Σ out-degrees = |E|</b>.</p>
+</sec>
+<sec id="rooted-trees" t="Rooted trees">
+<p>A <g k="g-rooted-tree">rooted tree</g> is a tree where one vertex is chosen as the root. Its <b>height</b> is the maximum depth: the longest path from the root down to a leaf.</p>
+<figure><div data-widget="fig" data-fig="rooted"></div><figcaption>A rooted tree of height 3, with the root at depth 0.</figcaption></figure>
+<div class="tip"><p><b>Depth convention.</b> Here the root has depth 0. Some courses start the root at depth 1, which makes every depth and the height one larger. Check which convention the professor uses.</p></div>
+</sec>
+<sec id="isomorphism" t="Isomorphic graphs">
+<div class="defn"><span class="mono">Definition</span><p>G₁ = (V₁, E₁) and G₂ = (V₂, E₂) are <g k="g-isomorphic">isomorphic</g> (G₁ ≅ G₂) if there is a one-to-one and onto mapping θ: V₁ → V₂ such that (x, y) ∈ E₁ if and only if (θ(x), θ(y)) ∈ E₂.</p></div>
+<p>In simple words, they are the same graph with the vertices renamed; θ is the isomorphism. For rooted trees, the roots must also map to each other.</p>
+<figure><div data-widget="fig" data-fig="iso"></div><figcaption>Two isomorphic graphs: vertices with matching colors correspond under θ.</figcaption></figure>
+<p><b>How to check.</b> First compare the easy things: number of vertices, number of edges, and the degrees. If any differ, the graphs are not isomorphic. If they all match, that is not proof by itself: you still have to find θ.</p>
+</sec>
+<sec id="coloring" t="Graph coloring">
+<p>A <g k="g-coloring">coloring</g> gives each vertex a color C(x) so that for every edge (x, y), C(x) ≠ C(y). The <g k="g-chromatic-number">chromatic number</g> χ(G) is the minimum number of colors needed.</p>
+<div class="thm"><span class="mono">Theorem</span><p><b>χ(G) ≥ the size of the largest clique.</b> A <g k="g-clique">clique</g> is a set of vertices all joined to each other; each of its vertices touches all the others, so each needs its own color.</p></div>
+<figure><div data-widget="fig" data-fig="coloring"></div><figcaption>The clique {b, e, f, h} has size 4, so at least 4 colors are needed.</figcaption></figure>
+<p>To conclude χ(G) = 4 exactly, you also need to show a valid coloring with only 4 colors. The clique only proves the <b>lower bound</b>.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Counting a self-loop once.</b> It adds 2 to the degree.</p></div><div><p><b>Claiming isomorphism from matching degrees.</b> Equal counts are necessary, not sufficient. Show θ.</p></div><div><p><b>Claiming χ(G) from a clique alone.</b> The clique gives χ ≥ k; you also need a k-coloring.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">handshaking</span><p>A graph has degrees 3, 3, 2, 2, 2, 4. How many edges does it have?</p>
+<details><summary>Answer</summary><div class="ans"><p>Sum = 16, so |E| = 16/2.</p><p class="final">8 edges</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">handshaking</span><p>Can a graph have degrees 3, 3, 3, 2?</p>
+<details><summary>Answer</summary><div class="ans"><p>The sum is 11, which is odd, but it must equal 2|E|.</p><p class="final">No</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">coloring</span><p>What is χ of a 5-cycle? Of the complete graph K₄?</p>
+<details><summary>Answer</summary><div class="ans"><p>An odd cycle cannot be 2-colored (colors must alternate), but 3 colors suffice. K₄ is itself a clique of size 4.</p><p class="final">χ(C₅) = 3, χ(K₄) = 4</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"A self-loop adds how much to its vertex’s degree?","o":["1","2","0"],"a":1,"w":"It touches the vertex at both ends."},{"q":"In a directed graph, Σ in-degrees equals…","o":["2|E|","|E|","|V|"],"a":1,"w":"Each edge enters exactly one vertex."},{"q":"A largest clique of size 4 shows that…","o":["χ(G) = 4","χ(G) ≥ 4","χ(G) ≤ 4"],"a":1,"w":"It is only a lower bound."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: graphs and trees (review), graph coloring.</li></ul>
+</sec>
