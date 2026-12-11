@@ -6,6 +6,7 @@
 <pseudo k="radix"/>
 <p><g k="g-radix-sort">Radix sort</g> works from the least significant digit (LSD). For digit j, the numbers are distributed into 10 lists L0, …, L9 by that digit, then the lists are joined from L0 to L9. This is repeated for all k digits. After sorting by the k-th digit, the numbers are fully sorted. It needs no other sorting algorithm and no recursion.</p>
 <div class="tip"><p><b>Why it works:</b> each pass keeps the order of equal digits from the previous pass (appending keeps the list order). So after pass j, the numbers are sorted by their last j digits.</p></div>
+<div class="tip"><p><b>Background.</b> Radix sort was a class presentation (by Mehreen). <a href="class-presentations.html">All class presentations →</a></p></div>
 </sec>
 <sec id="complexity" t="Complexity">
 <div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Bound</th><th>Why</th></tr></thead><tbody>

@@ -25,10 +25,9 @@ th{font:500 6.6pt Plex,monospace;color:var(--mid);border-bottom:1px solid #11121
 .box{border:1px solid var(--hair);border-left:2.5px solid var(--a);padding:3px 6px;margin:4px 0;break-inside:avoid;background:#f7f6f3}
 code,.m{font:400 7.2pt Plex,"DejaVu Sans Mono",monospace}
 .k{color:var(--a);font-weight:600}
-footer{position:fixed;bottom:-8mm;left:0;right:0;font:400 6.4pt Plex,monospace;color:var(--mid);text-align:center}
+footer{margin-top:5px;padding-top:3px;border-top:1px solid var(--hair);font:400 6.4pt Plex,monospace;color:var(--mid);text-align:center}
 </style></head><body>
 <header><b>Algo<em>.</em>guide · algorithms cheat sheet</b><span>ICS 553 · KFUPM · Dr. Sultan Almuhammadi · prepared by Ahmed Abu Alrob</span></header>
-<footer>Algo.guide · every topic in full, with step-by-step labs and practice: see the website · Notes PDF for the full course notes</footer>
 <div class="cols">
 
 <h2><span class="n">PART 1</span>Foundations and analysis</h2>
@@ -109,7 +108,7 @@ footer{position:fixed;bottom:-8mm;left:0;right:0;font:400 6.4pt Plex,monospace;c
 <tr><td>MCA</td><td>widest bottleneck (Dijkstra O(n²))</td><td>O(m·n²·log C*), ≤ O(m log C*) steps</td></tr>
 <tr><td>MPLA</td><td>shortest path, level graphs</td><td>O(n·m²)</td></tr>
 <tr><td>Dinic's</td><td>blocking flow per level graph</td><td>O(m·n²)</td></tr>
-<tr><td>MPM</td><td></td><td>O(n³)</td></tr></table>
+<tr><td>MPM</td><td>blocking flow, vertex throughput</td><td>O(n³)</td></tr></table>
 <p><b>Level graph:</b> edges with Level(v) = Level(u)+1. <b>Blocking flow:</b> every s–t path has a saturated edge.</p>
 <p><b>Matching:</b> no shared vertex; free vertex; perfect = all matched. Augmenting path: alternating, free ends, |p| odd, ⌊|p|/2⌋ matched. <b>|M ⊕ p| = |M| + 1.</b> M max ⇔ no augmenting path.</p>
 <table><tr><th>Algorithm</th><th>Graph</th><th>Time</th></tr>
@@ -119,4 +118,5 @@ footer{position:fixed;bottom:-8mm;left:0;right:0;font:400 6.4pt Plex,monospace;c
 <tr><td>GMatching</td><td>general</td><td>O(n·m) = O(n³)</td></tr></table>
 <p><b>Apt:</b> root free r ∈ X (outer) → neighbours y (inner) → mates (outer) … until free y (augment) or blocked with matched leaves (<b>Hungarian tree</b>, remove).</p>
 </div>
+<footer>Algo.guide · every topic in full, with step-by-step labs and practice: ahmadrob.github.io/algo-guide · Notes PDF for the full course notes</footer>
 </body></html>

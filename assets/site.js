@@ -73,7 +73,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){setMenu(false);hideTip();con
 $$("[data-open-all]").forEach(b=>b.onclick=()=>$$(b.dataset.openAll==="1"?".q details":".q details").forEach(d=>d.open=b.dataset.openAll==="1"));
 
 /* ---------- quizzes ---------- */
-const quiz=(el,items)=>{let got=0,done=0;const sc=el.parentElement.querySelector(".score")||el.closest("section")?.querySelector(".score");
+const mixOpts=x=>{if(x.o.some(o=>/\b(above|below|both|neither|all of|none of)\b/i.test(o)))return x;const ix=x.o.map((_,j)=>j);for(let k=ix.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[ix[k],ix[r]]=[ix[r],ix[k]]}return{...x,o:ix.map(j=>x.o[j]),a:ix.indexOf(x.a)}};
+const quiz=(el,items)=>{items=items.map(mixOpts);let got=0,done=0;const sc=el.parentElement.querySelector(".score")||el.closest("section")?.querySelector(".score");
   el.innerHTML=items.map((x,i)=>`<div class="qz" data-i="${i}"><p>${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}"><span class="l">${"ABCDE"[j]}</span><span>${o}</span></button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("");
   el.addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const qd=b.closest(".qz"),x=items[+qd.dataset.i];if(qd.dataset.done)return;
     qd.dataset.done=1;done++;const ok=+b.dataset.j===x.a;if(ok)got++;
