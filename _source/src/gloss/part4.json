@@ -86,5 +86,37 @@
 "g-asymptotic-ratio": {
 "t": "Asymptotic ratio",
 "d": "R∞(A): the ratio bound for instances with large optimal values only. FF has R∞ = 1.7."
+},
+"g-backtracking": {
+"t": "Backtracking",
+"d": "An exact search that builds a solution one choice at a time, depth-first, and abandons a choice as soon as it breaks a rule, then steps back to the previous choice."
+},
+"g-partial-solution": {
+"t": "Partial solution",
+"d": "An incomplete assignment that breaks no rule yet, so it may still grow into a full solution. In 3-coloring: no two adjacent colored vertices share a color."
+},
+"g-dead-node": {
+"t": "Dead node",
+"d": "A node of the search tree that will not be expanded: it breaks a rule, its bound cannot beat the best solution, or all its children are done."
+},
+"g-live-node": {
+"t": "Live node",
+"d": "In branch and bound, a node that has been generated but whose children have not been generated yet."
+},
+"g-e-node": {
+"t": "E-node",
+"d": "The live node being expanded. In branch and bound all its children are generated before another node is expanded."
+},
+"g-branch-and-bound": {
+"t": "Branch and bound",
+"d": "Backtracking for optimization: at each node compute a bound on the best value in its subtree, and cut the subtree when the bound cannot beat the best solution found so far."
+},
+"g-reduced-matrix": {
+"t": "Reduced matrix",
+"d": "A TSP cost matrix after subtracting each row's and column's minimum until every row and column has a 0. The total subtracted is a lower bound on every tour."
+},
+"g-penalty": {
+"t": "Penalty (of a zero)",
+"d": "For a zero at (i, j) in a reduced TSP matrix: the smallest other entry in row i plus the smallest other entry in column j. It is how much the bound rises if edge (i, j) is excluded."
 }
 }

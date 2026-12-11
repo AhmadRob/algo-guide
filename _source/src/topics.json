@@ -1,42 +1,178 @@
 [
- {"title":"Foundations and analysis","blurb":"What an algorithm is, how we measure its cost, and how to solve the recurrences of recursive algorithms.","topics":[
-  {"slug":"what-is-an-algorithm","title":"What an algorithm is"},
-  {"slug":"asymptotic-notation","title":"O, Ω, Θ and o"},
-  {"slug":"space-and-optimal","title":"Space and optimal algorithms"},
-  {"slug":"estimating-running-time","title":"Estimating running time"},
-  {"slug":"worst-average-amortized","title":"Worst, average and amortized"},
-  {"slug":"recurrences","title":"Recurrences and the Master Theorem"}]},
- {"title":"Searching and sorting","blurb":"Every searching and sorting algorithm in the notes, each with a step-by-step visualizer.","topics":[
-  {"slug":"searching","title":"Linear and binary search"},
-  {"slug":"merge-sort","title":"Merge and bottom-up merge sort"},
-  {"slug":"simple-sorts","title":"Selection, insertion and bubble sort"},
-  {"slug":"radix-sort","title":"Radix sort"},
-  {"slug":"quicksort","title":"Quicksort"},
-  {"slug":"sorting-compared","title":"Comparing the sorts"}]},
- {"title":"Hardness","blurb":"Graphs, decision problems, P and NP, reductions, and how to prove a problem NP-complete.","topics":[
-  {"slug":"graphs-review","title":"Graphs and trees review"},
-  {"slug":"p-and-np","title":"Decision problems, P and NP"},
-  {"slug":"reductions","title":"Reductions and NP-completeness"},
-  {"slug":"sat-3sat","title":"Circuit-SAT, SAT and 3SAT"},
-  {"slug":"clique-vc-is","title":"Clique, vertex cover and independent set"},
-  {"slug":"co-np","title":"Co-NP and the class map"},
-  {"slug":"proof-template","title":"The NP-completeness proof template"}]},
- {"title":"Approximation","blurb":"Near-optimal answers with a guaranteed bound, for problems we cannot solve exactly in time.","topics":[
-  {"slug":"approximation-algorithms","title":"Approximation algorithms"},
-  {"slug":"approximate-vertex-cover","title":"Approximate vertex cover"},
-  {"slug":"approximate-etsp","title":"Approximate Euclidean TSP"},
-  {"slug":"knapsack","title":"The knapsack problem"},
-  {"slug":"approximation-schemes","title":"Approximation schemes"}]},
- {"title":"Randomization","blurb":"Fast answers from random choices: Las Vegas and Monte Carlo algorithms.","topics":[
-  {"slug":"randomized-algorithms","title":"Randomized algorithms"},
-  {"slug":"pattern-matching-selection","title":"Pattern matching and selection"},
-  {"slug":"primality-test","title":"Primality testing"}]},
- {"title":"Iterative improvement","blurb":"Max flow and matching, solved exactly by improving along augmenting paths.","topics":[
-  {"slug":"network-flow","title":"Networks, flows and cuts"},
-  {"slug":"residual-graphs","title":"Residual graphs"},
-  {"slug":"mca","title":"Ford–Fulkerson and MCA"},
-  {"slug":"mpla","title":"MPLA, Dinic and MPM"},
-  {"slug":"matching","title":"Matching"},
-  {"slug":"matching-algorithms","title":"Bipartite matching algorithms"},
-  {"slug":"closing-remarks","title":"Hopcroft–Karp and general matching"}]}
+ {
+  "title": "Foundations and analysis",
+  "blurb": "What an algorithm is, how we measure its cost, and how to solve the recurrences of recursive algorithms.",
+  "topics": [
+   {
+    "slug": "what-is-an-algorithm",
+    "title": "What an algorithm is"
+   },
+   {
+    "slug": "asymptotic-notation",
+    "title": "O, Ω, Θ and o"
+   },
+   {
+    "slug": "space-and-optimal",
+    "title": "Space and optimal algorithms"
+   },
+   {
+    "slug": "estimating-running-time",
+    "title": "Estimating running time"
+   },
+   {
+    "slug": "worst-average-amortized",
+    "title": "Worst, average and amortized"
+   },
+   {
+    "slug": "recurrences",
+    "title": "Recurrences and the Master Theorem"
+   }
+  ]
+ },
+ {
+  "title": "Searching and sorting",
+  "blurb": "Every searching and sorting algorithm in the notes, each with a step-by-step visualizer.",
+  "topics": [
+   {
+    "slug": "searching",
+    "title": "Linear and binary search"
+   },
+   {
+    "slug": "merge-sort",
+    "title": "Merge and bottom-up merge sort"
+   },
+   {
+    "slug": "simple-sorts",
+    "title": "Selection, insertion and bubble sort"
+   },
+   {
+    "slug": "radix-sort",
+    "title": "Radix sort"
+   },
+   {
+    "slug": "quicksort",
+    "title": "Quicksort"
+   },
+   {
+    "slug": "sorting-compared",
+    "title": "Comparing the sorts"
+   }
+  ]
+ },
+ {
+  "title": "Hardness",
+  "blurb": "Graphs, decision problems, P and NP, reductions, and how to prove a problem NP-complete.",
+  "topics": [
+   {
+    "slug": "graphs-review",
+    "title": "Graphs and trees review"
+   },
+   {
+    "slug": "p-and-np",
+    "title": "Decision problems, P and NP"
+   },
+   {
+    "slug": "reductions",
+    "title": "Reductions and NP-completeness"
+   },
+   {
+    "slug": "sat-3sat",
+    "title": "Circuit-SAT, SAT and 3SAT"
+   },
+   {
+    "slug": "clique-vc-is",
+    "title": "Clique, vertex cover and independent set"
+   },
+   {
+    "slug": "co-np",
+    "title": "Co-NP and the class map"
+   },
+   {
+    "slug": "proof-template",
+    "title": "The NP-completeness proof template"
+   }
+  ]
+ },
+ {
+  "title": "Approximation",
+  "blurb": "Near-optimal answers with a guaranteed bound, for problems we cannot solve exactly in time, and exact search with backtracking and branch and bound when only the optimum will do.",
+  "topics": [
+   {
+    "slug": "approximation-algorithms",
+    "title": "Approximation algorithms"
+   },
+   {
+    "slug": "approximate-vertex-cover",
+    "title": "Approximate vertex cover"
+   },
+   {
+    "slug": "approximate-etsp",
+    "title": "Approximate Euclidean TSP"
+   },
+   {
+    "slug": "knapsack",
+    "title": "The knapsack problem"
+   },
+   {
+    "slug": "approximation-schemes",
+    "title": "Approximation schemes"
+   },
+   {
+    "slug": "backtracking",
+    "title": "Backtracking and branch and bound"
+   }
+  ]
+ },
+ {
+  "title": "Randomization",
+  "blurb": "Fast answers from random choices: Las Vegas and Monte Carlo algorithms.",
+  "topics": [
+   {
+    "slug": "randomized-algorithms",
+    "title": "Randomized algorithms"
+   },
+   {
+    "slug": "pattern-matching-selection",
+    "title": "Pattern matching and selection"
+   },
+   {
+    "slug": "primality-test",
+    "title": "Primality testing"
+   }
+  ]
+ },
+ {
+  "title": "Iterative improvement",
+  "blurb": "Max flow and matching, solved exactly by improving along augmenting paths.",
+  "topics": [
+   {
+    "slug": "network-flow",
+    "title": "Networks, flows and cuts"
+   },
+   {
+    "slug": "residual-graphs",
+    "title": "Residual graphs"
+   },
+   {
+    "slug": "mca",
+    "title": "Ford–Fulkerson and MCA"
+   },
+   {
+    "slug": "mpla",
+    "title": "MPLA, Dinic and MPM"
+   },
+   {
+    "slug": "matching",
+    "title": "Matching"
+   },
+   {
+    "slug": "matching-algorithms",
+    "title": "Bipartite matching algorithms"
+   },
+   {
+    "slug": "closing-remarks",
+    "title": "Hopcroft–Karp and general matching"
+   }
+  ]
+ }
 ]

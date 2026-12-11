@@ -1,0 +1,121 @@
+<!--meta {"ghost":"8Q","lede":"When only the <b>exact</b> answer will do, search the tree of choices one node at a time and drop every branch that cannot work. <b>Backtracking</b> finds a solution that satisfies the rules; <b>branch and bound</b> finds the best one.","meta":["Class presentations","Alsuwaiyel ch. 12"],"diff":3}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, the vault"><p>The vault lock takes one symbol at a time. The Fox does not try every full code. As soon as a prefix trips the alarm, the Fox stops, steps back one symbol and tries the next. Whole families of codes are never touched: that is backtracking.</p></story>
+<ul class="why"><li><span>Approximation gives up exactness. Backtracking keeps it and gives up worst-case speed: it is still exponential, but it skips most of the search tree in practice.</span></li><li><span>For many hard problems, backtracking and branch and bound are the only known exact methods.</span></li><li><span>The ideas came from three class presentations: 3-coloring, the 8-queens problem, and branch and bound for the TSP.</span></li></ul>
+</sec>
+<sec id="idea" t="The idea">
+<p>Exhaustive search lists every candidate, then checks each one. <g k="g-backtracking">Backtracking</g> builds a candidate one choice at a time, as a walk down a tree, and checks after every choice.</p>
+<div class="defn"><p><b>The search tree.</b> Each level fixes one variable. A node is a <g k="g-partial-solution">partial solution</g> when no rule is broken yet, so it may still grow into a full solution. A node that breaks a rule is a <g k="g-dead-node">dead node</g>: none of its children is generated.</p></div>
+<ol><li><b>Advance.</b> If the current choice is partial, move to the next variable.</li><li><b>Prune.</b> If it breaks a rule, abandon it and try the next value at the same level.</li><li><b>Backtrack.</b> If every value at a level fails, reset it and go back one level.</li></ol>
+<p>The tree is never stored. Only the current path is kept, so the memory is O(n). The tree is searched depth-first.</p>
+</sec>
+<sec id="three-coloring" t="3-coloring">
+<p>Color every vertex of an undirected graph G = (V, E) with one of the colors {1, 2, 3} so that no edge joins two vertices of the same color: a legal <g k="g-coloring">coloring</g>. With n vertices there are 3<sup>n</sup> colorings, and the full search tree has 1 + 3 + 3² + … + 3<sup>n</sup> = (3<sup>n+1</sup> − 1)/2 nodes.</p>
+<p><b>Example 12.1.</b> Five vertices a to e, with edges a–b, a–c, b–d, b–e, c–d, c–e and d–e. Backtracking tries colors in the order 1, 2, 3:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Choice</th><th>Result</th></tr></thead><tbody>
+<tr><td>1</td><td>a = 1</td><td>partial: advance</td></tr>
+<tr><td>2</td><td>b = 1</td><td>dead: b is adjacent to a</td></tr>
+<tr><td>3</td><td>b = 2</td><td>partial: advance</td></tr>
+<tr><td>4</td><td>c = 1, then c = 2</td><td>c = 1 is dead (adjacent to a); c = 2 is partial</td></tr>
+<tr><td>5</td><td>d = 1</td><td>partial: d touches b and c, both 2</td></tr>
+<tr><td>6</td><td>e = 1, 2, 3</td><td>1 and 2 are dead; e = 3 completes the coloring</td></tr>
+</tbody></table></div>
+<p>The legal coloring is <b>(1, 2, 2, 1, 3)</b>. Only <b>10</b> nodes are generated, counting the root, out of <b>364</b> in the full tree.</p>
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 12.1</span>3-COLORREC (recursive)</div><ol class="code"><li>for k ← 1 to n: c[k] ← 0</li><li>flag ← false</li><li>graphcolor(1)</li><li>if flag then output c else output "no solution"</li><li></li><li>procedure graphcolor(k)</li><li>  for color ← 1 to 3</li><li>    c[k] ← color</li><li>    if c is a legal coloring then flag ← true and exit</li><li>    else if c is partial then graphcolor(k + 1)</li><li>  end for</li></ol></div>
+<p>Algorithm 12.2, 3-COLORITER, does the same search with two loops instead of recursion. It is the version the lab below steps through.</p>
+<div class="rule"><div class="eq"><span>worst case: <var>O</var>(3<sup><var>n</var></sup>) nodes × <var>O</var>(<var>n</var>) per check = <var>O</var>(<var>n</var> · 3<sup><var>n</var></sup>)</span></div><div class="terms"><div><var>O</var>(<var>n</var>) per node: decide whether the coloring is legal, partial or neither</div></div></div>
+</sec>
+<sec id="try-coloring" t="Try it: 3-coloring" noprint>
+<div class="lab" data-widget="bt-color"></div><p class="mono">K₄ needs 4 colors, so every branch dies and the algorithm reports "no solution".</p>
+</sec>
+<sec id="eight-queens" t="The 8-queens problem">
+<p>Place 8 queens on an 8 × 8 board so that no two share a row, a column or a diagonal. Put one queen in each row and let <b>x[i]</b> be the column of the queen in row i. A solution is then a vector, for example x = (1, 5, 8, 6, 3, 7, 2, 4).</p>
+<p>Two queens in rows i and j <b>clash</b> when:</p>
+<div class="rule"><div class="eq"><span><var>x</var>[<var>i</var>] = <var>x</var>[<var>j</var>]   or   |<var>x</var>[<var>i</var>] − <var>x</var>[<var>j</var>]| = |<var>i</var> − <var>j</var>|</span></div><div class="terms"><div>first test: same column</div><div>second test: same diagonal, because the rise equals the run</div></div></div>
+<p><b>Example 12.2</b> runs the same loop on 4 queens. Row 1 takes column 1; row 2 rejects columns 1 and 2, then takes 3. Row 3 has no safe column, so the algorithm backtracks, and row 2 moves to column 4. That branch fails as well, at row 4, after (1, 4, 2). With row 1's first choice exhausted, row 1 moves to column 2, and the search reaches <b>(2, 4, 1, 3)</b>, the first solution.</p>
+<div class="algo"><div class="algo-h"><span class="mono">Exercise 12.4</span>recursive 8-queens</div><ol class="code"><li>place(r):</li><li>  if r = 9 then return true</li><li>  for c ← 1 to 8</li><li>    if safe(r, c) then</li><li>      x[r] ← c</li><li>      if place(r + 1) then return true</li><li>      x[r] ← 0</li><li>  return false</li></ol></div>
+<p>Start with place(1). The test safe(r, c) checks columns and diagonals against rows 1 to r − 1, which costs O(n).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Search space</th><th>Size</th><th>Why</th></tr></thead><tbody>
+<tr><td>every row-by-row board</td><td>8<sup>8</sup> = 16,777,216</td><td>each of 8 rows picks one of 8 columns</td></tr>
+<tr><td>only unused columns (Exercise 12.6)</td><td>8! = 40,320</td><td>the full candidates become permutations</td></tr>
+<tr><td>backtracking</td><td>far fewer</td><td>a clashing prefix is cut before any full board is built</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="try-queens" t="Try it: n-queens" noprint>
+<div class="lab" data-widget="bt-queens" data-n="4"></div><p class="mono">8 queens takes almost 1,000 steps: drag the slider to jump ahead.</p>
+</sec>
+<sec id="branch-and-bound" t="Branch and bound">
+<p><g k="g-branch-and-bound">Branch and bound</g> is backtracking for optimization problems. At every node it computes a <b>bound</b>: an optimistic estimate of the best value any solution below that node can reach. If the bound is no better than the best solution found so far, the whole subtree is cut.</p>
+<ol><li><b>Branching.</b> Split the problem into subproblems: the children of a node.</li><li><b>Bounding.</b> For each node, compute a lower bound (when minimizing) or an upper bound (when maximizing).</li><li><b>Pruning.</b> Drop any node whose bound is no better than U, the cost of the best complete solution found so far.</li></ol>
+<p>Pruning is safe only if extending a partial solution never makes it cheaper: cost(x₁, …, x<sub>k−1</sub>) ≤ cost(x₁, …, x<sub>k</sub>).</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Backtracking</th><th>Branch and bound</th></tr></thead><tbody>
+<tr><td>Goal</td><td>a solution, or all solutions, that satisfy the rules</td><td>the optimal solution of a minimization or maximization problem</td></tr>
+<tr><td>Test at a node</td><td>is it still feasible?</td><td>is it feasible, and is its bound better than U?</td></tr>
+<tr><td>Order</td><td>depth-first</td><td>FIFO, LIFO or least-cost</td></tr>
+<tr><td>Children</td><td>one at a time</td><td>all of them, when the node becomes the <g k="g-e-node">E-node</g></td></tr>
+<tr><td>Examples</td><td>8-queens, 3-coloring</td><td>TSP, 0/1 knapsack, job assignment</td></tr>
+</tbody></table></div>
+<p>A <g k="g-live-node">live node</g> has been generated but not yet expanded. The three search orders differ only in which live node is expanded next: <b>FIFO</b> uses a queue (level by level), <b>LIFO</b> uses a stack (depth-first), and <b>least-cost (LC)</b> uses a min-heap keyed by the bound. LC usually reaches the optimum fastest, and it is the order in the book.</p>
+</sec>
+<sec id="tsp-example" t="Worked example: TSP">
+<p>Five cities, with cost matrix A from Alsuwaiyel, Fig. 12.5. Entry (i, j) is the cost from city i to city j, and the matrix is not symmetric.</p>
+<div class="tbl-wrap"><table class="mx"><thead><tr><th>A</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>
+<tr><th>1</th><td>∞</td><td>17</td><td>7</td><td>35</td><td>18</td></tr>
+<tr><th>2</th><td>9</td><td>∞</td><td>5</td><td>14</td><td>19</td></tr>
+<tr><th>3</th><td>29</td><td>24</td><td>∞</td><td>30</td><td>12</td></tr>
+<tr><th>4</th><td>27</td><td>21</td><td>25</td><td>∞</td><td>48</td></tr>
+<tr><th>5</th><td>15</td><td>16</td><td>28</td><td>18</td><td>∞</td></tr>
+</tbody></table></div>
+<p><b>The lower bound.</b> Every tour uses exactly one entry in each row and each column. So subtracting r from a row, or from a column, lowers the cost of every tour by exactly r. <g k="g-reduced-matrix">Reduce</g> the matrix until every row and column has a 0, and add up what you subtracted.</p>
+<div class="tbl-wrap"><table class="mx"><thead><tr><th>B</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>−</th></tr></thead><tbody>
+<tr><th>1</th><td>∞</td><td>10</td><td class="z">0</td><td>25</td><td>11</td><td class="sub">7</td></tr>
+<tr><th>2</th><td>4</td><td>∞</td><td class="z">0</td><td>6</td><td>14</td><td class="sub">5</td></tr>
+<tr><th>3</th><td>17</td><td>12</td><td>∞</td><td>15</td><td class="z">0</td><td class="sub">12</td></tr>
+<tr><th>4</th><td>6</td><td class="z">0</td><td>4</td><td>∞</td><td>27</td><td class="sub">21</td></tr>
+<tr><th>5</th><td class="z">0</td><td>1</td><td>13</td><td class="z">0</td><td>∞</td><td class="sub">15</td></tr>
+<tr><th>−</th><td></td><td></td><td></td><td class="sub">3</td><td></td><td></td></tr>
+</tbody></table></div>
+<div class="rule"><div class="eq"><span>bound = (7 + 5 + 12 + 21 + 15) + 3 = <b>63</b></span></div><div class="terms"><div>every tour costs at least 63</div></div></div>
+<p><b>Branching on an edge.</b> Pick an edge (i, j). The left child keeps every tour that <b>includes</b> it: delete row i and column j, and block the edge that would close a short cycle. The right child keeps every tour that <b>excludes</b> it: set entry (i, j) to ∞. Each child is reduced again for its own bound.</p>
+<figure class="fig"><svg class="bb-tree" viewBox="0 0 520 420" role="img" aria-label="Branch and bound tree for the 5-city TSP">
+<g><line class="bb-e" x1="250" y1="58" x2="150" y2="92"/><line class="bb-e" x1="250" y1="58" x2="440" y2="92"/><line class="bb-e" x1="150" y1="128" x2="70" y2="162"/><line class="bb-e" x1="150" y1="128" x2="270" y2="162"/><line class="bb-e" x1="270" y1="198" x2="190" y2="232"/><line class="bb-e" x1="270" y1="198" x2="420" y2="232"/><line class="bb-e" x1="190" y1="268" x2="110" y2="302"/><line class="bb-e" x1="190" y1="268" x2="330" y2="302"/><line class="bb-e" x1="110" y1="338" x2="110" y2="372"/></g>
+<g><text class="bb-lb" x="164" y="79">+ (3,5)</text><text class="bb-lb" x="381" y="79">− (3,5)</text><text class="bb-lb" x="74" y="149">+ (2,3)</text><text class="bb-lb" x="246" y="149">− (2,3)</text><text class="bb-lb" x="194" y="219">+ (1,3)</text><text class="bb-lb" x="381" y="219">− (1,3)</text><text class="bb-lb" x="114" y="289">+ (4,2)</text><text class="bb-lb" x="296" y="289">− (4,2)</text><text class="bb-lb" x="186" y="359">(5,4), (2,1) forced</text></g>
+<g class="bb-n best"><rect x="210" y="22" width="80" height="36" rx="10"/><text x="236" y="40">B</text><text class="b" x="266" y="40">63</text></g><g class="bb-n best"><rect x="110" y="92" width="80" height="36" rx="10"/><text x="136" y="110">C</text><text class="b" x="166" y="110">63</text></g><g class="bb-n pruned"><rect x="400" y="92" width="80" height="36" rx="10"/><text x="426" y="110">D</text><text class="b" x="456" y="110">75</text></g><g class="bb-n pruned"><rect x="30" y="162" width="80" height="36" rx="10"/><text x="56" y="180">E</text><text class="b" x="86" y="180">73</text></g><g class="bb-n best"><rect x="230" y="162" width="80" height="36" rx="10"/><text x="256" y="180">F</text><text class="b" x="286" y="180">67</text></g><g class="bb-n best"><rect x="150" y="232" width="80" height="36" rx="10"/><text x="176" y="250">G</text><text class="b" x="206" y="250">67</text></g><g class="bb-n pruned"><rect x="380" y="232" width="80" height="36" rx="10"/><text x="406" y="250">H</text><text class="b" x="436" y="250">77</text></g><g class="bb-n best"><rect x="70" y="302" width="80" height="36" rx="10"/><text x="96" y="320">I</text><text class="b" x="126" y="320">67</text></g><g class="bb-n pruned"><rect x="290" y="302" width="80" height="36" rx="10"/><text x="316" y="320">J</text><text class="b" x="346" y="320">74</text></g><g class="bb-n best"><rect x="20" y="372" width="180" height="36" rx="10"/><text x="110" y="390">tour 1→3→5→4→2→1 = 67</text></g>
+</svg><figcaption>Least-cost order: always expand the live node with the smallest bound. Dashed nodes are never expanded, because their bounds are at least 67.</figcaption></figure>
+<ol><li><b>Root B, bound 63.</b> Branch on (3, 5). Include it: C keeps bound 63 (set C[5,3] = ∞ to block the cycle 3→5→3). Exclude it: D gets bound 63 + 12 = 75, reducing row 3 as the book does.</li><li><b>C has the smallest bound.</b> Branch on (2, 3). Include it: the path 2→3→5 is formed, so block (5, 2); reducing row 1 by 10 gives E = 73. Exclude it: reducing row 2 by 4 gives F = 67.</li><li><b>F (67) is next.</b> Include (1, 3) to get G = 67. Exclude it to get H = 77.</li><li><b>G is next.</b> Include (4, 2) to get I = 67. Exclude it to get J = 74.</li><li><b>At I</b> the edges (5, 4) and (2, 1) are forced. The tour is <b>1→3→5→4→2→1</b>, which costs 7 + 12 + 18 + 21 + 9 = <b>67</b>.</li><li>Now U = 67, and every other live node (D 75, E 73, H 77, J 74) has a bound of at least 67, so all are pruned. <b>67 is optimal.</b></li></ol>
+<div class="tip"><p><b>Book note.</b> On the exclude side, the book reduces only the row it changed. Reducing the column too gives tighter bounds, D = 86 and H = 81. Either way, these nodes are never expanded.</p></div>
+<p><b>Which edge to split on?</b> Choose the zero with the largest <g k="g-penalty">penalty</g>: the smallest other entry in its row plus the smallest other entry in its column. The penalty is how much the bound rises if the edge is excluded. At B, (3, 5) has penalty 12 + 11 = 23, the largest, so the right subtree is pushed far up and the left side reaches a tour quickly.</p>
+</sec>
+<sec id="complexity" t="Time and space">
+<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td>3-coloring by backtracking</td><td>O(n · 3<sup>n</sup>) worst case</td><td>O(n): only the current path</td></tr>
+<tr><td>n-queens by backtracking</td><td>O(n · n<sup>n</sup>) worst case, O(n) per safety check</td><td>O(n)</td></tr>
+<tr><td>TSP branch and bound, per node</td><td>O(n²): copy, reduce, penalties</td><td>O(n²): each node keeps its own matrix</td></tr>
+<tr><td>TSP branch and bound, best case</td><td>O(n³): about 2n nodes</td><td></td></tr>
+<tr><td>TSP branch and bound, worst case</td><td>O(n² · (n − 1)!): as bad as brute force</td><td>LC or FIFO: exponential; LIFO: O(n⁴)</td></tr>
+</tbody></table></div>
+<p>Pruning improves the typical case, not the worst case. Both methods remain exponential for NP-hard problems.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Thinking backtracking is polynomial.</b> It skips dead branches, but the worst case is still exponential: O(n · 3<sup>n</sup>) for 3-coloring.</p></div><div><p><b>Forgetting the diagonal test.</b> Two queens clash when |x[i] − x[j]| = |i − j|, not only when they share a column.</p></div><div><p><b>Pruning on a weak test.</b> Branch and bound cuts a node only when its bound is no better than U. A node with a bound below U must stay live.</p></div><div><p><b>Missing the cycle block.</b> When an included edge joins two paths, set the edge from the end of the joined path back to its start to ∞, or the bound can count a short cycle.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">search tree</span><p>How many nodes does the full 3-coloring search tree have for a graph with 4 vertices, counting the root?</p>
+<details><summary>Answer</summary><div class="ans"><p>1 + 3 + 9 + 27 + 81 = (3⁵ − 1)/2.</p><p class="final">121 nodes</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">queens</span><p>Do the queens at (row 3, column 5) and (row 6, column 2) attack each other?</p>
+<details><summary>Answer</summary><div class="ans"><p>Different columns, but |5 − 2| = 3 = |3 − 6|, so they share a diagonal.</p><p class="final">Yes, on a diagonal</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">queens</span><p>Check that x = (2, 4, 1, 3) is a legal 4-queens placement.</p>
+<details><summary>Answer</summary><div class="ans"><p>The columns are all different. For the diagonals, compare |x[i] − x[j]| with |i − j| for all 6 pairs: (1,2): 2 vs 1; (1,3): 1 vs 2; (1,4): 1 vs 3; (2,3): 3 vs 1; (2,4): 1 vs 2; (3,4): 2 vs 1. No pair is equal.</p><p class="final">Legal: no column or diagonal is shared</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">bound</span><p>Reduce the matrix rows (1: ∞, 4, 9), (2: 6, ∞, 3), (3: 5, 8, ∞) and give the lower bound. Is it reached by a tour?</p>
+<details><summary>Answer</summary><div class="ans"><p>The row minimums are 4, 3 and 5. After subtracting them, every column already has a 0, so the bound is 4 + 3 + 5 = 12. The tour 1→2→3→1 costs 4 + 3 + 5 = 12, so the bound is reached.</p><p class="final">Bound 12, reached by 1→2→3→1</p></div></details></div>
+<div class="q"><span class="qn">Q5</span><span class="tag">penalty</span><p>In the reduced matrix B of the worked example, what is the penalty of the zero at (1, 3)?</p>
+<details><summary>Answer</summary><div class="ans"><p>The smallest other entry in row 1 is 10. The smallest other entry in column 3 is 0, at (2, 3). So the penalty is 10 + 0 = 10, much smaller than 23 for (3, 5).</p><p class="final">10</p></div></details></div>
+<div class="q"><span class="qn">Q6</span><span class="tag">prune</span><p>The best tour so far costs U = 67. The live nodes have bounds 75, 73, 67 and 64. Which are pruned?</p>
+<details><summary>Answer</summary><div class="ans"><p>A node is pruned when its bound is at least U. Only the node with bound 64 could still lead to a cheaper tour.</p><p class="final">75, 73 and 67 are pruned; 64 stays live</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Backtracking abandons a node when…","o":["it is the deepest node so far","it breaks a constraint, so no extension can be a solution","all its children are generated"],"a":1,"w":"A dead node gets no children."},{"q":"Worst-case time of 3-coloring by backtracking:","o":["O(n²)","O(n · 3<sup>n</sup>)","O(3n)"],"a":1,"w":"O(3<sup>n</sup>) nodes, O(n) work each."},{"q":"Two queens in rows i and j share a diagonal when…","o":["x[i] = x[j]","|x[i] − x[j]| = |i − j|","x[i] + x[j] = n"],"a":1,"w":"Equal rise and run."},{"q":"Branch and bound differs from backtracking because it…","o":["searches breadth-first only","uses a bound to cut subtrees that cannot beat the best solution","never needs a search tree"],"a":1,"w":"It is for optimization problems."},{"q":"The TSP lower bound from a reduced matrix is…","o":["the smallest entry","the sum of all amounts subtracted from rows and columns","the cost of the greedy tour"],"a":1,"w":"Every tour uses one entry per row and per column."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 12: §12.2 (3-coloring), §12.3 (8-queens), §12.5 (branch and bound).</li><li>Haya Alsharef, <a href="https://docs.google.com/presentation/d/18Aidseeo9IfaR1rfVuAjEtDrgrCIryhQ/edit?usp=sharing"><i>The 3-Coloring Problem</i></a>, class presentation.</li><li>Mohamad Alsakka, <a href="https://docs.google.com/presentation/d/1tHvCa37poAOKCNqfSG8vyRSVkvGlWOZi/edit?usp=sharing"><i>The 8-Queens Problem</i></a>, class presentation.</li><li>Abdullah Fahad and Ali Aljowaher, <a href="https://docs.google.com/presentation/d/1Rc_DXCXqlAH35GZSVUe86QBENqSteTFB/edit?usp=sharing"><i>Branch and Bound</i></a>, class presentation, with an <a href="https://alialjowaher.github.io/ics553-branch-and-bound-algorithm/">interactive lab</a>.</li><li>Backtracking is not covered in the ICS 553 course notes.</li></ul>
+</sec>

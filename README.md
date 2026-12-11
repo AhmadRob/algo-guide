@@ -6,9 +6,10 @@ A free study guide to design and analysis of algorithms, built from my notes for
 
 ## What's inside
 
-- 34 topic pages in six parts: foundations and analysis, searching and sorting, hardness (P, NP, reductions), approximation, randomization, and network flow and matching.
+- 35 topic pages in six parts: foundations and analysis, searching and sorting, hardness (P, NP, reductions), approximation and exact search (backtracking, branch and bound), randomization, and network flow and matching.
 - Every topic: why it matters, the rules and algorithms, worked examples, common mistakes, practice with answers and a short quiz. A **Quick revision** switch hides the background sections.
-- 30 step-by-step labs: the nine searching and sorting visualizers, ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
+- 32 step-by-step labs: the nine searching and sorting visualizers, ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, 3-coloring and n-queens backtracking, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
+- 106 worked problems with full answers, a 104-question quiz bank and a 147-term glossary.
 - **Story mode**: the Heist Edition stories for the after-midterm topics, closed by default.
 - Glossary, every bound on one page, a practice page with a random quiz, flashcards, the class presentations, the full notes PDF and a 2-page cheat sheet.
 - Light and dark theme, search (press `/`), and layouts that work on phones.
@@ -25,6 +26,7 @@ The pages are generated. The source is in `_source/` (Jekyll does not publish fo
 - `_source/src/topics.json`: parts and topic order (drives the sidebar, home page and pager).
 - `_source/src/gloss/*.json`: glossary terms by part.
 - `_source/src/js/*.js` and `*.css`: the labs and styles.
+- `_source/src/static/`: files copied as they are: icons, the link-preview image `og.png` and the cheat sheet PDF.
 
 Edit, then run `python3 build.py` inside `_source/`; it writes the site to `_source/site/`. Copy those files to the repository root.
 

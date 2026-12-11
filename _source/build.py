@@ -8,7 +8,7 @@ Body markup shortcuts:
   <g k="g-key">term</g>   -> glossary tooltip (key must exist in src/glossary.json)
 Output goes to site/.
 """
-import json, re, html, os, glob
+import shutil, json, re, html, os, glob
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
@@ -28,6 +28,7 @@ CREDIT = ('Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by 
           'at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.')
 NOTES_PDF = "ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf"
 CHEAT_PDF = "Algorithms-Cheat-Sheet.pdf"
+SITE_URL = "https://ahmadrob.github.io/algo-guide/"
 
 def esc(s):
     s = html.escape(s, quote=True)
@@ -70,6 +71,16 @@ def head(title, desc, cur=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Algo.guide">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE_URL}og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
 <link rel="stylesheet" href="assets/site.css?v=2">
 <script>try{{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
@@ -323,6 +334,7 @@ if __name__ == "__main__":
     open(os.path.join(OUT, "assets", "site.css"), "w").write(css)
     js = open(os.path.join(SRC, "base.js")).read() + "\n" + "".join(open(f).read() + "\n" for f in sorted(glob.glob(os.path.join(SRC, "js", "*.js")))) + open(os.path.join(SRC, "run.js")).read()
     open(os.path.join(OUT, "assets", "site.js"), "w").write(js)
+    shutil.copytree(os.path.join(SRC, "static"), OUT, dirs_exist_ok=True)
     for t in TOPICS:
         if built(t["slug"]): topic_page(t)
     for e in EXTRA:

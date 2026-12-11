@@ -835,6 +835,59 @@ table.dp small{color:var(--mid);font-size:.7em}
 @media(max-width:640px){.lab>.widget{padding:16px 16px 18px}}
 @media(max-width:520px){.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}}
 footer.foot .credit{max-width:76ch;text-wrap:pretty}
+/* ---------- backtracking labs ---------- */
+.bt-stage,.bt-board{padding-top:6px}
+.bt-pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:start}
+@media(max-width:520px){.bt-pair{grid-template-columns:minmax(0,1fr)}}
+.bt-g{max-width:260px}
+.bt-e{stroke:var(--d-edge);stroke-width:2}
+.bt-e.hot{stroke:var(--clash);stroke-width:3.5}
+.gsvg .nd.k1 circle,.bt-n.k1 circle{fill:var(--red);stroke:var(--red)}
+.gsvg .nd.k2 circle,.bt-n.k2 circle{fill:var(--amber);stroke:var(--amber)}
+.gsvg .nd.k3 circle,.bt-n.k3 circle{fill:var(--blue);stroke:var(--blue)}
+.gsvg .nd.k1 text,.gsvg .nd.k2 text,.gsvg .nd.k3 text{fill:#fff}
+[data-theme=dark] .gsvg .nd.k1 text,[data-theme=dark] .gsvg .nd.k2 text,[data-theme=dark] .gsvg .nd.k3 text{fill:#111214}
+.gsvg .nd.cur circle{stroke:var(--ink);stroke-width:3}
+.gsvg .nd.clash circle{stroke:var(--clash);stroke-width:4}
+.bt-tw{overflow-x:auto}
+.bt-tree{width:100%;min-width:260px;height:auto;display:block}
+.bt-te{stroke:var(--d-edge);stroke-width:1.4}
+.bt-n circle{stroke-width:1.5}
+.bt-n.root circle{fill:var(--ink);stroke:var(--ink)}
+.bt-n text{font:600 10px var(--m);fill:#fff;text-anchor:middle;dominant-baseline:central}
+[data-theme=dark] .bt-n text{fill:#111214}
+.bt-n.dead circle{fill:var(--card);stroke:var(--clash);stroke-dasharray:3 2}
+.bt-n.dead text{fill:var(--clash)}
+.bt-n.on circle{stroke:var(--ink);stroke-width:3}
+.bt-lv{font:500 11px var(--m);fill:var(--mid);text-anchor:middle}
+.bt-bd{max-width:380px;margin:0 auto;display:block}
+.bt-sq{fill:var(--bg)}
+.bt-sq.dk{fill:var(--paper)}
+.bt-sq.row{fill:var(--red-soft)}
+.bt-q circle{fill:var(--red)}
+.bt-q text{font-family:var(--f);font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central}
+[data-theme=dark] .bt-q text{fill:#111214}
+.bt-q.try circle{fill:var(--card);stroke:var(--clash);stroke-width:3;stroke-dasharray:4 3}
+.bt-q.try text{fill:var(--clash)}
+.bt-q.clash circle{fill:var(--clash)}
+.bt-q.win circle{fill:var(--ok)}
+.bt-hit{stroke:var(--clash);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 5}
+:root{--clash:#c4362b}
+[data-theme=dark]{--clash:#ff7f72}
+/* branch-and-bound tree figure and matrices */
+.bb-tree{max-width:560px;margin:0 auto;display:block}
+.bb-n rect{fill:var(--card);stroke:var(--hair2);stroke-width:1.4}
+.bb-n.best rect{stroke:var(--red);stroke-width:2.6;fill:var(--red-soft)}
+.bb-n.pruned rect{stroke-dasharray:4 3}
+.bb-n.pruned text{fill:var(--mid)}
+.bb-n text{font:700 13px var(--f);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.bb-n .b{font:500 11px var(--m);fill:var(--mid)}
+.bb-n.best .b{fill:var(--red)}
+.bb-e{stroke:var(--d-edge);stroke-width:1.5}
+.bb-lb{font:500 10.5px var(--m);fill:var(--mid);text-anchor:middle}
+.mx td,.mx th{text-align:center;font-variant-numeric:tabular-nums;padding:5px 9px}
+.mx td.z{color:var(--red);font-weight:700}
+.mx td.sub{color:var(--mid);font:500 .8rem var(--m)}
 
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}

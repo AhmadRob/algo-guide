@@ -94,6 +94,7 @@ footer{margin-top:5px;padding-top:3px;border-top:1px solid var(--hair);font:400 
 <p><b>FF &lt; 2·Opt:</b> no two bins half empty. <b>XVC:</b> chosen edges disjoint, each forces one optimal vertex. <b>XETSP:</b> |T| &lt; |t*| (drop an edge of t*), |t| ≤ 2|T| by triangle inequality. <b>XKS:</b> Opt ≤ Frac ≤ G + v<sub>k</sub> ≤ 2·max(G, v<sub>max</sub>).</p>
 <p><b>DP:</b> V[i,j] = V[i−1,j] if j &lt; sᵢ, else max(V[i−1,j], V[i−1,j−sᵢ]+vᵢ). Example C = 9 → 12.</p>
 <p><b>PAS:</b> poly in n per ε. <b>FPAS:</b> poly in n and 1/ε. <b>Asymptotic ratio:</b> large Opt only; FF R∞ = 1.7.</p>
+<p><b>Exact search.</b> <b>Backtracking:</b> DFS over choices; partial → advance, clash → next value, all fail → back. 3-COLOR O(n·3ⁿ); queens clash if x[i] = x[j] or |x[i] − x[j]| = |i − j|. <b>Branch and bound:</b> bound per node, prune if bound ≥ U. TSP: reduce rows then columns, bound = total subtracted; include (i, j): drop row i, col j, block the closing edge; exclude: (i, j) = ∞. Example: 63 → tour 1→3→5→4→2→1 = 67.</p>
 
 <h2><span class="n">PART 5</span>Randomization</h2>
 <p><b>Las Vegas:</b> always correct or no answer. <b>Monte Carlo:</b> always answers, rarely wrong. <b>Expected time</b> averages the algorithm's coins for a fixed input (vs average over inputs).</p>
