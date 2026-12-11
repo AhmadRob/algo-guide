@@ -822,16 +822,6 @@ table.dp small{color:var(--mid);font-size:.7em}
 .gsvg .nd{cursor:default}
 [data-widget="cutlab"] .gsvg .nd{cursor:pointer}
 
-/* ---------- glossary page ---------- */
-.gl-nav{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 18px;position:sticky;top:76px;z-index:3;background:var(--bg);padding:8px 0}
-.gl-nav a{font:600 .8rem var(--m);width:30px;height:30px;display:grid;place-items:center;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--hair)}
-.gl-nav a:hover{border-color:var(--red);color:var(--red)}
-.gl-l{font:800 1.6rem var(--f);font-stretch:115%;color:var(--red);margin:26px 0 6px;scroll-margin-top:200px}
-dl.gl{margin:0}
-dl.gl dt{font-weight:700;margin-top:14px;scroll-margin-top:200px}
-dl.gl dt:target{color:var(--red)}
-dl.gl dd{margin:2px 0 0;color:var(--soft);font-size:.96rem;padding-bottom:12px;border-bottom:1px solid var(--hair)}
-.gl-to{font:500 .74rem var(--m);white-space:nowrap;margin-inline-start:6px}
 .pr-t{margin:22px 0 6px;font-size:1.05rem}
 .pr-t a{text-decoration:none}
 .pres{display:grid;gap:10px;margin:10px 0}
@@ -844,6 +834,7 @@ dl.gl dd{margin:2px 0 0;color:var(--soft);font-size:.96rem;padding-bottom:12px;b
 .lab>.widget{padding:20px 26px 22px;margin:0}
 @media(max-width:640px){.lab>.widget{padding:16px 16px 18px}}
 @media(max-width:520px){.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}}
+footer.foot .credit{max-width:76ch;text-wrap:pretty}
 
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}

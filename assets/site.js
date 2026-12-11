@@ -194,14 +194,14 @@ const big=v=>v<1e6?Math.round(v).toLocaleString("en"):v.toExponential(2).replace
 W["growth"]=el=>{
  /* work with log10 of each count so 2ⁿ never overflows */
  const L2=Math.log10(2),F=[["log n",e=>Math.log10(e)],["n",e=>e*L2],["n log n",e=>e*L2+Math.log10(e)],["n²",e=>2*e*L2],["n³",e=>3*e*L2],["2ⁿ",e=>2**e*L2]];
- const ops=l=>l<6?Math.round(10**l).toLocaleString("en"):`${(10**(l%1)).toFixed(2)} × 10^${Math.floor(l)}`;
- const tm=l=>l<15?human(10**l):`≈ 10^${Math.round(l-6-7.5)} years`;
+ const ops=l=>l<6?Math.round(10**l).toLocaleString("en"):`${(10**(l%1)).toFixed(2)} × 10<sup>${Math.floor(l)}</sup>`;
+ const tm=l=>l<15?human(10**l):`≈ 10<sup>${Math.round(l-6-7.5)}</sup> years`;
  el.innerHTML=`<div class="lab-head"><span class="mono">Growth rates · 1 µs per operation</span><span class="mono" data-o="n"></span></div>
-  <div class="lab-pad"><label class="gr-sl"><span class="mono">n = 2^e</span><input type="range" min="1" max="30" value="20" aria-label="Exponent e"></label>
-  <div class="gr-rows"></div><p class="mono" style="margin:10px 0 0">Bars use a log scale up to 10^30 operations.</p>
+  <div class="lab-pad"><label class="gr-sl"><span class="mono">n = 2<sup>e</sup></span><input type="range" min="1" max="30" value="20" aria-label="Exponent e"></label>
+  <div class="gr-rows"></div><p class="mono" style="margin:10px 0 0">Bars use a log scale up to 10<sup>30</sup> operations.</p>
   <div class="tip" style="margin-bottom:0"><p data-o="cmp"></p></div></div>`;
  const rg=$("input",el),rows=$(".gr-rows",el);
- const draw=()=>{const e=+rg.value,n=2**e;$('[data-o="n"]',el).textContent=`n = 2^${e} = ${n.toLocaleString("en")}`;
+ const draw=()=>{const e=+rg.value,n=2**e;$('[data-o="n"]',el).innerHTML=`n = 2<sup>${e}</sup> = ${n.toLocaleString("en")}`;
   rows.innerHTML=F.map(([l,f])=>{const v=f(e),w=Math.max(1.5,Math.min(100,v/30*100));return `<div class="gr-row"><b>${l}</b><div class="gr-bar${v>30?" over":""}"><i style="width:${w}%"></i></div><span class="mono">${ops(v)} ops</span><span class="mono t">${tm(v)}</span></div>`}).join("");
   $('[data-o="cmp"]',el).innerHTML=`Sorting n = ${n.toLocaleString("en")} items: <b>bottom-up merge sort</b> (about n log n comparisons) takes <b>${human(n*e)}</b>, while <b>selection sort</b> (n(n − 1)/2 comparisons) takes <b>${human(n*(n-1)/2)}</b>.`};
  rg.oninput=draw;draw()};
@@ -1002,9 +1002,9 @@ const modSat3={
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
     `|c| = 3: keep it.`,
-    `|c| = 2, c = (l1 ∨ l2): (l1 ∨ l2 ∨ z), (l1 ∨ l2 ∨ ¬z)`,
+    `|c| = 2, c = (l₁ ∨ l₂): (l₁ ∨ l₂ ∨ z), (l₁ ∨ l₂ ∨ ¬z)`,
     `|c| = 1, c = (l): (l ∨ y ∨ z), (l ∨ y ∨ ¬z), (l ∨ ¬y ∨ z), (l ∨ ¬y ∨ ¬z)`,
-    `|c| = n > 3: a chain with n − 3 new variables: (l1 ∨ l2 ∨ z1), (¬z1 ∨ l3 ∨ z2), …, (¬z(n−3) ∨ l(n−1) ∨ ln)`,
+    `|c| = n > 3: a chain with n − 3 new variables: (l₁ ∨ l₂ ∨ z₁), (¬z₁ ∨ l₃ ∨ z₂), …, (¬zₙ₋₃ ∨ lₙ₋₁ ∨ lₙ)`,
     `The original formula is satisfiable ⇔ the new formula is satisfiable.`],
   legend:[],
   gen(inst){
@@ -1126,7 +1126,7 @@ function drawClique(M,o){
   const hot=o.hot||null;
   let s='';
   const HUE=['blue','green','amber','rose'];
-  for(let i=0;i<m;i++)if(i<shown)s+=sText(20+colw*i+colw/2,22,'C'+(i+1),'lab-h h-'+HUE[i%4]);
+  for(let i=0;i<m;i++)if(i<shown)s+=sText(20+colw*i+colw/2,22,'C'+String(i+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),'lab-h h-'+HUE[i%4]);
   if(o.edges)M.E.forEach(([a,b])=>{
     const both=hot&&hot.has(a)&&hot.has(b);
     s+=sLine(pos[a],pos[b],hot?(both?'te hot':'te dim'):'te');
@@ -1143,7 +1143,7 @@ const modClique={
   read:h=>({text:h.querySelector('[data-i=text]').value}),
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
-    `For each literal l in clause Ci, make a vertex (l, i).`,
+    `For each literal l in clause Cᵢ, make a vertex (l, i).`,
     `Join (l, i) and (l′, j) if and only if i ≠ j and l′ ≠ ¬l.`,
     `Set k = m, the number of clauses.`,
     `(⇒) Pick one true literal from each clause: they form a clique of size m.`,
@@ -1327,7 +1327,7 @@ const modVC={
   read:h=>({text:h.querySelector('[data-i=text]').value}),
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
-    `Variable edges: for each variable xi, make vertices xi and ¬xi and join them.`,
+    `Variable edges: for each variable xᵢ, make vertices xᵢ and ¬xᵢ and join them.`,
     `Clause cliques: for each clause c, make |c| vertices, one per literal, and join them all.`,
     `Connections: join each clause vertex to the variable vertex of its literal.`,
     `k = n + Σ(|c| − 1).`,
@@ -1631,8 +1631,8 @@ const modVC3={
     {l:'Three clauses',inst:{text:'(x | y | ~z) & (~x | y | z) & (x | ~y | ~z)'}}],
   inputHtml:modVC.inputHtml,read:modVC.read,write:modVC.write,
   steps:[
-    `Variable edges: for each variable xi, make vertices xi and ¬xi and join them.`,
-    `Clause triangles: for each clause, make 3 vertices cj,l and join all three.`,
+    `Variable edges: for each variable xᵢ, make vertices xᵢ and ¬xᵢ and join them.`,
+    `Clause triangles: for each clause, make 3 vertices cⱼ,ₗ and join all three.`,
     `Connections: join each clause vertex cj,l to the variable vertex l.`,
     `k = n + 2m: 1 per variable edge, 2 per triangle.`,
     `(⇒) Cover each true literal, and in each triangle leave out one true-literal vertex.`,
@@ -1756,7 +1756,7 @@ const modCol3={
   write:(h,i)=>{h.querySelector('[data-i=text]').value=i.text;},
   steps:[
     `Palette triangle T, F, B: three different colors, named after their vertex.`,
-    `Variable gadget: xi – ¬xi, and both joined to B.`,
+    `Variable gadget: xᵢ – ¬xᵢ, and both joined to B.`,
     `OR gadget (a, b → r): p – a, q – b, triangle p – q – r.`,
     `Clause (a ∨ b ∨ c): r1 = OR(a, b), r2 = OR(r1, c); join r2 to F and B.`,
     `(⇒) Color literals by the assignment, then each OR gadget by the rules.`,
