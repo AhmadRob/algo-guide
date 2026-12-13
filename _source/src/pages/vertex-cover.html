@@ -1,0 +1,33 @@
+<!--meta {"ghost": "VC", "lede": "A <b>vertex cover</b> touches every edge. VC is in NP, and SAT ∝ VC builds an edge per variable and a clique per clause, with k = n + Σ(|c| − 1). For 3SAT this is k = n + 2m.", "meta": ["Notes: VC is NP-complete"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>SAT ∝ VC and 3SAT ∝ VC are among the reductions the exams build on.</span></li><li><span>Vertex cover comes back in Part 4 as the first approximation algorithm.</span></li></ul>
+</sec>
+<sec id="vc-np-complete" t="Vertex cover is NP-complete">
+<p><b>VC:</b> given an undirected graph G = (V, E) and k, is there a set C ⊆ V of size k such that every edge (x, y) has x ∈ C or y ∈ C?</p>
+<p><b>VC ∈ NP.</b> The witness is the set C. Check that every edge has an end in C, in O(n²).</p>
+<p><b>VC is NP-hard (SAT ∝ VC).</b> Given f with n variables and m clauses, build G:</p>
+<ol><li>For each variable x<sub>i</sub>, add two vertices x<sub>i</sub> and ¬x<sub>i</sub> joined by an edge.</li><li>For each clause c, add a clique on |c| new vertices, one per literal.</li><li>Join each clause vertex to the variable vertex with the same literal.</li></ol>
+<div class="rule"><div class="eq"><span><var class="r">k</var> = <var>n</var> + Σ(|<var>c</var>| − 1)</span></div><div class="terms"><div><var>n</var>variables</div><div><var>|c|</var>size of clause c</div><div><var>3SAT</var>k = n + 2m</div></div></div>
+<p>The construction is polynomial (the professor wrote O(n)). For f = (x ∨ ¬y ∨ ¬z) ∧ (¬x ∨ y): n = 3 and k = 3 + (2 + 1) = 6. For 3SAT every clause gadget is a triangle, so k = n + 2m.</p>
+<p><b>Correctness.</b> A cover needs at least one end of every variable edge (n vertices) and at least |c| − 1 vertices of every clause clique. So a cover of size exactly k takes one end of each variable edge and all but one vertex of each clique.</p>
+<ul><li><b>(⇒)</b> If f is satisfiable, take the true literal of each variable, and in each clique leave out one vertex whose literal is true. Every edge is covered, because the left-out vertex's connecting edge ends at a true variable vertex, which is in the cover.</li><li><b>(⇐)</b> Given a cover of size k, call a literal true when its variable vertex is in the cover. In each clique, the left-out vertex has a connecting edge that must be covered from the other end, so its literal is true and the clause is satisfied.</li></ul>
+<p>So f is satisfiable iff G has a vertex cover of size k. Since VC ∈ NP, VC is NP-complete.</p>
+<figure><div data-widget="fig" data-fig="vcFig"></div><figcaption>Under x = F, y = T, z = F the true literals are ¬x, y and ¬z. In each clause the left-out vertex is a true literal.</figcaption></figure>
+<redcard id="red-vc"/>
+</sec>
+<sec id="3sat-to-vc" t="3SAT ∝ VC (homework)">
+<redcard id="red-vc3"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Wrong k in SAT ∝ VC.</b> It is n + Σ(|c| − 1), not n + m.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">SAT ∝ VC</span><p>A 3CNF formula has 4 variables and 5 clauses. How many vertices does G have, and what is k?</p>
+<details><summary>Answer</summary><div class="ans"><p>2n + 3m vertices; k = n + 2m.</p><p class="final">23 vertices, k = 14</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "In SAT ∝ VC, k equals…", "o": ["n + m", "n + Σ(|c| − 1)", "2n"], "a": 1, "w": "One end of each variable edge, plus |c| − 1 vertices of each clause clique."}, {"q": "For 3SAT with n variables and m clauses, k =", "o": ["n + 2m", "n + 3m", "2n + m"], "a": 0, "w": "Each clause gadget is a triangle, and a cover needs 2 of its 3 vertices."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: VC is NP-complete.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site).</li></ul>
+</sec>

@@ -1,0 +1,37 @@
+<!--meta {"ghost": "x?", "lede": "<b>Linear search</b> checks the elements of an array one by one, from left to right, until it finds x. It works on any array, sorted or not, and makes up to n comparisons.", "meta": ["Algorithm 1.1"], "diff": 1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Linear search is the simplest place to count the best, average and worst case of an algorithm.</span></li><li><span>It is the baseline that binary search beats: Θ(n) against Θ(log n).</span></li></ul>
+</sec>
+<sec id="linear-search" t="How it works">
+<pseudo k="linear"/>
+<p><g k="g-linear-search">Linear search</g> checks the elements one by one from left to right until it finds x. If x = A[j], it returns j; if all elements are checked without finding x, it returns 0. The array does not need to be sorted.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(1)</td><td>x is the first element.</td></tr>
+<tr><td>Average</td><td>Θ(n)</td><td>x is equally likely at any position: about (n + 1)/2 checks.</td></tr>
+<tr><td>Worst</td><td>Θ(n)</td><td>x is last or not present: all n elements are checked.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>A constant amount of extra memory.</td></tr>
+</tbody></table></div>
+<h4>Exercise: comparisons by case</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Comparisons</th></tr></thead><tbody>
+<tr><td>x appears in the first element</td><td>1</td></tr><tr><td>x first appears in the middle</td><td>≈ n/2</td></tr><tr><td>x appears only in the last element</td><td>n</td></tr><tr><td>x doesn't appear in A</td><td>n</td></tr>
+</tbody></table></div>
+<div class="tip"><p><b>Why Θ?</b> Θ is the tight bound: the running time grows at exactly this rate, not merely at most (O) or at least (Ω).</p></div>
+</sec>
+<sec id="try-linear" t="Try linear search" noprint>
+<div class="lab" data-widget="sortviz" data-algo="linear"></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Expecting a sorted array to help.</b> Linear search does not use the order, so its worst case is still n comparisons.</p></div><div><p><b>Forgetting the absent case.</b> When x is not in A, every element is checked: n comparisons, the same as the worst case.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">average</span><p>Linear search on n = 7 distinct elements, x always present and equally likely anywhere. Average comparisons?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">(7 + 1)/2 = 4</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">count</span><p>A = [4, 9, 2, 7, 5]. How many comparisons does linear search make for x = 7? For x = 6?</p>
+<details><summary>Answer</summary><div class="ans"><p>7 is at position 4, so it checks A[1] to A[4]. 6 is not in A, so it checks all 5 elements.</p><p class="final">4 and 5</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "Worst case of linear search when x is absent:", "o": ["n/2", "n", "log n"], "a": 1, "w": "Every element is checked."}, {"q": "Linear search needs the array to be…", "o": ["sorted", "in any order", "free of duplicates"], "a": 1, "w": "It checks every element in turn, so the order does not matter."}, {"q": "Average comparisons when x is present and equally likely at any position:", "o": ["(n + 1)/2", "n", "log n"], "a": 0, "w": "Position j costs j comparisons, and the average of 1, 2, …, n is (n + 1)/2."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithm 1.1.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

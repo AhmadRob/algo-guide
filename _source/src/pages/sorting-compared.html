@@ -1,15 +1,15 @@
 <!--meta {"ghost":"vs","lede":"The simple sorts are quadratic. Merge sort, quicksort and heap sort reach <b>n log n</b>, the best possible for comparison-based sorting, and each pays for it differently. Radix sort sidesteps the bound by not comparing at all.","meta":["Notes: comparison of sorting algorithms"],"diff":1}-->
 <sec id="the-table" t="Every sort on one table">
 <div class="tbl-wrap"><table class="sum-tbl"><thead><tr><th>Sort</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra space</th><th>Note</th></tr></thead><tbody>
-<tr><td><a href="simple-sorts.html#selection-sort">Selection</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>always n(n − 1)/2 comparisons</td></tr>
-<tr><td><a href="simple-sorts.html#insertion-sort">Insertion</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>adapts to sorted input</td></tr>
-<tr><td><a href="simple-sorts.html#bubble-sort">Bubble</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>stops early with the sorted flag</td></tr>
-<tr><td><a href="merge-sort.html#bottom-up">Merge (bottom-up)</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>optimal; pays in space</td></tr>
+<tr><td><a href="selection-sort.html#selection-sort">Selection</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>always n(n − 1)/2 comparisons</td></tr>
+<tr><td><a href="insertion-sort.html#insertion-sort">Insertion</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>adapts to sorted input</td></tr>
+<tr><td><a href="bubble-sort.html#bubble-sort">Bubble</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>stops early with the sorted flag</td></tr>
+<tr><td><a href="bottom-up-merge-sort.html#bottom-up">Merge (bottom-up)</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>optimal; pays in space</td></tr>
 <tr><td><a href="quicksort.html">Quick</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>in place, O(n) stack</td><td>fastest in practice; pays in its worst case</td></tr>
 <tr><td>Heap</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(1)</td><td>covered later in the course</td></tr>
 <tr><td><a href="radix-sort.html">Radix</a></td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(n)</td><td>not comparison-based</td></tr>
 </tbody></table></div>
-<p>Searching, for completeness: <a href="searching.html#linear-search">linear search</a> is Θ(1) / Θ(n) / Θ(n) with Θ(1) space and works on any order; <a href="searching.html#binary-search">binary search</a> is Θ(1) / Θ(log n) / Θ(log n) with Θ(1) space and needs sorted input.</p>
+<p>Searching, for completeness: <a href="linear-search.html#linear-search">linear search</a> is Θ(1) / Θ(n) / Θ(n) with Θ(1) space and works on any order; <a href="binary-search.html#binary-search">binary search</a> is Θ(1) / Θ(log n) / Θ(log n) with Θ(1) space and needs sorted input.</p>
 </sec>
 <sec id="big-picture" t="The big picture">
 <p>Any <g k="g-comparison-sort">comparison-based sort</g> needs Ω(n log n) comparisons in the worst case. Merge sort, quicksort and heap sort reach n log n, and each pays differently:</p>

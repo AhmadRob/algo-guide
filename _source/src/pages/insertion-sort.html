@@ -1,0 +1,31 @@
+<!--meta {"ghost": "←x", "lede": "<b>Insertion sort</b> builds the sorted array one element at a time, shifting larger elements right until the new element fits. It adapts to the input: Θ(n) on sorted input and Θ(n²) in the worst case.", "meta": ["Algorithm 1.5"], "diff": 1}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Insertion sort is the standard example of best, average and worst cases that differ.</span></li><li><span>It is a baseline that merge sort and quicksort beat, and on input that is almost sorted it runs in close to linear time.</span></li></ul>
+</sec>
+<sec id="insertion-sort" t="How it works">
+<pseudo k="insertion"/>
+<p><g k="g-insertion-sort">Insertion sort</g> builds the sorted array one element at a time. Starting from A[2], it compares the current element x with the elements before it, shifting larger elements one position right until x's place is found. The number of comparisons depends on the order of the input.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Bound</th><th>Why</th></tr></thead><tbody>
+<tr><td>Best</td><td>Θ(n)</td><td>Sorted input: each element needs 1 comparison → n − 1.</td></tr>
+<tr><td>Average</td><td>Θ(n²)</td><td>Elements typically move through part of the sorted subarray: about n²/4.</td></tr>
+<tr><td>Worst</td><td>Θ(n²)</td><td>Decreasing input: each element is compared with all before it → n(n − 1)/2.</td></tr>
+<tr><td>Space</td><td>Θ(1)</td><td>In place.</td></tr>
+</tbody></table></div>
+<p><b>Key note:</b> comparisons are between n − 1 and n(n − 1)/2. Element assignments = comparisons + n − 1.</p>
+</sec>
+<sec id="try-insertion" t="Try insertion sort" noprint>
+<div class="lab" data-widget="sortviz" data-algo="insertion"></div><p class="mono">Compare "Sorted (best)" with "Reversed (worst)" and watch the comparison counter.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling insertion sort Θ(n²) in every case.</b> On sorted input it makes only n − 1 comparisons, so the best case is Θ(n). No single Θ covers every input.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">insertion</span><p>How many comparisons does insertion sort make on [1, 2, 3, 4, 5]? On [5, 4, 3, 2, 1]?</p>
+<details><summary>Answer</summary><div class="ans"><p>Sorted: one per element from A[2] on, n − 1. Reversed: n(n − 1)/2.</p><p class="final">4 and 10</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "Insertion sort on already sorted input makes…", "o": ["n − 1 comparisons", "n(n − 1)/2 comparisons", "0 comparisons"], "a": 0, "w": "One comparison per element from A[2]."}, {"q": "The worst-case input for insertion sort is…", "o": ["sorted", "reversed (decreasing)", "all elements equal"], "a": 1, "w": "Every new element moves past all the earlier ones: n(n − 1)/2 comparisons."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Algorithm 1.5.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 1.</li></ul>
+</sec>

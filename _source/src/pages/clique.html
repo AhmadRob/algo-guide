@@ -1,0 +1,26 @@
+<!--meta {"ghost": "K", "lede": "A <b>clique</b> is a set of vertices that are all joined to each other. Clique is in NP, and SAT ∝ Clique shows it is NP-hard: one vertex per literal, edges between compatible literals, and k = m.", "meta": ["Notes: Clique"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>SAT ∝ Clique shows how a formula becomes a graph, the pattern behind the other graph reductions.</span></li><li><span>Clique leads straight to independent set and vertex cover.</span></li></ul>
+</sec>
+<sec id="clique" t="Clique is NP-complete">
+<p><b>Clique:</b> given a graph G and k, does G have k vertices that are all joined to each other?</p>
+<p><b>Clique ∈ NP.</b> The witness is a set of k vertices. Check that every pair is joined by an edge, in O(n²).</p>
+<p><b>Clique is NP-hard (SAT ∝ Clique).</b> Given f = C₁ ∧ … ∧ C<sub>m</sub>, build G with <b>one vertex per literal occurrence</b>. Join two vertices if and only if they are in <b>different clauses</b> and are <b>not complements</b> (not x and x̄). Set <b>k = m</b>. Comparing every pair of vertices takes O(n²).</p>
+<p><b>Correctness.</b> If f is satisfiable, pick one true literal from each clause. They are in different clauses and can't be complements (both are true), so they are pairwise joined: a clique of size m. Conversely, a clique of size m has exactly one vertex per clause (vertices in the same clause are never joined) and no complementary pair, so setting its literals true is a consistent assignment that satisfies every clause.</p>
+<p><b>Example.</b> f = (x ∨ ¬y ∨ z) ∧ (¬x ∨ y) ∧ (¬x ∨ ¬y ∨ z), so m = 3 and k = 3. The assignment x = 0, y = 1, z = 1 makes z true in C₁, y true in C₂ and z true in C₃; these three vertices form the clique.</p>
+<figure><div data-widget="fig" data-fig="cliqueFig"></div><figcaption>The notes' example: z in C₁, y in C₂ and z in C₃ form a clique of size 3.</figcaption></figure>
+<redcard id="red-clique"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Joining vertices in the same clause</b> in SAT ∝ Clique. Same-clause vertices are never joined; that forces one vertex per clause.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">SAT ∝ Clique</span><p>For f = (x ∨ y) ∧ (¬x ∨ y), list the vertices and edges of G and give k.</p>
+<details><summary>Answer</summary><div class="ans"><p>Vertices x₁, y₁, ¬x₂, y₂. Edges across clauses unless complementary: x₁–y₂, y₁–¬x₂, y₁–y₂ (x₁–¬x₂ is missing).</p><p class="final">k = 2; {y₁, y₂} is a clique, so f is satisfiable (y = true)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "In SAT ∝ Clique, k equals…", "o": ["the number of variables", "the number of clauses m", "the number of literals"], "a": 1, "w": "One vertex per clause in the clique."}, {"q": "In SAT ∝ Clique, two vertices are joined when they…", "o": ["are in the same clause", "are in different clauses and are not complements", "are complements"], "a": 1, "w": "Same-clause vertices are never joined, and x is never joined to ¬x."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: Clique.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site).</li></ul>
+</sec>

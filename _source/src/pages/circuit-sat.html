@@ -1,0 +1,31 @@
+<!--meta {"ghost": "∧∨", "lede": "<b>Circuit-SAT</b> is the first NP-complete problem: every problem in NP reduces to it. Translating a circuit wire by wire into a formula shows that <b>SAT</b> is NP-complete too.", "meta": ["Notes: NP-hard, Circuit-SAT, SAT"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Every chain of NP-completeness proofs in the course starts here.</span></li><li><span>SAT is the problem most later reductions start from: Clique, VC and 3SAT.</span></li></ul>
+</sec>
+<sec id="np-hard" t="NP-hard and NP-intermediate">
+<p>A problem A is <g k="g-np-hard">NP-hard</g> if every problem π in NP reduces to it (π ∝ A). A is <g k="g-np-complete">NP-complete</g> if A ∈ NP and A is NP-hard, as with SAT. NP-hard problems <b>don't have to be in NP</b>: generalized chess is NP-hard but not in NP.</p>
+<p><g k="g-npi">NPI</g> (NP-intermediate) problems are in NP but neither in P nor NP-complete. They can exist only if P ≠ NP; factoring and graph isomorphism are the usual suspected examples.</p>
+</sec>
+<sec id="circuit-sat" t="Circuit-SAT">
+<p><g k="g-circuit-sat">Circuit-SAT</g> asks whether a Boolean circuit has an input that makes its output true. It is the <b>first NP-complete problem</b>, and every other proof starts from it.</p>
+<p><b>Why everything reduces to it:</b> for every π in NP, an instance I can be hard-coded into a circuit C (the checking algorithm becomes a circuit) so that C outputs true exactly when I is a Yes instance. So π ∝ Circuit-SAT for all π ∈ NP.</p>
+</sec>
+<sec id="circuit-to-sat" t="Circuit-SAT ∝ SAT">
+<p>Give every wire of the circuit its own variable, write each gate as a small formula saying "output = gate(inputs)", and AND them all together with the output variable. For example, a gate w = x ∧ ¬y becomes</p>
+<div class="rule"><div class="eq"><span style="font-size:.85em">(¬<var>w</var> ∨ <var>x</var>) ∧ (¬<var>w</var> ∨ ¬<var>y</var>) ∧ (<var>w</var> ∨ ¬<var>x</var> ∨ <var>y</var>)</span></div></div>
+<p>The formula is satisfiable exactly when the circuit is. Since every problem in NP reduces to Circuit-SAT, which reduces to SAT, and SAT ∈ NP, <b>SAT is NP-complete</b>.</p>
+<redcard id="red-circuit"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Thinking NP-hard implies in NP.</b> Generalized chess is NP-hard and not in NP.</p></div><div><p><b>Reducing in the wrong direction.</b> To show SAT is NP-hard, reduce the known problem to SAT: Circuit-SAT ∝ SAT, not SAT ∝ Circuit-SAT.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">gate</span><p>Write the CNF clauses for an OR gate w = a ∨ b.</p>
+<details><summary>Answer</summary><div class="ans"><p>w must be true if a or b is, and false if both are false.</p><p class="final">(¬a ∨ w) ∧ (¬b ∨ w) ∧ (¬w ∨ a ∨ b)</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "The first NP-complete problem is…", "o": ["SAT", "Circuit-SAT", "3SAT"], "a": 1, "w": "Every NP checker can be hard-coded as a circuit."}, {"q": "NPI problems can exist only if…", "o": ["P = NP", "P ≠ NP", "NP = Co-NP"], "a": 1, "w": "If P = NP, every NP problem would be in P."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: NP-hard, NP-complete, Circuit-SAT and SAT.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): reduction 1.</li></ul>
+</sec>

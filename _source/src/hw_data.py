@@ -48,21 +48,21 @@ def add(hw, q, slug, t, qq, a, final, fig=None):
     I.append({"hw": hw, "q": q, "slug": slug, "t": t, "q_html": qq, "a": a, "final": final, **({"fig": fig} if fig else {})})
 
 # ---------------- HW 1 · Alsuwaiyel ch. 1 ----------------
-add(1, "1", "searching", "Binary search comparisons",
+add(1, "1", "binary-search", "Binary search comparisons",
     "Let A[1..60] = 11, 12, …, 70. How many comparisons does BINARYSEARCH make when searching for (a) x = 33 and (b) x = 7?",
     "<p>(a) mid = 30 (A = 40 &gt; 33), mid = 15 (25 &lt; 33), mid = 22 (32 &lt; 33), mid = 26 (36 &gt; 33), mid = 24 (34 &gt; 33), mid = 23 (33: found). Six comparisons.</p>"
     "<p>(b) mid = 30, 15, 7, 3, 1 give 40, 25, 17, 13, 11, all larger than 7. Then low &gt; high and the search stops. Five comparisons.</p>",
     "(a) 6 comparisons; (b) 5 comparisons, not found")
-add(1, "2", "simple-sorts", "Insertion sort comparisons",
+add(1, "2", "insertion-sort", "Insertion sort comparisons",
     "How many element comparisons does INSERTIONSORT perform on 4, 3, 12, 5, 6, 7, 2, 9?",
     "<p>Count the comparisons made while inserting each A[i]: 3 → 1, 12 → 1, 5 → 2, 6 → 2, 7 → 2, 2 → 6 (it moves to the front), 9 → 2.</p>",
     "1 + 1 + 2 + 2 + 2 + 6 + 2 = 16 comparisons")
-add(1, "3", "merge-sort", "Bottom-up merge sort trace",
+add(1, "3", "bottom-up-merge-sort", "Bottom-up merge sort trace",
     "Illustrate BOTTOMUPSORT on A[1..11] = 2, 17, 19, 5, 13, 11, 4, 8, 15, 12, 7 and count the element comparisons.",
     "<p>Pass 1 (size 2): 2 17 | 5 19 | 11 13 | 4 8 | 12 15 | 7, with 5 comparisons.</p><p>Pass 2 (size 4): 2 5 17 19 | 4 8 11 13 | 7 12 15, with 3 + 3 = 6.</p>"
     "<p>Pass 3 (size 8): 2 4 5 8 11 13 17 19 | 7 12 15, with 6. Pass 4: 2 4 5 7 8 11 12 13 15 17 19, with 9.</p>",
     "Sorted after 4 passes; 5 + 6 + 6 + 9 = 26 comparisons")
-add(1, "4", "merge-sort", "Best and worst input for BOTTOMUPSORT",
+add(1, "4", "bottom-up-merge-sort", "Best and worst input for BOTTOMUPSORT",
     "Give an array A[1..8] on which BOTTOMUPSORT performs (a) the minimum and (b) the maximum number of element comparisons.",
     "<p>(a) A sorted array, such as 1, 2, …, 8. Every merge of two runs of size k stops after k comparisons, so each pass costs n/2 = 4. Three passes give 12 = (n log n)/2.</p>"
     "<p>(b) Make every merge interleave fully, so a merge of size 2k costs 2k − 1. Work backwards from 1 3 5 7 | 2 4 6 8 to get 1 5 3 7 2 6 4 8. The passes cost 4 + 6 + 7 = 17 = n log n − n + 1.</p>",
@@ -75,7 +75,7 @@ add(1, "6", "asymptotic-notation", "Θ of a sum",
     "Express in Θ-notation: (a) 18n³ + log n⁸, (b) (n³ + n)/(n + 5), (c) log² n + √n + log log n, (d) n!/2<sup>n</sup> + n<sup>n</sup>.",
     "<p>Keep the fastest-growing term. (a) log n⁸ = 8 log n ≺ n³. (b) The quotient behaves like n³/n. (c) Every power of log grows slower than √n. (d) n!/2<sup>n</sup> ≤ n<sup>n</sup>.</p>",
     "(a) Θ(n³); (b) Θ(n²); (c) Θ(√n); (d) Θ(n<sup>n</sup>)")
-add(1, "7", "simple-sorts", "BUBBLESORT: assignments and bounds",
+add(1, "7", "bubble-sort", "BUBBLESORT: assignments and bounds",
     "For Algorithm BUBBLESORT below, (d) what is the maximum number of element assignments, and when is it reached? (e) Give its running time in O and Ω." + BUBBLE,
     "<p>(d) Each interchange costs 3 assignments. In the worst case every comparison swaps: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 swaps. This happens when the input is in strictly decreasing order.</p>"
     "<p>(e) On a sorted array the first pass makes no swap, sorted stays true and the loop stops: Ω(n). The worst case is O(n²).</p>",
@@ -98,7 +98,7 @@ add(1, "10", "asymptotic-notation", "Growth of ⌊log n⌋!",
 add(1, "11", "asymptotic-notation", "Order by growth rate",
     "Order by ≺: n<sup>1/100</sup>, √n, log n<sup>100</sup>, n log n, 5, log log n, log² n, (√n)<sup>n</sup>, (1/2)<sup>n</sup>, 2<sup>n²</sup>, n!.",
     "<p>log n<sup>100</sup> = 100 log n is Θ(log n). Any power of log grows slower than any n<sup>ε</sup>. (√n)<sup>n</sup> = n<sup>n/2</sup> ≺ n! ≈ (n/e)<sup>n</sup> ≺ 2<sup>n²</sup>.</p>",
-    "(1/2)ⁿ ≺ 5 ≺ log log n ≺ log n¹⁰⁰ ≺ log² n ≺ n^(1/100) ≺ √n ≺ n log n ≺ (√n)ⁿ ≺ n! ≺ 2^(n²)")
+    "(1/2)ⁿ ≺ 5 ≺ log log n ≺ log n¹⁰⁰ ≺ log² n ≺ n<sup>1/100</sup> ≺ √n ≺ n log n ≺ (√n)ⁿ ≺ n! ≺ 2<sup>n²</sup>")
 add(1, "12", "estimating-running-time", "Counting COUNT6",
     "For Algorithm COUNT6 below: (a) how many times is step 5 (count ← count + 1) executed? (b) Is O or Θ more appropriate? (c) What is the time complexity?" + COUNT6,
     "<p>(a) For each i the j-loop runs 6 times and the k-loop i² times. With L = ⌊log n⌋, the count is Σ<sub>i=1</sub><sup>L</sup> 6i² = 6 · L(L + 1)(2L + 1)/6 = L(L + 1)(2L + 1).</p>"
@@ -129,7 +129,7 @@ add(2, "4", "reductions", "Directed HC is NP-complete (Alsuwaiyel 9.8)",
     "<p><b>In NP:</b> check that a vertex sequence lists every vertex once and that each consecutive pair, and the last back to the first, is a directed edge.</p>"
     "<p><b>NP-hard:</b> replace every undirected edge {a, b} by the two arcs (a, b) and (b, a). This takes O(|E|). A Hamiltonian cycle in G uses edges that exist in both directions, so it is one in G′. A directed Hamiltonian cycle in G′ uses arcs whose undirected versions are edges of G, so it is one in G.</p>",
     "HC ∝ Directed HC by doubling each edge, plus a polynomial check")
-add(2, "5", "clique-vc-is", "SAT ∝ VERTEX COVER on a formula (Alsuwaiyel 9.13)",
+add(2, "5", "vertex-cover", "SAT ∝ VERTEX COVER on a formula (Alsuwaiyel 9.13)",
     "For f = (x₁ ∨ x₂ ∨ ¬x₃) ∧ (¬x₁ ∨ x₃) ∧ (¬x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂): (a) build the VERTEX COVER instance; (b) find a cover of size k and turn it into a satisfying assignment.",
     "<p>(a) Variable gadgets: edges x₁–¬x₁, x₂–¬x₂, x₃–¬x₃. Clause gadgets: a triangle on the 3 literals of clause 1, and a single edge for each 2-literal clause. Join each clause vertex to the variable vertex with the <b>same</b> literal.</p>"
     "<p>Then k = n + Σ(|c<sub>j</sub>| − 1) = 3 + (2 + 1 + 1 + 1) = 8.</p>"
@@ -144,7 +144,7 @@ add(2, "7", "reductions", "P = NP iff an NP-complete problem is in P (Alsuwaiyel
     "<p>(⇒) An NP-complete problem is in NP = P.</p>"
     "<p>(⇐) Let R be NP-complete with R ∈ P, and let L ∈ NP. Then L ∝ R, so solve L by reducing to R and running R's polynomial algorithm. A polynomial reduction followed by a polynomial algorithm is polynomial, so L ∈ P and NP ⊆ P. Since P ⊆ NP, P = NP.</p>",
     "Both directions hold, using the reduction L ∝ R for every L in NP")
-add(2, "8", "clique-vc-is", "3SAT ∝ VERTEX COVER (Alsuwaiyel 9.26)",
+add(2, "8", "vertex-cover", "3SAT ∝ VERTEX COVER (Alsuwaiyel 9.26)",
     "Give a polynomial reduction from 3-SAT to VERTEX COVER.",
     "<p>For n variables and m clauses: for each variable add an edge x<sub>i</sub>–¬x<sub>i</sub>. For each clause add a triangle on its 3 literals. Join each triangle vertex to the variable vertex with the <b>same</b> literal. Set k = n + 2m.</p>"
     "<p>Any cover needs one vertex per variable edge and two per triangle, so it has at least n + 2m vertices. A satisfying assignment gives a cover: take the true literal of each variable, and in each triangle leave out one true literal. That vertex's third edge is covered from the variable side. The converse reads the assignment from the variable gadgets. The graph has 2n + 3m vertices and is built in polynomial time.</p>",
@@ -172,12 +172,12 @@ add(3, "4", "p-and-np", "Longest path: decision vs optimization",
     "<p>(a) Yes: 2 → 1 → 3 → 4 → 6 → 5 has length 1 + 2 + 9 + 3 + 4 = 19.</p>"
     "<p>(b) Given a weighted graph G and vertices s, t, find a simple s–t path of maximum total weight. (c) Checking all simple 2–5 paths gives 2 → 4 → 3 → 5 = 11 + 9 + 13 = 33.</p>",
     "(a) Yes (19 ≥ 18); (c) longest path 2 → 4 → 3 → 5 = 33", LP_G)
-add(3, "5", "clique-vc-is", "SAT ∝ CLIQUE on a formula",
+add(3, "5", "clique", "SAT ∝ CLIQUE on a formula",
     "For f = (x₁ ∨ x₂ ∨ ¬x₃) ∧ (¬x₁ ∨ x₃) ∧ (¬x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂): (a) build the CLIQUE instance; (b) find a clique of size 4 and read off a satisfying assignment.",
     "<p>(a) One vertex per literal occurrence: 3 + 2 + 2 + 2 = 9 vertices. Join two vertices when they are in different clauses and are not complementary. Set k = m = 4.</p>"
     "<p>(b) {x₁ in C₁, x₃ in C₂, x₃ in C₃, ¬x₂ in C₄} is a clique: one vertex per clause, and no pair is x / ¬x. Making those literals true gives x₁ = T, x₂ = F, x₃ = T, and every clause is true.</p>",
     "Clique {x₁, x₃, x₃, ¬x₂} → x₁ = T, x₂ = F, x₃ = T")
-add(3, "6", "clique-vc-is", "Independent set and clique in the complement",
+add(3, "6", "independent-set", "Independent set and clique in the complement",
     "G and G′ below have the same vertices, and G′ is the complement of G. (a) Find an independent set of size 3 in G. (b) Find a clique of size 3 in G′. (c) Prove CLIQUE is NP-complete from INDEPENDENT SET.",
     "<p>(a) {a, c, d}: no two are adjacent in G. (b) The same set is a clique in G′.</p>"
     "<p>(c) CLIQUE ∈ NP: check all pairs of the k vertices. For hardness, map (G, k) to (G′, k), with G′ the complement of G, built in O(n²). S is independent in G exactly when S is a clique in G′. So IS ∝ CLIQUE, and CLIQUE is NP-complete.</p>",
@@ -263,7 +263,7 @@ add(5, "1a–d", "network-flow", "Capacity, conservation, max-flow min-cut",
     "<p>(c) For a flow f these are equivalent: f is maximum; the residual graph has no augmenting path; |f| = c(S, T) for some cut. Every flow is at most every cut, so max flow = min cut.</p>"
     "<p>(d) Add a super source with ∞ arcs to every source, and a super sink with ∞ arcs from every sink. Then solve one s–t problem.</p>",
     "Max flow = min cut; super source and super sink for many terminals")
-add(5, "1e", "mpla", "Blocking in the level graph, not in the residual graph",
+add(5, "1e", "dinic-mpm", "Blocking in the level graph, not in the residual graph",
     "Show by example that a blocking flow in the level graph need not be blocking in the residual graph.",
     "<p>V = {s, a, b, t} with c(s, a) = c(s, b) = c(b, a) = 1 and c(a, t) = 2. BFS levels: s 0, a 1, b 1, t 2, so the level graph drops (b, a). Pushing 1 on s → a → t saturates (s, a): this is blocking in the level graph. The residual graph still has s → b → a → t with room 1.</p>",
     "Push 1 on s–a–t; s–b–a–t still augments in R")
@@ -280,7 +280,7 @@ add(5, "4", "mca", "Maximum capacity augmentation on the same network",
     "Run MCA on the network of the previous exercise, giving the bottleneck of each augmenting path.",
     "<p>Always augment along the path with the largest bottleneck: s c d t (6), s b c e t (5), s a d e t (4), s c b e t (3, using c → b backward). The total is 18, the same value as before but a different flow.</p>",
     "6 + 5 + 4 + 3 = 18")
-add(5, "5", "mpla", "MPLA, Dinic or MPM?",
+add(5, "5", "dinic-mpm", "MPLA, Dinic or MPM?",
     "With MPLA O(nm²), Dinic O(mn²) and MPM O(n³), which is best when (a) m &gt; n<sup>1.5</sup>, (b) m = log² n, (c) m = √n?",
     "<p>(a) MPLA &gt; n⁴ and Dinic &gt; n<sup>3.5</sup>, while MPM is n³. (b) MPLA O(n log⁴ n), Dinic O(n² log² n), MPM O(n³). (c) MPLA O(n²), Dinic O(n<sup>2.5</sup>), MPM O(n³). In general MPLA beats Dinic when m &lt; n, and MPM beats Dinic when m &gt; n.</p>",
     "(a) MPM; (b) MPLA; (c) MPLA")

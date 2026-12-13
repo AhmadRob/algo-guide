@@ -12,13 +12,13 @@
 </section>
 <section class="blk" id="sorting"><div class="sh"><span class="mono">Part 2</span><h2>Searching and sorting</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Exact counts</th></tr></thead><tbody>
-<tr><td><a href="searching.html#linear-search">Linear search</a></td><td>Θ(1)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(1)</td><td>average (n + 1)/2</td></tr>
-<tr><td><a href="searching.html#binary-search">Binary search</a></td><td>Θ(1)</td><td>Θ(log n)</td><td>Θ(log n)</td><td>Θ(1)</td><td>≤ ⌊log n⌋ + 1</td></tr>
-<tr><td><a href="merge-sort.html#merge">Merge</a></td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>min(n₁, n₂) … n − 1 comparisons; 2n assignments</td></tr>
-<tr><td><a href="merge-sort.html#bottom-up">Bottom-up merge sort</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>(n log n)/2 … n log n − n + 1</td></tr>
-<tr><td><a href="simple-sorts.html#selection-sort">Selection sort</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n(n − 1)/2 always</td></tr>
-<tr><td><a href="simple-sorts.html#insertion-sort">Insertion sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n − 1 … n(n − 1)/2</td></tr>
-<tr><td><a href="simple-sorts.html#bubble-sort">Bubble sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td></td></tr>
+<tr><td><a href="linear-search.html#linear-search">Linear search</a></td><td>Θ(1)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(1)</td><td>average (n + 1)/2</td></tr>
+<tr><td><a href="binary-search.html#binary-search">Binary search</a></td><td>Θ(1)</td><td>Θ(log n)</td><td>Θ(log n)</td><td>Θ(1)</td><td>≤ ⌊log n⌋ + 1</td></tr>
+<tr><td><a href="merge.html#merge">Merge</a></td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>Θ(n)</td><td>min(n₁, n₂) … n − 1 comparisons; 2n assignments</td></tr>
+<tr><td><a href="bottom-up-merge-sort.html#bottom-up">Bottom-up merge sort</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n)</td><td>(n log n)/2 … n log n − n + 1</td></tr>
+<tr><td><a href="selection-sort.html#selection-sort">Selection sort</a></td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n(n − 1)/2 always</td></tr>
+<tr><td><a href="insertion-sort.html#insertion-sort">Insertion sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td>n − 1 … n(n − 1)/2</td></tr>
+<tr><td><a href="bubble-sort.html#bubble-sort">Bubble sort</a></td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(1)</td><td></td></tr>
 <tr><td><a href="radix-sort.html">Radix sort</a></td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(kn)</td><td>Θ(n)</td><td>not comparison-based</td></tr>
 <tr><td><a href="quicksort.html">Quicksort</a></td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n²)</td><td>O(n) stack</td><td>split: n − 1; average ≈ 2n ln n</td></tr>
 <tr><td>Heap sort</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>Θ(1)</td><td>covered later</td></tr>
@@ -28,8 +28,8 @@
 <div class="tbl-wrap"><table><thead><tr><th>Problem</th><th>Class</th><th>Proved by</th></tr></thead><tbody>
 <tr><td>2-Coloring, sorted?</td><td>P</td><td>no odd cycle; one pass</td></tr>
 <tr><td>Circuit-SAT</td><td>NP-complete</td><td>first NP-complete problem</td></tr>
-<tr><td><a href="sat-3sat.html">SAT, 3SAT</a></td><td>NP-complete</td><td>Circuit-SAT ∝ SAT ∝ 3SAT</td></tr>
-<tr><td><a href="clique-vc-is.html">Clique, VC, IS</a></td><td>NP-complete</td><td>SAT ∝ Clique, SAT ∝ VC, VC ↔ IS, Clique ∝ IS</td></tr>
+<tr><td><a href="circuit-sat.html">SAT</a>, <a href="sat-to-3sat.html">3SAT</a></td><td>NP-complete</td><td>Circuit-SAT ∝ SAT ∝ 3SAT</td></tr>
+<tr><td><a href="clique.html">Clique</a>, <a href="vertex-cover.html">VC</a>, <a href="independent-set.html">IS</a></td><td>NP-complete</td><td>SAT ∝ Clique, SAT ∝ VC, VC ↔ IS, Clique ∝ IS</td></tr>
 <tr><td><a href="reductions.html#hc-to-ts">HC, TSP, Directed HC</a></td><td>NP-complete</td><td>HC ∝ TSP, HC ∝ Directed HC</td></tr>
 <tr><td><a href="co-np.html#3sat-to-3color">3Color</a></td><td>NP-complete</td><td>3SAT ∝ 3Color</td></tr>
 <tr><td><a href="co-np.html#co-np">UNSAT, TAUT</a></td><td>Co-NP-complete</td><td>complement of SAT; ¬f</td></tr>
@@ -52,8 +52,8 @@
 <tr><td><a href="approximation-schemes.html#pas">Knapsack PAS</a></td><td>0/1 knapsack</td><td>1 + 1/k</td><td>O(k·n<sup>k+1</sup>)</td></tr>
 <tr><td><a href="approximation-schemes.html#fpas">Subset sum FPAS</a></td><td>subset sum</td><td>1 + ε</td><td>Θ(n²/ε)</td></tr>
 <tr><td><a href="backtracking.html#three-coloring">3-COLOR backtracking</a></td><td>3-coloring</td><td>exact</td><td>O(n · 3<sup>n</sup>) worst case; O(n) space</td></tr>
-<tr><td><a href="backtracking.html#eight-queens">n-queens backtracking</a></td><td>n-queens</td><td>exact</td><td>O(n) per safety check; 8<sup>8</sup> boards vs 8! permutations</td></tr>
-<tr><td><a href="backtracking.html#tsp-example">TSP branch and bound</a></td><td>TSP</td><td>exact (optimal)</td><td>O(n²) per node; best O(n³), worst O(n² · (n − 1)!)</td></tr>
+<tr><td><a href="n-queens.html#eight-queens">n-queens backtracking</a></td><td>n-queens</td><td>exact</td><td>O(n) per safety check; 8<sup>8</sup> boards vs 8! permutations</td></tr>
+<tr><td><a href="branch-and-bound.html#tsp-example">TSP branch and bound</a></td><td>TSP</td><td>exact (optimal)</td><td>O(n²) per node; best O(n³), worst O(n² · (n − 1)!)</td></tr>
 </tbody></table></div>
 </section>
 <section class="blk" id="randomization"><div class="sh"><span class="mono">Part 5</span><h2>Randomization</h2></div>
@@ -72,8 +72,8 @@
 <tr><td><a href="mca.html#ford-fulkerson">Ford–Fulkerson</a></td><td>max flow</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
 <tr><td><a href="mca.html#mca">MCA</a></td><td>max flow</td><td>widest path</td><td>O(m·n²·log C*)</td></tr>
 <tr><td><a href="mpla.html#mpla">MPLA</a></td><td>max flow</td><td>shortest path, phases</td><td>O(n·m²)</td></tr>
-<tr><td><a href="mpla.html#running-time">Dinic's</a></td><td>max flow</td><td>blocking flows</td><td>O(m·n²)</td></tr>
-<tr><td><a href="mpla.html#running-time">MPM</a></td><td>max flow</td><td></td><td>O(n³)</td></tr>
+<tr><td><a href="dinic-mpm.html#blocking-flows">Dinic's</a></td><td>max flow</td><td>blocking flows</td><td>O(m·n²)</td></tr>
+<tr><td><a href="dinic-mpm.html#blocking-flows">MPM</a></td><td>max flow</td><td></td><td>O(n³)</td></tr>
 <tr><td><a href="matching-algorithms.html#bimatch1">BIMATCH1</a></td><td>bipartite matching</td><td>max flow, capacities 1</td><td>O(n³) with MPM</td></tr>
 <tr><td><a href="closing-remarks.html#bimatch2">BIMATCH2</a></td><td>bipartite matching</td><td>Hungarian trees by BFS</td><td>O(n·m) = O(n³)</td></tr>
 <tr><td><a href="closing-remarks.html#remarks">Hopcroft–Karp</a></td><td>bipartite matching</td><td></td><td>O(n<sup>2.5</sup>)</td></tr>

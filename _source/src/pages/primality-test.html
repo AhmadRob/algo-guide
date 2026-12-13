@@ -40,7 +40,7 @@
 <p>The question texts are not in the notes; these are the professor's worked answers. The notes also show a score table with remarks: Q1 "RG(a, b)", Q2 "RC".</p>
 <ul><li><b>#1.</b> (b) C = 11, A = 12 + 8 + 12 = 32. (c) 4 times. C and A are probably counts of comparisons and assignments, as in Quiz 1.</li>
 <li><b>#2.</b> a) n²(2√n) = <b>Θ(n<sup>2.5</sup>)</b>. b) ① <b>Θ((n²)!)</b>: log((n²)!) ≈ 2n² log n vs log((n!)²) = 2n log n. b) ② <b>Θ(n<sup>1.2</sup>)</b>: since log n &lt; n<sup>0.0001</sup>, n log n grows slower than n·n<sup>0.1</sup>. b) ③ Master Theorem with log₄ 2 = 1/2, case 2 → <b>Θ(√n log n)</b>.</li>
-<li><b>#3.</b> a) Yes · No, B ∈ NP-hard · U, F; the notes draw NP = co-NP with P inside, picture (b) of the class map. b) |V| = 18 + 3m, |E| = 9 + 6m, k = 9 + 2m: the <a href="clique-vc-is.html#3sat-to-vc">3SAT → VC</a> reduction with 9 variables and m clauses. c) f = (x₁ ∨ x₂ ∨ y) ∧ (x₁ ∨ x₂ ∨ ¬y) ∧ (¬x₁ ∨ x₃ ∨ z) ∧ (¬z ∨ x₄ ∨ ¬x₅) ∧ (x₁ ∨ ¬x₃ ∨ x₄): y pads the 2-literal clause and z splits the 4-literal clause, as in <a href="sat-3sat.html#sat-to-3sat">SAT → 3SAT</a>.</li>
+<li><b>#3.</b> a) Yes · No, B ∈ NP-hard · U, F; the notes draw NP = co-NP with P inside, picture (b) of the class map. b) |V| = 18 + 3m, |E| = 9 + 6m, k = 9 + 2m: the <a href="vertex-cover.html#3sat-to-vc">3SAT → VC</a> reduction with 9 variables and m clauses. c) f = (x₁ ∨ x₂ ∨ y) ∧ (x₁ ∨ x₂ ∨ ¬y) ∧ (¬x₁ ∨ x₃ ∨ z) ∧ (¬z ∨ x₄ ∨ ¬x₅) ∧ (x₁ ∨ ¬x₃ ∨ x₄): y pads the 2-literal clause and z splits the 4-literal clause, as in <a href="sat-to-3sat.html#sat-to-3sat">SAT → 3SAT</a>.</li>
 <li><b>#4.</b> IS(G, k) = S → VC(G, |V| − k), with C = V − S.</li></ul>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

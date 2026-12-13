@@ -2,7 +2,7 @@
  {
   "hw": 1,
   "q": "1",
-  "slug": "searching",
+  "slug": "binary-search",
   "t": "Binary search comparisons",
   "q_html": "Let A[1..60] = 11, 12, …, 70. How many comparisons does BINARYSEARCH make when searching for (a) x = 33 and (b) x = 7?",
   "a": "<p>(a) mid = 30 (A = 40 &gt; 33), mid = 15 (25 &lt; 33), mid = 22 (32 &lt; 33), mid = 26 (36 &gt; 33), mid = 24 (34 &gt; 33), mid = 23 (33: found). Six comparisons.</p><p>(b) mid = 30, 15, 7, 3, 1 give 40, 25, 17, 13, 11, all larger than 7. Then low &gt; high and the search stops. Five comparisons.</p>",
@@ -11,7 +11,7 @@
  {
   "hw": 1,
   "q": "2",
-  "slug": "simple-sorts",
+  "slug": "insertion-sort",
   "t": "Insertion sort comparisons",
   "q_html": "How many element comparisons does INSERTIONSORT perform on 4, 3, 12, 5, 6, 7, 2, 9?",
   "a": "<p>Count the comparisons made while inserting each A[i]: 3 → 1, 12 → 1, 5 → 2, 6 → 2, 7 → 2, 2 → 6 (it moves to the front), 9 → 2.</p>",
@@ -20,7 +20,7 @@
  {
   "hw": 1,
   "q": "3",
-  "slug": "merge-sort",
+  "slug": "bottom-up-merge-sort",
   "t": "Bottom-up merge sort trace",
   "q_html": "Illustrate BOTTOMUPSORT on A[1..11] = 2, 17, 19, 5, 13, 11, 4, 8, 15, 12, 7 and count the element comparisons.",
   "a": "<p>Pass 1 (size 2): 2 17 | 5 19 | 11 13 | 4 8 | 12 15 | 7, with 5 comparisons.</p><p>Pass 2 (size 4): 2 5 17 19 | 4 8 11 13 | 7 12 15, with 3 + 3 = 6.</p><p>Pass 3 (size 8): 2 4 5 8 11 13 17 19 | 7 12 15, with 6. Pass 4: 2 4 5 7 8 11 12 13 15 17 19, with 9.</p>",
@@ -29,7 +29,7 @@
  {
   "hw": 1,
   "q": "4",
-  "slug": "merge-sort",
+  "slug": "bottom-up-merge-sort",
   "t": "Best and worst input for BOTTOMUPSORT",
   "q_html": "Give an array A[1..8] on which BOTTOMUPSORT performs (a) the minimum and (b) the maximum number of element comparisons.",
   "a": "<p>(a) A sorted array, such as 1, 2, …, 8. Every merge of two runs of size k stops after k comparisons, so each pass costs n/2 = 4. Three passes give 12 = (n log n)/2.</p><p>(b) Make every merge interleave fully, so a merge of size 2k costs 2k − 1. Work backwards from 1 3 5 7 | 2 4 6 8 to get 1 5 3 7 2 6 4 8. The passes cost 4 + 6 + 7 = 17 = n log n − n + 1.</p>",
@@ -56,7 +56,7 @@
  {
   "hw": 1,
   "q": "7",
-  "slug": "simple-sorts",
+  "slug": "bubble-sort",
   "t": "BUBBLESORT: assignments and bounds",
   "q_html": "For Algorithm BUBBLESORT below, (d) what is the maximum number of element assignments, and when is it reached? (e) Give its running time in O and Ω.<div class=\"algo\"><div class=\"algo-h\"><span class=\"mono\">Algorithm 1.17</span>BUBBLESORT</div><ol class=\"code\"><li>i ← 1; sorted ← false</li><li>while i ≤ n − 1 and not sorted</li><li>  sorted ← true</li><li>  for j ← n downto i + 1</li><li>    if A[j] &lt; A[j − 1] then</li><li>      interchange A[j] and A[j − 1]</li><li>      sorted ← false</li><li>    end if</li><li>  end for</li><li>  i ← i + 1</li><li>end while</li></ol></div>",
   "a": "<p>(d) Each interchange costs 3 assignments. In the worst case every comparison swaps: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 swaps. This happens when the input is in strictly decreasing order.</p><p>(e) On a sorted array the first pass makes no swap, sorted stays true and the loop stops: Ω(n). The worst case is O(n²).</p>",
@@ -96,7 +96,7 @@
   "t": "Order by growth rate",
   "q_html": "Order by ≺: n<sup>1/100</sup>, √n, log n<sup>100</sup>, n log n, 5, log log n, log² n, (√n)<sup>n</sup>, (1/2)<sup>n</sup>, 2<sup>n²</sup>, n!.",
   "a": "<p>log n<sup>100</sup> = 100 log n is Θ(log n). Any power of log grows slower than any n<sup>ε</sup>. (√n)<sup>n</sup> = n<sup>n/2</sup> ≺ n! ≈ (n/e)<sup>n</sup> ≺ 2<sup>n²</sup>.</p>",
-  "final": "(1/2)ⁿ ≺ 5 ≺ log log n ≺ log n¹⁰⁰ ≺ log² n ≺ n^(1/100) ≺ √n ≺ n log n ≺ (√n)ⁿ ≺ n! ≺ 2^(n²)"
+  "final": "(1/2)ⁿ ≺ 5 ≺ log log n ≺ log n¹⁰⁰ ≺ log² n ≺ n<sup>1/100</sup> ≺ √n ≺ n log n ≺ (√n)ⁿ ≺ n! ≺ 2<sup>n²</sup>"
  },
  {
   "hw": 1,
@@ -155,7 +155,7 @@
  {
   "hw": 2,
   "q": "5",
-  "slug": "clique-vc-is",
+  "slug": "vertex-cover",
   "t": "SAT ∝ VERTEX COVER on a formula (Alsuwaiyel 9.13)",
   "q_html": "For f = (x₁ ∨ x₂ ∨ ¬x₃) ∧ (¬x₁ ∨ x₃) ∧ (¬x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂): (a) build the VERTEX COVER instance; (b) find a cover of size k and turn it into a satisfying assignment.",
   "a": "<p>(a) Variable gadgets: edges x₁–¬x₁, x₂–¬x₂, x₃–¬x₃. Clause gadgets: a triangle on the 3 literals of clause 1, and a single edge for each 2-literal clause. Join each clause vertex to the variable vertex with the <b>same</b> literal.</p><p>Then k = n + Σ(|c<sub>j</sub>| − 1) = 3 + (2 + 1 + 1 + 1) = 8.</p><p>(b) Take x₁, ¬x₂ and x₃ from the variable gadgets. In each clause gadget, leave out one vertex whose literal is true and take the rest: x₂ and ¬x₃ in clause 1, then ¬x₁, ¬x₂ and ¬x₁ in clauses 2 to 4. That is 3 + 2 + 1 + 1 + 1 = 8 vertices, and they cover every edge.</p>",
@@ -182,7 +182,7 @@
  {
   "hw": 2,
   "q": "8",
-  "slug": "clique-vc-is",
+  "slug": "vertex-cover",
   "t": "3SAT ∝ VERTEX COVER (Alsuwaiyel 9.26)",
   "q_html": "Give a polynomial reduction from 3-SAT to VERTEX COVER.",
   "a": "<p>For n variables and m clauses: for each variable add an edge x<sub>i</sub>–¬x<sub>i</sub>. For each clause add a triangle on its 3 literals. Join each triangle vertex to the variable vertex with the <b>same</b> literal. Set k = n + 2m.</p><p>Any cover needs one vertex per variable edge and two per triangle, so it has at least n + 2m vertices. A satisfying assignment gives a cover: take the true literal of each variable, and in each triangle leave out one true literal. That vertex's third edge is covered from the variable side. The converse reads the assignment from the variable gadgets. The graph has 2n + 3m vertices and is built in polynomial time.</p>",
@@ -396,7 +396,7 @@
  {
   "hw": 3,
   "q": "5",
-  "slug": "clique-vc-is",
+  "slug": "clique",
   "t": "SAT ∝ CLIQUE on a formula",
   "q_html": "For f = (x₁ ∨ x₂ ∨ ¬x₃) ∧ (¬x₁ ∨ x₃) ∧ (¬x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂): (a) build the CLIQUE instance; (b) find a clique of size 4 and read off a satisfying assignment.",
   "a": "<p>(a) One vertex per literal occurrence: 3 + 2 + 2 + 2 = 9 vertices. Join two vertices when they are in different clauses and are not complementary. Set k = m = 4.</p><p>(b) {x₁ in C₁, x₃ in C₂, x₃ in C₃, ¬x₂ in C₄} is a clique: one vertex per clause, and no pair is x / ¬x. Making those literals true gives x₁ = T, x₂ = F, x₃ = T, and every clause is true.</p>",
@@ -405,7 +405,7 @@
  {
   "hw": 3,
   "q": "6",
-  "slug": "clique-vc-is",
+  "slug": "independent-set",
   "t": "Independent set and clique in the complement",
   "q_html": "G and G′ below have the same vertices, and G′ is the complement of G. (a) Find an independent set of size 3 in G. (b) Find a clique of size 3 in G′. (c) Prove CLIQUE is NP-complete from INDEPENDENT SET.",
   "a": "<p>(a) {a, c, d}: no two are adjacent in G. (b) The same set is a clique in G′.</p><p>(c) CLIQUE ∈ NP: check all pairs of the k vertices. For hardness, map (G, k) to (G′, k), with G′ the complement of G, built in O(n²). S is independent in G exactly when S is a clique in G′. So IS ∝ CLIQUE, and CLIQUE is NP-complete.</p>",
@@ -691,7 +691,7 @@
  {
   "hw": 5,
   "q": "1e",
-  "slug": "mpla",
+  "slug": "dinic-mpm",
   "t": "Blocking in the level graph, not in the residual graph",
   "q_html": "Show by example that a blocking flow in the level graph need not be blocking in the residual graph.",
   "a": "<p>V = {s, a, b, t} with c(s, a) = c(s, b) = c(b, a) = 1 and c(a, t) = 2. BFS levels: s 0, a 1, b 1, t 2, so the level graph drops (b, a). Pushing 1 on s → a → t saturates (s, a): this is blocking in the level graph. The residual graph still has s → b → a → t with room 1.</p>",
@@ -921,7 +921,7 @@
  {
   "hw": 5,
   "q": "5",
-  "slug": "mpla",
+  "slug": "dinic-mpm",
   "t": "MPLA, Dinic or MPM?",
   "q_html": "With MPLA O(nm²), Dinic O(mn²) and MPM O(n³), which is best when (a) m &gt; n<sup>1.5</sup>, (b) m = log² n, (c) m = √n?",
   "a": "<p>(a) MPLA &gt; n⁴ and Dinic &gt; n<sup>3.5</sup>, while MPM is n³. (b) MPLA O(n log⁴ n), Dinic O(n² log² n), MPM O(n³). (c) MPLA O(n²), Dinic O(n<sup>2.5</sup>), MPM O(n³). In general MPLA beats Dinic when m &lt; n, and MPM beats Dinic when m &gt; n.</p>",

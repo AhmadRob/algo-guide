@@ -1,0 +1,30 @@
+<!--meta {"ghost": "3", "lede": "<b>3SAT</b> is SAT with exactly three literals in every clause. Padding short clauses and chaining long ones with new variables turns any formula into 3SAT, so 3SAT is NP-complete.", "meta": ["Notes: 3SAT"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>3SAT's fixed clause size makes gadgets much simpler.</span></li><li><span>Many later reductions start from 3SAT, for example 3SAT ∝ VC.</span></li></ul>
+</sec>
+<sec id="sat-to-3sat" t="SAT ∝ 3SAT">
+<p><g k="g-3sat">3SAT</g> is SAT where every clause has exactly 3 literals, for example (x₁ ∨ ¬x₂ ∨ x₃) ∧ (x₁ ∨ ¬x₃ ∨ x₄) ∧ (x₂ ∨ ¬x₃ ∨ ¬x₄).</p>
+<p>Given f = c₁ ∧ … ∧ c<sub>m</sub>, keep every clause with 3 literals and rewrite the others with new variables:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Clause size</th><th>Replace with</th></tr></thead><tbody>
+<tr><td>2: (x₁ ∨ x₂)</td><td>(x₁ ∨ x₂ ∨ z) ∧ (x₁ ∨ x₂ ∨ ¬z)</td></tr>
+<tr><td>1: (x)</td><td>(x ∨ y ∨ z) ∧ (x ∨ y ∨ ¬z) ∧ (x ∨ ¬y ∨ z) ∧ (x ∨ ¬y ∨ ¬z)</td></tr>
+<tr><td>n &gt; 3: (x₁ ∨ … ∨ x<sub>n</sub>)</td><td>(x₁ ∨ x₂ ∨ z₁) ∧ (¬z₁ ∨ x₃ ∨ z₂) ∧ (¬z₂ ∨ x₄ ∨ z₃) ∧ … ∧ (¬z<sub>n−3</sub> ∨ x<sub>n−1</sub> ∨ x<sub>n</sub>)</td></tr>
+</tbody></table></div>
+<p><b>Why it works.</b> In the first two cases, z (or y and z) is either true or false, and one of the forms always holds, so the new clauses together are satisfied exactly when the original is. In the long case, if some x<sub>i</sub> is true, set the z's before it to true and the z's after it to false, and every piece is satisfied. If all x<sub>i</sub> are false, the first piece forces z₁ true, which forces z₂ true, and so on, until the last piece fails. Since 3SAT ∈ NP and SAT ∝ 3SAT, <b>3SAT is NP-complete</b>.</p>
+<redcard id="red-3sat"/>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Reusing new variables across clauses.</b> Each rewritten clause gets its own fresh z's and y's.</p></div><div><p><b>Miscounting the chain.</b> A clause of n &gt; 3 literals becomes n − 2 clauses with n − 3 new variables.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">3SAT</span><p>Convert (a ∨ b ∨ c ∨ d ∨ e ∨ f) to 3SAT. How many clauses and new variables?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a ∨ b ∨ z₁) ∧ (¬z₁ ∨ c ∨ z₂) ∧ (¬z₂ ∨ d ∨ z₃) ∧ (¬z₃ ∨ e ∨ f).</p><p class="final">4 clauses (n − 2), 3 new variables (n − 3)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">3SAT</span><p>Convert the one-literal clause (¬x) and explain why the result is equivalent.</p>
+<details><summary>Answer</summary><div class="ans"><p>(¬x ∨ y ∨ z) ∧ (¬x ∨ y ∨ ¬z) ∧ (¬x ∨ ¬y ∨ z) ∧ (¬x ∨ ¬y ∨ ¬z). Whatever y and z are, one clause has both of them false, so ¬x must be true.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "A 2-literal clause becomes how many 3-literal clauses?", "o": ["1", "2", "4"], "a": 1, "w": "(x₁ ∨ x₂ ∨ z) and (x₁ ∨ x₂ ∨ ¬z)."}, {"q": "A clause with 6 literals becomes…", "o": ["4 clauses with 3 new variables", "6 clauses with 6 new variables", "2 clauses with 1 new variable"], "a": 0, "w": "n − 2 = 4 clauses and n − 3 = 3 new variables."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <i>ICS 553 Notes</i>, KFUPM, Fall 2026: SAT and 3SAT.</li><li>A. Abu Alrob, <i>ICS 553 Reductions</i> study page (original site): reduction 2.</li></ul>
+</sec>

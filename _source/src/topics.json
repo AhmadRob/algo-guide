@@ -34,16 +34,32 @@
   "blurb": "Every searching and sorting algorithm in the notes, each with a step-by-step visualizer.",
   "topics": [
    {
-    "slug": "searching",
-    "title": "Linear and binary search"
+    "slug": "linear-search",
+    "title": "Linear search"
    },
    {
-    "slug": "merge-sort",
-    "title": "Merge and bottom-up merge sort"
+    "slug": "binary-search",
+    "title": "Binary search"
    },
    {
-    "slug": "simple-sorts",
-    "title": "Selection, insertion and bubble sort"
+    "slug": "merge",
+    "title": "Merge"
+   },
+   {
+    "slug": "bottom-up-merge-sort",
+    "title": "Bottom-up merge sort"
+   },
+   {
+    "slug": "selection-sort",
+    "title": "Selection sort"
+   },
+   {
+    "slug": "insertion-sort",
+    "title": "Insertion sort"
+   },
+   {
+    "slug": "bubble-sort",
+    "title": "Bubble sort"
    },
    {
     "slug": "radix-sort",
@@ -76,12 +92,24 @@
     "title": "Reductions and NP-completeness"
    },
    {
-    "slug": "sat-3sat",
-    "title": "Circuit-SAT, SAT and 3SAT"
+    "slug": "circuit-sat",
+    "title": "Circuit-SAT and SAT"
    },
    {
-    "slug": "clique-vc-is",
-    "title": "Clique, vertex cover and independent set"
+    "slug": "sat-to-3sat",
+    "title": "SAT ∝ 3SAT"
+   },
+   {
+    "slug": "clique",
+    "title": "Clique is NP-complete"
+   },
+   {
+    "slug": "independent-set",
+    "title": "Independent set and vertex cover"
+   },
+   {
+    "slug": "vertex-cover",
+    "title": "Vertex cover is NP-complete"
    },
    {
     "slug": "co-np",
@@ -119,7 +147,15 @@
    },
    {
     "slug": "backtracking",
-    "title": "Backtracking and branch and bound"
+    "title": "Backtracking and 3-coloring"
+   },
+   {
+    "slug": "n-queens",
+    "title": "The n-queens problem"
+   },
+   {
+    "slug": "branch-and-bound",
+    "title": "Branch and bound and the TSP"
    }
   ]
  },
@@ -159,7 +195,11 @@
    },
    {
     "slug": "mpla",
-    "title": "MPLA, Dinic and MPM"
+    "title": "MPLA and level graphs"
+   },
+   {
+    "slug": "dinic-mpm",
+    "title": "Dinic's algorithm and MPM"
    },
    {
     "slug": "matching",

@@ -9,6 +9,7 @@ Body markup shortcuts:
 Output goes to site/.
 """
 import shutil, json, re, html, os, glob
+import typeset
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
@@ -378,6 +379,48 @@ def parts_cards():
     h.append('</div>')
     return "".join(h)
 
+# ---------- old topic URLs that were split into several pages ----------
+SPLIT = {
+    "searching": ("Linear and binary search", ["linear-search", "binary-search"]),
+    "merge-sort": ("Merge and bottom-up merge sort", ["merge", "bottom-up-merge-sort"]),
+    "simple-sorts": ("Selection, insertion and bubble sort", ["selection-sort", "insertion-sort", "bubble-sort"]),
+    "sat-3sat": ("Circuit-SAT, SAT and 3SAT", ["circuit-sat", "sat-to-3sat"]),
+    "clique-vc-is": ("Clique, vertex cover and independent set", ["clique", "independent-set", "vertex-cover"]),
+}
+
+def gen_hubs():
+    for old, (title, news) in SPLIT.items():
+        anchors = {}
+        for n in news:
+            raw = open(os.path.join(SRC, "pages", n + ".html")).read()
+            for i in re.findall(r'<sec id="([^"]+)"', raw) + re.findall(r'<redcard id="([^"]+)"', raw):
+                anchors.setdefault(i, n)
+        cards = "".join(f'<a class="path" href="{n}.html"><span class="mono">PAGE {k+1} OF {len(news)}</span><b>{esc(BY[n]["title"])}</b><span>{BY[n]["lede_txt"]}</span></a>' for k, n in enumerate(news))
+        body = (f'<div class="hero"><div class="crumb"><span class="mono">Part {BY[news[0]]["part"]}</span><span class="mono">{esc(BY[news[0]]["ptitle"])}</span></div>'
+                f'<h1>{esc(title)}</h1><p class="lede">This topic now has its own page for each idea, so each one can be read, practised and linked on its own.</p></div>'
+                f'<section class="blk"><div class="paths">{cards}</div></section>'
+                f'<script>{{const m={json.dumps(anchors)},h=location.hash.slice(1);if(h&&m[h])location.replace(m[h]+".html#"+h)}}</script>')
+        page = (head(f"{title} · Algo.guide", f"{title}: now split into {len(news)} pages.") + '<div class="shell">' + sidebar(old) +
+                f'<main id="main" tabindex="-1"><div class="col">{body}{FOOT}</div></main></div>' + TAIL)
+        open(os.path.join(OUT, old + ".html"), "w").write(page)
+
+def ts_quiz(q):
+    q = dict(q)
+    for k in ("q", "w"):
+        if k in q: q[k] = typeset.text(q[k])
+    if "o" in q: q["o"] = [typeset.text(o) for o in q["o"]]
+    return q
+
+def ts_attr(m):
+    items = [ts_quiz(q) for q in json.loads(html.unescape(m.group(1)))]
+    return "data-quiz='" + html.escape(json.dumps(items, ensure_ascii=False), quote=True) + "'"
+
+def typeset_site():
+    for f in glob.glob(os.path.join(OUT, "*.html")):
+        doc = open(f).read()
+        doc = re.sub(r"data-quiz='(.*?)'", ts_attr, doc, flags=re.S)
+        open(f, "w").write(typeset.page(doc))
+
 def data_js():
     idx = []
     for t in TOPICS:
@@ -391,7 +434,7 @@ def data_js():
         idx.append({"t": e["title"], "d": e["desc"], "u": e["slug"] + ".html", "k": "page"})
     gl = {k: dict(v, u="glossary.html#" + k) for k, v in GLOSS.items()}
     cards = [[f'Part {GPART[k]} · {PARTS[GPART[k]-1]["title"]}', g["t"], g["d"], ""] for k, g in sorted(GLOSS.items(), key=lambda kv: (GPART[kv[0]], kv[1]["t"].lower()))]
-    quiz = [q for t in TOPICS for q in t.get("quiz", [])]
+    quiz = [ts_quiz(q) for t in TOPICS for q in t.get("quiz", [])]
     js = ("window.MG_GLOSS=" + json.dumps(gl, ensure_ascii=False) + ";\nwindow.MG_INDEX=" + json.dumps(idx, ensure_ascii=False) +
           ";\nwindow.MG_CARDS=" + json.dumps(cards, ensure_ascii=False) + ";\nwindow.MG_QUIZ=" + json.dumps(quiz, ensure_ascii=False) + ";\n" +
           "window.AG_PT=" + json.dumps(json.load(open(os.path.join(SRC, "pt_data.json"))), ensure_ascii=False) + ";\n")
@@ -409,4 +452,6 @@ if __name__ == "__main__":
     for e in EXTRA:
         if e["slug"] in GEN or built(e["slug"]): plain_page(e["slug"], e["ptitle"], e["desc"], e.get("wide", False))
     data_js()
+    gen_hubs()
+    typeset_site()
     print("built", sum(built(t["slug"]) for t in TOPICS), "topics,", sum(built(e["slug"]) for e in EXTRA), "pages")

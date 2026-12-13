@@ -1,0 +1,34 @@
+<!--meta {"ghost": "n³", "lede": "<b>Dinic's algorithm</b> and <b>MPM</b> speed up max flow with <b>blocking flows</b> in level graphs: O(m·n²) and O(n³). A table compares every max-flow algorithm in the course.", "meta": ["§15.6–15.7", "Class presentations"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Level graphs are the base of Dinic's algorithm and MPM.</span></li><li><span>Which algorithm is fastest depends on how dense the graph is: compare n·m², m·n² and n³.</span></li></ul>
+</sec>
+<sec id="blocking-flows" t="Blocking flows, Dinic's and MPM">
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Time</th><th>Idea</th></tr></thead><tbody>
+<tr><td><g k="g-dinic">Dinic's</g></td><td>O(m·n²)</td><td>uses blocking flows (§15.6)</td></tr>
+<tr><td><g k="g-mpm">MPM</g> (Malhotra, Pramodh-Kumar, Maheshwari)</td><td>O(n³)</td><td>§15.7</td></tr>
+</tbody></table></div>
+<div class="defn"><span class="mono">Definition</span><p>Let H ⊆ G with s, t ∈ H. A flow f in H is a <g k="g-blocking-flow">blocking flow</g> if every path from s to t in H has at least one saturated edge: every route to the hideout has a tunnel that is completely full.</p></div>
+<div class="tip"><p><b>Dinic's algorithm, explained by Ahmed Abu Alrob</b> (class presentation): <a href="https://drive.google.com/file/d/1JM0n629AVwlyxX2SSS7IVfiOIKmwilnT/view?usp=sharing">video</a> · <a href="https://docs.google.com/presentation/d/1Qn-i7h70oSIgfHzon4TISCD-wUc4oJIJ/edit?usp=sharing&amp;ouid=116273018115798969771&amp;rtpof=true&amp;sd=true">slides</a>. MPM was presented by Abdullah Hashim. <a href="class-presentations.html">All presentations →</a></p></div>
+</sec>
+<sec id="all-maxflow" t="All max-flow algorithms">
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Path rule</th><th>Time</th></tr></thead><tbody>
+<tr><td>Ford–Fulkerson</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
+<tr><td>MCA</td><td>widest bottleneck</td><td>O(m·n²·log C*)</td></tr>
+<tr><td>MPLA</td><td>shortest path, by phases</td><td>O(n·m²)</td></tr>
+<tr><td>Dinic's</td><td>blocking flow per level graph</td><td>O(m·n²)</td></tr>
+<tr><td>MPM</td><td>§15.7</td><td>O(n³)</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Mixing up O(n·m²) and O(m·n²).</b> MPLA is n·m²; Dinic's is m·n².</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">blocking flow</span><p>Is the flow after MPLA's phase 1 in the example a blocking flow in the first level graph?</p>
+<details><summary>Answer</summary><div class="ans"><p>Yes: a→c (12/12) and d→t (4/4) are saturated, so both level-graph paths s→a→c→t and s→b→d→t contain a full edge.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "Which runs in O(n³)?", "o": ["Dinic’s", "MPM", "MCA"], "a": 1, "w": "Malhotra, Pramodh-Kumar, Maheshwari."}, {"q": "A flow in the level graph is blocking when…", "o": ["every edge is saturated", "every s–t path in it has at least one saturated edge", "it is a maximum flow in G"], "a": 1, "w": "Every route to t has at least one full edge."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.6–15.7.</li><li>A. Abu Alrob, <i>Dinic's algorithm</i>, class presentation; MPM presented by Abdullah Hashim.</li></ul>
+</sec>

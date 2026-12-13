@@ -7,7 +7,7 @@
   --red:#1d3fb0;--red-soft:rgba(29,63,176,.08);--ok:#16794a;--ok-soft:rgba(22,121,74,.1);--amber:#b7791f;--amber-soft:rgba(183,121,31,.12);
   --blue:#0b7a80;--blue-soft:rgba(11,122,128,.1);
   --inv:var(--bg);--line:var(--hair2);
-  --f:'Archivo','Helvetica Neue',Arial,sans-serif;--m:'IBM Plex Mono',ui-monospace,Menlo,monospace;--fm:'Noto Sans Math','Cambria Math','STIX Two Math',serif;
+  --f:'Archivo','Noto Sans Math','Helvetica Neue',Arial,sans-serif;--m:'IBM Plex Mono','Noto Sans Math',ui-monospace,Menlo,monospace;--fm:'Noto Sans Math','Cambria Math','STIX Two Math',serif;
   /* legacy diagram tokens used by inline SVGs */
   --sheet:var(--card);--green:var(--ok);--green-soft:var(--ok-soft);--coral:var(--red);--coral-soft:var(--red-soft);
   --d-blue:var(--blue);--d-green:var(--ok);--d-amber:var(--amber);--d-rose:var(--red);--d-edge:#a3a3aa;--d-edge-strong:#55555c;--d-node:var(--card);--d-node-stroke:var(--ink);--d-text:var(--ink);--d-on:#fff;--d-muted:var(--mid);
@@ -24,7 +24,7 @@ a:hover{text-decoration-color:var(--red)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
 code{font:.88em var(--m);background:var(--paper);padding:.08em .35em;border-radius:5px;overflow-wrap:anywhere}
-sub,sup{line-height:0}
+sub,sup{font-size:.72em;line-height:0;font-feature-settings:normal}sup{vertical-align:.5em}sub{vertical-align:-.22em}.ol{text-decoration:overline;text-decoration-thickness:.06em;text-underline-offset:0}
 math{font-family:var(--fm);font-size:1.12em}
 .mono{font-family:var(--m);font-size:.74rem;letter-spacing:.05em;color:var(--mid)}
 .skip{position:absolute;inset-inline-start:-999px;top:8px;z-index:100;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px}

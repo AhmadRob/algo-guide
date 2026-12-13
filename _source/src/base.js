@@ -3,6 +3,11 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Unicode super/subscripts to <sup>/<sub>, same rules as the build's typeset.py */
+const TS_SUP="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻ",TS_SUPV="0123456789+−=()niabcdefghjklmoprstuvwxyz",TS_SUB="₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ",TS_SUBV="0123456789+−=()aeoxhklmnpstijruv";
+const ts=h=>String(h).replace(/[ḠĒ]/g,c=>`<span class="ol">${c==="Ḡ"?"G":"E"}</span>`).replace(/(\S)\u0304/g,'<span class="ol">$1</span>')
+  .replace(new RegExp(`[${TS_SUP}]+`,"g"),m=>"<sup>"+[...m].map(c=>TS_SUPV[TS_SUP.indexOf(c)]).join("")+"</sup>")
+  .replace(new RegExp(`[${TS_SUB}]+`,"g"),m=>"<sub>"+[...m].map(c=>TS_SUBV[TS_SUB.indexOf(c)]).join("")+"</sub>");
 const MG=window.MG||{}, T=MG.t||{}, root=document.documentElement;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,7 +41,7 @@ const GL=window.MG_GLOSS||{};
 const pop=document.createElement("div");pop.className="tip-pop";pop.setAttribute("role","tooltip");document.body.appendChild(pop);
 let popFor=null,shownAt=0,shownY=0,touchAt=0;
 const showTip=el=>{const g=GL[el.dataset.g];if(!g)return;if(popFor!==el)shownAt=Date.now();popFor=el;shownY=scrollY;
-  pop.innerHTML=`<b>${esc(g.t)}</b>${esc(g.d)}${g.u?` <a href="${esc(MG.base+g.u)}">${esc(T.more||"More")} →</a>`:""}`;pop.classList.add("on");
+  pop.innerHTML=`<b>${ts(esc(g.t))}</b>${ts(esc(g.d))}${g.u?` <a href="${esc(MG.base+g.u)}">${esc(T.more||"More")} →</a>`:""}`;pop.classList.add("on");
   const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
   let x=Math.min(Math.max(10,r.left+r.width/2-w/2),innerWidth-w-10),y=r.top-h-10;if(y<80)y=r.bottom+10;
   pop.style.left=x+"px";pop.style.top=y+"px"};
@@ -128,7 +133,7 @@ W["flashcards"]=el=>{
  const show=()=>{card.classList.remove("flip");const k=pool[i];
   $(".meter i",el).style.width=(D.length?known.size/D.length*100:0)+"%";
   if(k===undefined){o("q").textContent="All done here.";o("cat").textContent="";o("a").textContent="";o("n").textContent="";o("cnt").textContent=`${known.size} of ${D.length} known`;return}
-  const c=D[k];o("cat").textContent=c[0];o("cat2").textContent=c[0]+(known.has(k)?" · known":"");o("q").textContent=c[1];o("a").textContent=c[2];o("n").textContent=c[3]||"";
+  const c=D[k];o("cat").textContent=c[0];o("cat2").textContent=c[0]+(known.has(k)?" · known":"");o("q").innerHTML=ts(esc(c[1]));o("a").innerHTML=ts(esc(c[2]));o("n").textContent=c[3]||"";
   o("cnt").textContent=`${i+1} / ${pool.length} · ${known.size} of ${D.length} known`};
  card.onclick=()=>card.classList.toggle("flip");card.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();card.classList.toggle("flip")}};
  const save=()=>store.set("ag-known",JSON.stringify([...known]));
@@ -154,3 +159,10 @@ W["testme"]=el=>{
  $(".chip",el).onclick=go;$(".sel",el).onchange=go;go();
 };
 
+/* apply ts() to text that labs and widgets write after load */
+{const RX=new RegExp(`[${TS_SUP}${TS_SUB}ḠĒ\u0304]`),SKIPT=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|INPUT|TITLE)$/;
+ const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!RX.test(n.nodeValue))return 2;for(let p=n.parentNode;p&&p!==document;p=p.parentNode){if(p.namespaceURI&&p.namespaceURI!=="http://www.w3.org/1999/xhtml")return 2;if(SKIPT.test(p.nodeName))return 2}return 1}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{const t=document.createElement("template");t.innerHTML=ts(esc(n.nodeValue));n.replaceWith(t.content)})};
+ const run=()=>{fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")fix(m.target.parentNode||document.body);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fix(n.parentNode);else if(n.nodeType===1)fix(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()}
