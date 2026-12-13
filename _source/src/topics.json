@@ -70,6 +70,10 @@
     "title": "Quicksort"
    },
    {
+    "slug": "heapsort",
+    "title": "Heapsort"
+   },
+   {
     "slug": "sorting-compared",
     "title": "Comparing the sorts"
    }

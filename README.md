@@ -6,10 +6,10 @@ A free study guide to design and analysis of algorithms, built from my notes for
 
 ## What's inside
 
-- 45 topic pages in six parts, one idea per page: foundations and analysis, searching and sorting, hardness (P, NP, reductions), approximation and exact search (backtracking, branch and bound), randomization, and network flow and matching.
+- 46 topic pages in six parts, one idea per page: foundations and analysis, searching and sorting, hardness (P, NP, reductions), approximation and exact search (backtracking, branch and bound), randomization, and network flow and matching.
 - Every topic: why it matters, the rules and algorithms, worked examples, common mistakes, practice with answers and a short quiz. A **Quick revision** switch hides the background sections.
-- 32 step-by-step labs: the nine searching and sorting visualizers, ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, 3-coloring and n-queens backtracking, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
-- 106 worked problems with full answers, a 104-question quiz bank and a 147-term glossary.
+- 33 step-by-step labs: the ten searching and sorting visualizers (heapsort included), ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, 3-coloring and n-queens backtracking, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
+- 112 worked problems with full answers, a 121-question quiz bank and a 154-term glossary.
 - The five ICS 553 homework sets as 51 exercises with redrawn figures and full worked answers: on a Homework page and on each topic page.
 - **Story mode**: the Heist Edition stories for the after-midterm topics, closed by default.
 - Glossary, every bound on one page, a practice page with a random quiz, flashcards, the class presentations, the full notes PDF and a 2-page cheat sheet.

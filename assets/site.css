@@ -916,6 +916,17 @@ footer.foot .credit{max-width:76ch;text-wrap:pretty}
 body.quick .blk:has(> :not(.sh,p.ex)) > p.ex,body.quick details.story{display:none}
 @media print{body.quick .blk > p.ex,body.quick details.story{display:block!important}}
 body.quick .blk > .sh > span.mono:first-child{display:none}
+/* heapsort tree */
+.dg.hp .te.out{opacity:.22}
+.dg.hp .hpn.out{opacity:.4}
+.dg.hp .hpi{fill:var(--mute,var(--soft));font:500 10px var(--mono,monospace)}
+.dg.hp .hpn.cmp circle{fill:var(--red);stroke:var(--red)}
+.dg.hp .hpn.cmp text:not(.hpi){fill:var(--card)}
+.dg.hp .hpn.key circle{fill:var(--red-soft);stroke:var(--red);stroke-width:2.4}
+.dg.hp .hpn.swap circle{fill:color-mix(in srgb,var(--amber) 30%,var(--card));stroke:var(--amber);stroke-width:2.6}
+.dg.hp .hpn.sorted circle{fill:var(--ok-soft);stroke:var(--ok)}
+.dg.hp .te.on{stroke:var(--red);stroke-width:2.6}
+.hp-wrap{padding:6px 0 4px}.hp-wrap svg{display:block;margin:0 auto}
 
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}

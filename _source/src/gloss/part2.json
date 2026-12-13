@@ -54,5 +54,33 @@
 "g-comparison-sort": {
 "t": "Comparison-based sort",
 "d": "A sort that learns about the order only by comparing elements. Needs Ω(n log n) comparisons in the worst case."
+},
+"g-heap": {
+"t": "Heap",
+"d": "An almost-complete binary tree stored in an array H[1..n], where every parent is at least as large as its children (max-heap). Children of j are 2j and 2j + 1."
+},
+"g-heap-property": {
+"t": "Heap property",
+"d": "key(H[⌊j/2⌋]) ≥ key(H[j]) for every j ≥ 2: no node is larger than its parent, so H[1] is the maximum."
+},
+"g-sift-down": {
+"t": "SIFT-DOWN",
+"d": "Move a key that may be too small down the heap, interchanging it with its larger child. At most 2⌊log n⌋ comparisons."
+},
+"g-sift-up": {
+"t": "SIFT-UP",
+"d": "Move a key that may be too large up the heap, interchanging it with its parent. O(log n); used by INSERT."
+},
+"g-makeheap": {
+"t": "MAKEHEAP",
+"d": "Build a heap from an array by calling SIFT-DOWN for i = ⌊n/2⌋ down to 1. Θ(n): fewer than 4n comparisons."
+},
+"g-heapsort": {
+"t": "Heapsort",
+"d": "MAKEHEAP, then n − 1 times: interchange A[1] with the last heap element and sift the new root down. Θ(n log n), Θ(1) space, not stable."
+},
+"g-priority-queue": {
+"t": "Priority queue",
+"d": "A set where you can insert elements and remove the one with the highest priority. A heap does both in O(log n)."
 }
 }

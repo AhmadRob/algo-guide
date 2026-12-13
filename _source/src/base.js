@@ -161,7 +161,7 @@ W["testme"]=el=>{
 
 /* apply ts() to text that labs and widgets write after load */
 {const RX=new RegExp(`[${TS_SUP}${TS_SUB}ḠĒ\u0304]`),SKIPT=/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|INPUT|TITLE)$/;
- const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!RX.test(n.nodeValue))return 2;for(let p=n.parentNode;p&&p!==document;p=p.parentNode){if(p.namespaceURI&&p.namespaceURI!=="http://www.w3.org/1999/xhtml")return 2;if(SKIPT.test(p.nodeName))return 2}return 1}});
+ const fix=root=>{if(!root||!root.isConnected)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!RX.test(n.nodeValue))return 2;for(let p=n.parentNode;p&&p!==document;p=p.parentNode){if(p.namespaceURI&&p.namespaceURI!=="http://www.w3.org/1999/xhtml")return 2;if(SKIPT.test(p.nodeName))return 2}return 1}});
   const list=[];while(w.nextNode())list.push(w.currentNode);
   list.forEach(n=>{const t=document.createElement("template");t.innerHTML=ts(esc(n.nodeValue));n.replaceWith(t.content)})};
  const run=()=>{fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")fix(m.target.parentNode||document.body);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fix(n.parentNode);else if(n.nodeType===1)fix(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
