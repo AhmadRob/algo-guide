@@ -391,3 +391,4 @@ body.quick .blk > .sh > span.mono:first-child{display:none}
 .dg.hp .hpn.sorted circle{fill:var(--ok-soft);stroke:var(--ok)}
 .dg.hp .te.on{stroke:var(--red);stroke-width:2.6}
 .hp-wrap{padding:6px 0 4px}.hp-wrap svg{display:block;margin:0 auto}
+.dg.hp .hpn.key text:not(.hpi),.dg.hp .hpn.swap text:not(.hpi){fill:var(--ink)}

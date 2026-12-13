@@ -1,4 +1,4 @@
-<!--meta {"ghost":"≈","lede":"When the optimum is too slow to find, settle for a fast answer with a <b>guarantee</b>: never more than k away (a difference bound), or never more than R times the optimum (a ratio). Bin packing with First Fit and First Fit Decreasing is the first example.","meta":["Lecture 5 Oct 2026","Notes §14","CLRS ch. 35"],"diff":2}-->
+<!--meta {"ghost": "≈", "lede": "When the optimum is too slow to find, settle for a fast answer with a <b>guarantee</b>: never more than k away (a difference bound), or never more than R times the optimum (a ratio).", "meta": ["Lecture 5 Oct 2026", "Notes §14", "CLRS ch. 35"], "diff": 2}-->
 <sec id="why-it-matters" t="Why it matters">
 <story t="The heist"><p>The Fox must carry all the loot in the fewest getaway bags (each bag holds 1). Finding the perfect plan is too slow, so the Fox uses a fast rule with a promised quality: an approximation algorithm.</p></story>
 <ul class="why"><li><span>Part 3 showed many useful problems are NP-complete. We still need answers to them.</span></li><li><span>An approximation algorithm runs in polynomial time and proves how close its answer is.</span></li></ul>
@@ -27,50 +27,19 @@
 </tbody></table></div>
 <p>The <g k="g-approximation-ratio">ratio</g> must hold for every I ∈ Π. Always R(A) ≥ 1, and closer to 1 is better. It measures <b>quality</b>, not running time. Example: 25 bags against an optimum of 20 gives R = 25/20 = 1.25, 25% more bags.</p>
 </sec>
-<sec id="bin-packing" t="Bin packing">
-<p><g k="g-bin-packing">Bin packing</g>: pack n items with sizes 0 &lt; s<sub>i</sub> ≤ 1 into the fewest unit-size bins.</p>
-<p><b>Example:</b> 0.1, 0.5, 0.7, 0.9, 0.2, 0.4. Optimal: B1 = [0.9, 0.1], B2 = [0.7, 0.2], B3 = [0.5, 0.4], so Opt = 3.</p>
-<div class="rule"><div class="eq"><span><var>Opt</var>(<var>I</var>) ≥ ⌈Σ <var>s</var><sub><var>i</var></sub>⌉</span></div></div>
-<p>This extreme lower bound rounds the total size up: here ⌈2.8⌉ = 3.</p>
-</sec>
-<sec id="first-fit" t="First Fit (FF)">
-<p><g k="g-first-fit">First Fit</g> takes the items in input order (no sorting). It packs a<sub>i</sub> into the <b>first</b> bin with at least s<sub>i</sub> left; if none fits, it opens a new bin.</p>
-<p><b>Example</b> → B1 = [0.1, 0.5, 0.2], B2 = [0.7], B3 = [0.9], B4 = [0.4], so FF = 4 (Opt = 3). The 0.4 fits nowhere: the free space is 0.2, 0.3 and 0.1.</p>
-<h4>Why FF is less than 2 × optimal</h4>
-<div class="thm"><span class="mono">Key fact</span><p><b>No two bins can both be half empty.</b> The items in the second bin would have fit in the first, and FF always tries the first bin first.</p></div>
-<p>So all bins but at most one are more than half full. With S = Σ s<sub>i</sub> and Opt(I) ≥ ⌈S⌉:</p>
-<div class="rule"><div class="eq"><span><var>FF</var>(<var>I</var>) &lt; ⌈2<var>S</var>⌉ ≤ 2⌈<var>S</var>⌉ ≤ 2·<var>Opt</var>(<var>I</var>)</span></div></div>
-<p>So <b>R(FF) &lt; 2</b>. An improved theorem gives <b>FF(I) ≤ (17/10)·Opt(I) + 2</b>. If Opt = 100, FF uses at most 172 bins, where the old bound allowed 199. It is stronger for large inputs; the + 2 can make it weaker for small ones.</p>
-</sec>
-<sec id="ffd" t="First Fit Decreasing (FFD)">
-<p><g k="g-ffd">FFD</g>: sort the items largest → smallest, then apply FF.</p>
-<p><b>Example:</b> 0.9, 0.7, 0.5, 0.4, 0.2, 0.1 → B1 = [0.9, 0.1], B2 = [0.7, 0.2], B3 = [0.5, 0.4], so FFD = 3 = optimal (FF used 4). Big items are the hardest to place, so placing them first helps. FFD is still not always optimal.</p>
-<div class="rule"><div class="eq"><span><var>FFD</var>(<var>I</var>) ≤ (11/9)·<var>Opt</var>(<var>I</var>) + 4</span></div><div class="terms"><div><var>11/9</var>≈ 1.22</div></div></div>
-<p>If Opt = 45, FFD uses at most 59 bins (a limit, not the actual count).</p>
-</sec>
-<sec id="try-it" t="Try it" noprint>
-<div class="lab" data-widget="binpack"></div><p class="mono">Switch between FF, FFD, BF and BFD on the same items, or type your own.</p>
-</sec>
-<sec id="time-and-comparison" t="Time, and FF vs FFD">
-<p><b>FF:</b> each item may check every open bin: 1 + 2 + … + n = n(n + 1)/2 = <b>O(n²)</b> (5 items → 15 checks). <b>FFD:</b> sorting Θ(n log n) + FF O(n²) = <b>O(n²)</b>; the n² term dominates.</p>
-<div class="tbl-wrap"><table><thead><tr><th>Aspect</th><th>FF</th><th>FFD</th></tr></thead><tbody>
-<tr><td>Order</td><td>input order</td><td>sorted, largest first</td></tr><tr><td>Rule</td><td>first bin that fits</td><td>same</td></tr><tr><td>Time</td><td>O(n²)</td><td>O(n²)</td></tr><tr><td>Bound</td><td>1.7·Opt + 2</td><td>(11/9)·Opt + 4</td></tr><tr><td>Example</td><td>4 bins</td><td>3 bins (optimal)</td></tr><tr><td>Use when</td><td>items arrive one by one</td><td>all items are known first</td></tr>
-</tbody></table></div>
-<p>FFD usually packs better, but it is not always optimal, nor better than FF on every input.</p>
-</sec>
 <sec id="common-mistakes" t="Common mistakes">
-<div class="mist"><div><p><b>Inverting the ratio for maximization.</b> For a maximization problem R = Opt/A, so that R ≥ 1.</p></div><div><p><b>Reading a bound as the actual count.</b> (11/9)·45 + 4 = 59 is a ceiling, not what FFD will use.</p></div><div><p><b>Sorting in FF.</b> FF uses input order; only FFD sorts.</p></div></div>
+<div class="mist"><div><p><b>Inverting the ratio for maximization.</b> For a maximization problem R = Opt/A, so that R ≥ 1.</p></div><div><p><b>Expecting a difference bound for every problem.</b> For knapsack it is impossible; see <a href="approximation-schemes.html#no-difference-bound">approximation schemes</a>.</p></div></div>
 </sec>
 <sec id="practice" t="Practice" kind="practice">
-<div class="q"><span class="qn">Q1</span><span class="tag">FF vs FFD</span><p>Pack 0.6, 0.3, 0.5, 0.4, 0.2 with FF and with FFD. Give the lower bound too.</p>
-<details><summary>Answer</summary><div class="ans"><p>FF: B1 = [0.6, 0.3], B2 = [0.5, 0.4], B3 = [0.2] → 3 bins. FFD (0.6, 0.5, 0.4, 0.3, 0.2): B1 = [0.6, 0.4], B2 = [0.5, 0.3, 0.2] → 2 bins. ⌈Σ⌉ = ⌈2.0⌉ = 2.</p><p class="final">FF = 3, FFD = 2 = optimal</p></div></details></div>
-<div class="q"><span class="qn">Q2</span><span class="tag">bounds</span><p>The optimum is 40 bins. What do the bounds FF &lt; 2·Opt and FF ≤ 1.7·Opt + 2 promise?</p>
-<details><summary>Answer</summary><div class="ans"><p>2·40 = 80, so at most 79 bins. 1.7·40 + 2 = 70.</p><p class="final">≤ 79 and ≤ 70 bins</p></div></details></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">difference bound</span><p>Opt = 20 and k = 8. Which answers meet the difference bound: 12, 27, 28 or 29?</p>
+<details><summary>Answer</summary><div class="ans"><p>The bound is |A(I) − 20| ≤ 8, so A(I) must be between 12 and 28.</p><p class="final">12, 27 and 28; not 29</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">XPColor</span><p>XPColor returns 4 for a planar graph G. What can χ(G) be?</p>
+<details><summary>Answer</summary><div class="ans"><p>G is not 2-colorable, so χ(G) ≥ 3. Planar graphs need at most 4 colors.</p><p class="final">χ(G) = 3 or 4, so XPColor is off by at most 1</p></div></details></div>
 <div class="q"><span class="qn">Q3</span><span class="tag">ratio</span><p>A maximization algorithm returns 30 where the optimum is 45. What is R for this instance?</p>
 <details><summary>Answer</summary><div class="ans"><p class="final">R = Opt/A = 45/30 = 1.5</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
-<div class="quiz" data-quiz='[{"q":"Why can no two FF bins both be at most half full?","o":["FF sorts the items","the second bin’s items would have fit in the first","bins hold at most two items"],"a":1,"w":"FF always tries earlier bins first."},{"q":"FFD’s bound is…","o":["1.7·Opt + 2","(11/9)·Opt + 4","2·Opt"],"a":1,"w":"11/9 ≈ 1.22."},{"q":"Running time of FF on n items:","o":["O(n log n)","O(n²)","O(n)"],"a":1,"w":"Each item may scan every open bin."}]'></div>
+<div class="quiz" data-quiz='[{"q": "A difference bound promises…", "o": ["|A(I) − Opt(I)| ≤ k for every instance", "A(I) ≤ k·Opt(I)", "A runs in O(k) time"], "a": 0, "w": "The gap is at most k on every instance."}, {"q": "For a minimization problem, R(A) is…", "o": ["A(I) / Opt(I)", "Opt(I) / A(I)", "A(I) − Opt(I)"], "a": 0, "w": "So R ≥ 1, and closer to 1 is better."}, {"q": "XPColor colors planar graphs with a difference bound of…", "o": ["0", "1", "4"], "a": 1, "w": "If G is not 2-colorable, χ(G) is 3 or 4 and XPColor answers 4."}]'></div>
 </sec>
 <sec id="sources" t="Sources" deep>
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1o_565uQzEFJaPn_LW817JdLWIlJvzNFI/view?usp=sharing"><i>ICS 553 – Approximation Algorithms: The Heist Edition</i></a>, lecture of 5 Oct 2026.</li><li>ICS 553 course notes §14; T. H. Cormen et al., <i>Introduction to Algorithms</i> (CLRS), ch. 35.</li></ul>

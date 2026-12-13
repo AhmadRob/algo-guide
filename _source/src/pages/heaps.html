@@ -1,0 +1,46 @@
+<!--meta {"ghost": "H", "lede": "A <b>heap</b> is an array seen as an almost-complete binary tree, where every parent is at least as large as its children. <b>SIFT-DOWN</b> and <b>SIFT-UP</b> repair it in O(log n), which makes the heap a fast priority queue.", "meta": ["Alsuwaiyel ch. 4"], "diff": 2}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>The heap gives the maximum in O(1) and inserts or deletes in O(log n): the standard priority queue.</span></li><li><span>It is the data structure behind <a href="heapsort.html">heapsort</a>.</span></li></ul>
+</sec>
+<sec id="heaps" t="What a heap is">
+<p>A <g k="g-heap">heap</g> is an almost-complete binary tree: every level is full except perhaps the last, which is filled from the left. We store it in an array H[1..n] with no pointers. The root is H[1]. Node j has its children at <b>2j</b> and <b>2j + 1</b>, and its parent at <b>⌊j/2⌋</b>.</p>
+<div class="rule"><div class="eq">key(H[⌊j/2⌋]) ≥ key(H[j])   for 2 ≤ j ≤ n</div><div class="terms"><div><b>Heap property</b>every parent is at least as large as its children</div><div><b>Root</b>H[1] holds the maximum</div><div><b>Height</b>⌊log n⌋, so every root-to-leaf path is short</div><div><b>Leaves</b>nodes ⌊n/2⌋ + 1 to n</div></div></div>
+<p>This is the <g k="g-heap-property">heap property</g> for a max-heap. A min-heap reverses the inequality. The property says nothing about siblings: the left child may be smaller or larger than the right one.</p>
+</sec>
+<sec id="sift-down" t="SIFT-DOWN">
+<p><g k="g-sift-down">SIFT-DOWN</g>(H, i) repairs a heap when only H[i] may be too small. It compares H[i] with its <b>larger</b> child. If the child is larger, they are interchanged, and the key continues down from the child's position. It stops when the key is at least as large as both children, or when it reaches a leaf.</p>
+<div class="algo"><div class="algo-h"><span class="mono">Alsuwaiyel ch. 4</span>SIFT-DOWN</div><div class="algo-io"><p><b>Input:</b> an array H[1..n] and an index i, 1 ≤ i ≤ n</p><p><b>Output:</b> H[i] moved down, if needed, so that it is not smaller than its children</p></div><ol class="code"><li>done ← false</li><li>if 2i &gt; n then exit   {node i is a leaf}</li><li>repeat</li><li>    i ← 2i</li><li>    if i + 1 ≤ n and key(H[i + 1]) &gt; key(H[i]) then i ← i + 1</li><li>    if key(H[⌊i/2⌋]) &lt; key(H[i]) then interchange H[i] and H[⌊i/2⌋]</li><li>    else done ← true</li><li>    end if</li><li>until 2i &gt; n or done</li></ol></div>
+<p><b>Cost.</b> Each loop moves the key one level down and makes at most 2 comparisons. The tree has height ⌊log n⌋, so SIFT-DOWN makes at most <b>2⌊log n⌋ comparisons</b>: O(log n) time.</p>
+<p>The opposite operation is <g k="g-sift-up">SIFT-UP</g>(H, i): it moves a key that may be too <i>large</i> up, interchanging it with its parent while the parent is smaller. It needs one comparison per level, so it is also O(log n).</p>
+</sec>
+<sec id="try-sift-down" t="Try SIFT-DOWN" noprint>
+<div class="lab" data-widget="sortviz" data-algo="siftdown"></div><p class="mono">"Root too small" sinks the key all the way to a leaf. "Stops halfway" stops when the key is not smaller than its larger child.</p>
+</sec>
+<sec id="other-operations" t="Other heap operations">
+<p>A heap is the usual way to implement a <g k="g-priority-queue">priority queue</g>. Alsuwaiyel lists these operations on a heap of n elements:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Operation</th><th>How</th><th>Time</th></tr></thead><tbody>
+<tr><td>Find the maximum</td><td>read H[1]</td><td>Θ(1)</td></tr>
+<tr><td>INSERT(H, x)</td><td>n ← n + 1; H[n] ← x; SIFT-UP(H, n)</td><td>O(log n)</td></tr>
+<tr><td>DELETE(H, i)</td><td>move H[n] to H[i]; n ← n − 1; SIFT-UP or SIFT-DOWN at i, depending on whether the key went up or down</td><td>O(log n)</td></tr>
+<tr><td>DELETEMAX(H)</td><td>take H[1], then DELETE(H, 1)</td><td>O(log n)</td></tr>
+<tr><td>MAKEHEAP(A)</td><td>SIFT-DOWN from ⌊n/2⌋ down to 1</td><td>Θ(n)</td></tr>
+</tbody></table></div>
+<p>Seen this way, <a href="heapsort.html">heapsort</a> is n − 1 DELETEMAX operations, where each deleted maximum is stored in the slot the heap just gave up.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Comparing with the wrong child.</b> SIFT-DOWN must interchange with the <i>larger</i> child. Swapping with the smaller one can put a smaller key above a larger one.</p></div><div><p><b>Thinking a heap is sorted.</b> The heap property only compares a parent with its children. Siblings, and nodes in different subtrees, can be in any order.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">heap property</span><p>Is [20, 15, 18, 7, 16, 10, 3] a heap? If not, name the first node that breaks the property.</p>
+<details><summary>Answer</summary><div class="ans"><p>Check each parent against its children. Node 1: 20 ≥ 15, 18. Node 2: 15 has children 7 and 16, and 15 &lt; 16.</p><p class="final">No: H[2] = 15 is smaller than its child H[5] = 16</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">SIFT-DOWN</span><p>Apply SIFT-DOWN(A, 1) to A = [3, 17, 15, 10, 9, 8, 12, 4, 6]. Give the result and the number of comparisons.</p>
+<details><summary>Answer</summary><div class="ans"><p>Children 17 and 15: the larger is 17, and 3 &lt; 17, so interchange. At node 2: children 10 and 9, and 3 &lt; 10, interchange. At node 4: children 4 and 6, and 3 &lt; 6, interchange. Node 9 is a leaf.</p><p class="final">[17, 10, 15, 6, 9, 8, 12, 4, 3], 6 comparisons, 3 interchanges</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">priority queue</span><p>Insert 14 into the heap [16, 9, 10, 3, 5]. Which operation is used, and what is the result?</p>
+<details><summary>Answer</summary><div class="ans"><p>Put 14 at H[6], then SIFT-UP. Its parent is H[3] = 10 &lt; 14, interchange → [16, 9, 14, 3, 5, 10]. Its new parent is H[1] = 16 ≥ 14, stop.</p><p class="final">SIFT-UP: [16, 9, 14, 3, 5, 10]</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "In the array form of a heap, the children of node j are at…", "o": ["2j and 2j + 1", "j + 1 and j + 2", "⌊j/2⌋ and ⌈j/2⌉"], "a": 0, "w": "The parent of j is ⌊j/2⌋."}, {"q": "SIFT-DOWN on a heap of n elements makes at most…", "o": ["⌊log n⌋ comparisons", "2⌊log n⌋ comparisons", "n − 1 comparisons"], "a": 1, "w": "Two comparisons per level: one between the children, one with the larger child."}, {"q": "INSERT into a heap uses…", "o": ["SIFT-UP, O(log n)", "SIFT-DOWN, O(1)", "MAKEHEAP, Θ(n)"], "a": 0, "w": "Put x at H[n + 1] and let it rise."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 4 (heaps: SIFT-UP, SIFT-DOWN, INSERT, DELETE, MAKEHEAP, HEAPSORT).</li></ul>
+</sec>

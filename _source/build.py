@@ -388,6 +388,8 @@ SPLIT = {
     "simple-sorts": ("Selection, insertion and bubble sort", ["selection-sort", "insertion-sort", "bubble-sort"]),
     "sat-3sat": ("Circuit-SAT, SAT and 3SAT", ["circuit-sat", "sat-to-3sat"]),
     "clique-vc-is": ("Clique, vertex cover and independent set", ["clique", "independent-set", "vertex-cover"]),
+    "pattern-matching-selection": ("Pattern matching and selection", ["pattern-matching", "quickselect"]),
+    "matching-algorithms": ("Bipartite matching algorithms", ["matching-by-flow", "hungarian-tree"]),
 }
 
 def gen_hubs():

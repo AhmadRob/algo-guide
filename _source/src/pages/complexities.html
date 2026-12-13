@@ -40,8 +40,8 @@
 <section class="blk" id="approximation"><div class="sh"><span class="mono">Part 4</span><h2>Approximation</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Guarantee</th><th>Time</th></tr></thead><tbody>
 <tr><td><a href="approximation-algorithms.html#difference-bound">XPColor</a></td><td>planar coloring</td><td>difference ≤ 1</td><td>polynomial</td></tr>
-<tr><td><a href="approximation-algorithms.html#first-fit">First Fit</a></td><td>bin packing</td><td>&lt; 2·Opt; ≤ 1.7·Opt + 2</td><td>O(n²)</td></tr>
-<tr><td><a href="approximation-algorithms.html#ffd">FFD</a></td><td>bin packing</td><td>≤ (11/9)·Opt + 4</td><td>O(n²)</td></tr>
+<tr><td><a href="bin-packing.html#first-fit">First Fit</a></td><td>bin packing</td><td>&lt; 2·Opt; ≤ 1.7·Opt + 2</td><td>O(n²)</td></tr>
+<tr><td><a href="bin-packing.html#ffd">FFD</a></td><td>bin packing</td><td>≤ (11/9)·Opt + 4</td><td>O(n²)</td></tr>
 <tr><td><a href="approximate-vertex-cover.html#best-fit">BF / BFD</a></td><td>bin packing</td><td>17/10 / 11/9</td><td></td></tr>
 <tr><td><a href="approximate-vertex-cover.html#vertex-cover">Greedy VC</a></td><td>vertex cover</td><td>unbounded</td><td></td></tr>
 <tr><td><a href="approximate-vertex-cover.html#vertex-cover">XVC</a></td><td>vertex cover</td><td>R = 2</td><td></td></tr>
@@ -61,8 +61,8 @@
 <tr><td><a href="randomized-algorithms.html#above-median">Above the median</a></td><td>Monte Carlo</td><td>Θ(log n) with k = log n</td><td>1/2<sup>k</sup> = 1/n</td></tr>
 <tr><td><a href="randomized-algorithms.html#randomized-quicksort">Randomized quicksort</a></td><td>Las Vegas</td><td>expected Θ(n log n); worst Θ(n²)</td><td>none</td></tr>
 <tr><td><a href="randomized-algorithms.html#string-equality">String equality</a></td><td>Monte Carlo</td><td>O(log p) bits sent</td><td>false match</td></tr>
-<tr><td><a href="pattern-matching-selection.html#randomized-matching">Pattern matching</a></td><td>Monte Carlo</td><td>expected O(n + m)</td><td>false match</td></tr>
-<tr><td><a href="pattern-matching-selection.html#quickselect">QuickSelect</a></td><td>Las Vegas</td><td>expected Θ(n), 4n comparisons; worst Θ(n²)</td><td>none</td></tr>
+<tr><td><a href="pattern-matching.html#randomized-matching">Pattern matching</a></td><td>Monte Carlo</td><td>expected O(n + m)</td><td>false match</td></tr>
+<tr><td><a href="quickselect.html#quickselect">QuickSelect</a></td><td>Las Vegas</td><td>expected Θ(n), 4n comparisons; worst Θ(n²)</td><td>none</td></tr>
 <tr><td><a href="primality-test.html#modexp">ModExp</a></td><td>deterministic</td><td>Θ(log m) multiplications; Θ(log³ n)</td><td></td></tr>
 <tr><td><a href="primality-test.html#prime-test">Prime-Test</a></td><td>Monte Carlo</td><td>Θ(log³ n) per try</td><td>≤ 1/2 per try (not Carmichael); (1/2)<sup>k</sup> after k</td></tr>
 </tbody></table></div>
@@ -74,7 +74,7 @@
 <tr><td><a href="mpla.html#mpla">MPLA</a></td><td>max flow</td><td>shortest path, phases</td><td>O(n·m²)</td></tr>
 <tr><td><a href="dinic-mpm.html#blocking-flows">Dinic's</a></td><td>max flow</td><td>blocking flows</td><td>O(m·n²)</td></tr>
 <tr><td><a href="dinic-mpm.html#blocking-flows">MPM</a></td><td>max flow</td><td></td><td>O(n³)</td></tr>
-<tr><td><a href="matching-algorithms.html#bimatch1">BIMATCH1</a></td><td>bipartite matching</td><td>max flow, capacities 1</td><td>O(n³) with MPM</td></tr>
+<tr><td><a href="matching-by-flow.html#bimatch1">BIMATCH1</a></td><td>bipartite matching</td><td>max flow, capacities 1</td><td>O(n³) with MPM</td></tr>
 <tr><td><a href="closing-remarks.html#bimatch2">BIMATCH2</a></td><td>bipartite matching</td><td>Hungarian trees by BFS</td><td>O(n·m) = O(n³)</td></tr>
 <tr><td><a href="closing-remarks.html#remarks">Hopcroft–Karp</a></td><td>bipartite matching</td><td></td><td>O(n<sup>2.5</sup>)</td></tr>
 <tr><td><a href="closing-remarks.html#remarks">GMatching</a></td><td>general matching</td><td></td><td>O(n·m) = O(n³)</td></tr>

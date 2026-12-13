@@ -550,7 +550,7 @@
  {
   "hw": 4,
   "q": "2",
-  "slug": "approximation-algorithms",
+  "slug": "bin-packing",
   "t": "Bin packing heuristics",
   "q_html": "Items 0.50, 0.52, 0.55, 0.41, 0.40, 0.10, 0.42. (a) Pack with FF, BF and FFD and give each ratio. (b) Give an instance with FF(I) ≥ 1.5·Opt(I). (c) Find the smallest N so that BFD has ratio 1.25 whenever Opt(I) ≥ N.",
   "a": "<p>The sizes sum to 2.90, so Opt ≥ 3, and {0.55, 0.42}, {0.52, 0.41}, {0.50, 0.40, 0.10} shows Opt = 3.</p><p>(a) FF: {0.50, 0.41}, {0.52, 0.40}, {0.55, 0.10}, {0.42} = 4. BF: {0.50, 0.10}, {0.52, 0.40}, {0.55, 0.41}, {0.42} = 4. FFD packs the optimal 3 bins.</p><p>(b) 0.3, 0.3, 0.7, 0.7: FF uses 3 bins, Opt = 2. (c) BFD ≤ (11/9)·Opt + 4 ≤ (5/4)·Opt ⇔ 4 ≤ Opt/36 ⇔ Opt ≥ 144.</p>",
@@ -1017,7 +1017,7 @@
  {
   "hw": 5,
   "q": "9",
-  "slug": "matching-algorithms",
+  "slug": "hungarian-tree",
   "t": "Hungarian tree method",
   "q_html": "Apply the Hungarian tree method to the bipartite graph below (X = odd, Y = even).",
   "a": "<p>Roots in order 1, 3, …, 15. Trees 1, 3, 5 and 7 reach free vertices directly: 1–2, 3–6, 5–10, 7–4. Root 9 reaches 8 through 9 6 3 8. Roots 11 and 13 take 16 and 12.</p><p>Root 15 needs the long path 15 16 11 8 3 6 9 10 5 2 1 4 7 14, and M ⊕ p gives |M| = 8. No tree got stuck, so no Hungarian tree occurred.</p>",

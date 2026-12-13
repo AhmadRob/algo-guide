@@ -18,7 +18,7 @@
 <sec id="remarks" t="Closing remarks on chapter 16">
 <ol><li><b>Alg. GMatching</b> (for general graphs) finds a max matching in <b>O(n·m) = O(n³)</b> (§16.5).</li><li><b>Alg. BIMATCH3</b>, by <g k="g-hopcroft-karp">Hopcroft and Karp</g>, finds a max matching in bipartite graphs in <b>O(n<sup>2.5</sup>)</b> (§16.6). (The notes spell the name "Hoperfort"; it is Hopcroft.)</li></ol>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Graph</th><th>Time</th><th>Idea</th></tr></thead><tbody>
-<tr><td><a href="matching-algorithms.html#bimatch1">BIMATCH1</a></td><td>bipartite</td><td>O(n³) with MPM</td><td>max flow with every capacity 1</td></tr>
+<tr><td><a href="matching-by-flow.html#bimatch1">BIMATCH1</a></td><td>bipartite</td><td>O(n³) with MPM</td><td>max flow with every capacity 1</td></tr>
 <tr><td>BIMATCH2 (Hungarian tree)</td><td>bipartite</td><td>O(n·m) = O(n³)</td><td>grow alternating path trees by BFS; augment or remove</td></tr>
 <tr><td>BIMATCH3 (Hopcroft–Karp)</td><td>bipartite</td><td>O(n<sup>2.5</sup>)</td><td>§16.6</td></tr>
 <tr><td>GMatching</td><td>general</td><td>O(n·m) = O(n³)</td><td>§16.5</td></tr>

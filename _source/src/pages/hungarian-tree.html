@@ -1,0 +1,38 @@
+<!--meta {"ghost": "apt", "lede": "The <b>Hungarian tree method</b> finds a maximum bipartite matching directly. From a free vertex it grows an <b>alternating path tree</b>. If the tree reaches a free vertex, M grows by 1. If the tree is blocked, it is a Hungarian tree: no augmenting path starts at its root.", "meta": ["Lecture 2 Dec 2026", "§16.4"], "diff": 3}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>It finds a maximum matching without building a flow network.</span></li><li><span>It grows M by one augmenting path at a time, and a theorem says exactly when to stop.</span></li></ul>
+</sec>
+<sec id="theorem" t="When is a matching maximum?">
+<div class="thm"><span class="mono">Theorem</span><p>M is a max matching <b>if and only if</b> it has <b>no augmenting path</b>.</p></div>
+<p>If an augmenting path exists, M ⊕ p is bigger, so M was not max. The theorem says the other direction holds too: when no augmenting path is left, you can stop.</p>
+</sec>
+<sec id="hungarian" t="The Hungarian tree method (§16.4)">
+<div class="algo"><div class="algo-h"><span class="mono">Alg.</span>Hungarian tree method</div><ol class="code wrap"><li>Let M be any matching (it could be empty).</li><li>Find an augmenting path p.</li><li>M ← M ⊕ p. By the lemma, this grows M by 1.</li><li>Repeat 2–3 until there is no augmenting path.</li><li>Return M: it is max by the theorem.</li></ol></div>
+<p>An <b>alternating path tree</b> (apt) is a rooted tree in which every root-to-leaf path is alternating with respect to M. To grow one in bipartite G = (X ∪ Y, E) with matching M:</p>
+<ol><li>Choose a free r ∈ X and add it to the tree T. Label (r, outer).</li><li>From r, add each y ∈ Y adjacent to r. Label (y, inner).</li><li>For each such y, add its matching edge (y, z) to T. Label (z, outer).</li><li>Repeat from the outer vertices until the tree cannot grow (<b>blocked</b>), or a <b>free y</b> is found. A free y means the path from r to y is an augmenting path.</li></ol>
+<div class="defn"><span class="mono">Definition</span><p>If the leaves of an apt are matched and the apt is blocked, it is a <g k="g-hungarian-tree">Hungarian tree</g>: no augmenting path starts at its root.</p></div>
+</sec>
+<sec id="example" t="Example from the notes">
+<p>X = {a, c, e, g, i}, Y = {b, d, f, h, j}. The starting matching has a–b, d–e and f–g, so |M| = 3. (The full graph in the notes is hand-drawn; the lab below uses every edge the method touches.)</p>
+<ul><li><b>Root r = c:</b> c's neighbours b, d, f are inner; their partners a, e, g are outer. a is blocked, but g reaches j, which is <b>free</b>. Augmenting path <b>p = c, f, g, j</b>.</li><li><b>M ← M ⊕ p:</b> f–g leaves M; c–f and g–j join. |M| = 4.</li><li><b>Root r = i:</b> i → f, matched to c; c → b and d, matched to a and e. The tree is blocked and its leaves are matched: a <b>Hungarian tree</b>, so no augmenting path starts at i.</li><li><b>Done:</b> no more free r ∈ X. M = {a–b, d–e, c–f, g–j}, |M| = 4.</li></ul>
+</sec>
+<sec id="try-it" t="Try it" noprint>
+<div class="lab" data-widget="bimatch" data-g="notes"></div><p class="mono">Blue rings are outer vertices, teal rings inner ones. Thick edges are in M.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Starting a tree from a matched vertex.</b> The root must be free.</p></div><div><p><b>Labeling Y vertices outer.</b> In a bipartite apt, Y vertices are inner and their partners in X are outer.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">theorem</span><p>A matching has no augmenting path. What can you conclude?</p>
+<details><summary>Answer</summary><div class="ans"><p class="final">It is a maximum matching</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">labels</span><p>In a bipartite alternating path tree with a free root r ∈ X, which vertices are inner and which are outer?</p>
+<details><summary>Answer</summary><div class="ans"><p>Every y ∈ Y reached from an outer vertex is inner. Its matched partner z ∈ X joins the tree as outer, and the tree grows again from z.</p><p class="final">Y vertices are inner; their partners in X are outer</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">augment</span><p>A tree reaches a free vertex y ∈ Y. What happens next?</p>
+<details><summary>Answer</summary><div class="ans"><p>The tree path from r to y alternates and starts and ends at free vertices, so it is an augmenting path p.</p><p class="final">M ← M ⊕ p, and |M| grows by 1</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "A Hungarian tree means…", "o": ["an augmenting path was found", "no augmenting path starts at its root", "M is perfect"], "a": 1, "w": "Blocked with matched leaves."}, {"q": "M is maximum iff…", "o": ["it is perfect", "it has no augmenting path", "it has no alternating cycle"], "a": 1, "w": "The theorem."}, {"q": "An alternating path tree starts at…", "o": ["a free vertex of X", "a matched vertex", "any vertex of Y"], "a": 0, "w": "The root must be free."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1M69OQkc9UnMJ5kaYTw3kIsLLRdG1ACTQ/view?usp=sharing"><i>ICS 553 – Matching Algorithms: The Heist Edition</i></a>, lecture of 2 Dec 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §16.3, §16.4, Algorithm 16.1.</li></ul>
+</sec>

@@ -70,8 +70,12 @@
     "title": "Quicksort"
    },
    {
+    "slug": "heaps",
+    "title": "Heaps"
+   },
+   {
     "slug": "heapsort",
-    "title": "Heapsort"
+    "title": "MAKEHEAP and heapsort"
    },
    {
     "slug": "sorting-compared",
@@ -134,6 +138,10 @@
     "title": "Approximation algorithms"
    },
    {
+    "slug": "bin-packing",
+    "title": "Bin packing: FF and FFD"
+   },
+   {
     "slug": "approximate-vertex-cover",
     "title": "Approximate vertex cover"
    },
@@ -172,8 +180,12 @@
     "title": "Randomized algorithms"
    },
    {
-    "slug": "pattern-matching-selection",
-    "title": "Pattern matching and selection"
+    "slug": "pattern-matching",
+    "title": "Randomized pattern matching"
+   },
+   {
+    "slug": "quickselect",
+    "title": "QuickSelect"
    },
    {
     "slug": "primality-test",
@@ -210,8 +222,12 @@
     "title": "Matching"
    },
    {
-    "slug": "matching-algorithms",
-    "title": "Bipartite matching algorithms"
+    "slug": "matching-by-flow",
+    "title": "Matching by network flow"
+   },
+   {
+    "slug": "hungarian-tree",
+    "title": "The Hungarian tree method"
    },
    {
     "slug": "closing-remarks",

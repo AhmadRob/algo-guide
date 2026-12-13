@@ -17,7 +17,7 @@
 <p>Radix sort is Θ(kn) for k-digit numbers. It is not comparison-based, so the n log n lower bound does not apply to it.</p>
 </sec>
 <sec id="heap-sort" t="A note on heap sort" deep>
-<p>The ICS 553 notes list heap sort only as "to be studied later". It now has <a href="heapsort.html">its own page</a>, based on Alsuwaiyel ch. 4. In short, MAKEHEAP builds a heap in Θ(n), and n − 1 SIFT-DOWNs of O(log n) each finish the sort. It is the only sort here that is Θ(n log n) in the worst case <i>and</i> in place. The price is that it is not stable and, in practice, usually slower than quicksort.</p>
+<p>The ICS 553 notes list heap sort only as "to be studied later". It now has two pages, based on Alsuwaiyel ch. 4: <a href="heaps.html">heaps</a>, and <a href="heapsort.html">MAKEHEAP and heapsort</a>. In short, MAKEHEAP builds a heap in Θ(n), and n − 1 SIFT-DOWNs of O(log n) each finish the sort. It is the only sort here that is Θ(n log n) in the worst case <i>and</i> in place. The price is that it is not stable and, in practice, usually slower than quicksort.</p>
 </sec>
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">choose</span><p>You must sort 10 million records with a guaranteed n log n time and very little extra memory. Which sort from the table?</p>

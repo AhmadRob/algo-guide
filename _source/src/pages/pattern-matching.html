@@ -1,0 +1,37 @@
+<!--meta {"ghost": "I(x)", "lede": "To find a pattern Y in a text X, compare short <b>fingerprints</b> I(x) mod p of each window instead of whole strings. Each window's fingerprint comes from the previous one in O(1), so the expected time is O(n + m).", "meta": ["Lecture 2 Nov 2026", "§13.12"], "diff": 2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 7"><p>The Fox searches a long security log for one short code (pattern matching), then picks the k-th lightest crate in the warehouse without sorting them all (selection). Both jobs get faster with a coin flip.</p></story><ul class="why"><li><span>Fingerprinting turns an O(nm) search into an expected O(n) one with a few lines of code.</span></li><li><span>It is a Monte Carlo algorithm: always fast, with a small chance of a false match.</span></li></ul>
+</sec>
+<sec id="pattern-matching" t="Pattern matching (§13.12)">
+<p>Given a text X = x₁x₂…x<sub>n</sub> and a pattern Y = y₁y₂…y<sub>m</sub>, with m ≤ n, does X contain Y? Assume the alphabet Σ = {0, 1}.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Approach</th><th>Time</th><th>Why</th></tr></thead><tbody>
+<tr><td>Brute force</td><td>O(n·m)</td><td>about n − m windows of size m, so time ≤ (n − m)·m</td></tr>
+<tr><td>A complicated deterministic algorithm</td><td>O(n + m) = O(n)</td><td>fast, but hard to build</td></tr>
+<tr><td>Randomized</td><td>O(n + m) = O(n) expected</td><td>simple: compare short fingerprints</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="randomized-matching" t="Randomized pattern matching">
+<p>Use the <a href="randomized-algorithms.html#string-equality">fingerprints from string equality</a>: I<sub>p</sub>(x) = I(x) mod p.</p>
+<ul><li>Each window X(j) = x<sub>j</sub> x<sub>j+1</sub> … x<sub>j+m−1</sub> is tested against Y by checking <b>I<sub>p</sub>(X(j)) = I<sub>p</sub>(Y)</b>.</li><li>Computing I<sub>p</sub>(X(j+1)) from I<sub>p</sub>(X(j)) takes <b>O(1)</b>:</li></ul>
+<div class="rule"><div class="eq"><span style="font-size:.85em"><var>I<sub>p</sub></var>(<var>X</var>(<var>j</var>+1)) = 2·<var>I<sub>p</sub></var>(<var>X</var>(<var>j</var>)) − 2<sup><var>m</var></sup>·<var>x<sub>j</sub></var> + <var>x<sub>j+m</sub></var> (mod <var>p</var>)</span></div></div>
+<p><b>Why O(1)?</b> Moving the window one step right is three small operations on a binary number. Doubling shifts every bit one place left. The old first bit x<sub>j</sub> now sits in position m, worth 2<sup>m</sup>, so subtracting 2<sup>m</sup>·x<sub>j</sub> drops it. Adding x<sub>j+m</sub> brings in the new last bit. 2<sup>m</sup> mod p is computed once at the start.</p>
+<p>So the total expected running time is <b>O(n + m) = O(n)</b>. As with string equality, matching fingerprints can be a false match.</p>
+</sec>
+<sec id="try-matching" t="Try pattern matching" noprint>
+<div class="lab" data-widget="fingerprint"></div><p class="mono">X = 10110, Y = 110, p = 5. Try X = 10100, Y = 101, p = 3 to see a false match at position 2.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Recomputing each window's fingerprint from scratch.</b> That costs O(m) per window and gives O(nm) again.</p></div><div><p><b>Trusting every fingerprint match.</b> Equal fingerprints can come from different strings. That is the false match, and it is why the answer can be wrong.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">fingerprint</span><p>X = 10110, Y = 110, p = 5. Compute I<sub>p</sub> of every window using the sliding formula.</p>
+<details><summary>Answer</summary><div class="ans"><p>X(1) = 101 = 5 → 0. X(2) = 2·5 − 8·1 + 1 = 3 → 3. X(3) = 2·3 − 8·0 + 0 = 6 → 1. I<sub>p</sub>(Y) = 6 mod 5 = 1.</p><p class="final">0, 3, 1: match at position 3 (a real one)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">cost</span><p>Why is brute-force pattern matching O(nm)?</p>
+<details><summary>Answer</summary><div class="ans"><p>About n − m windows, each compared in up to m steps.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "Updating the window fingerprint costs…", "o": ["O(m)", "O(1)", "O(log n)"], "a": 1, "w": "Double, drop the old bit, add the new one."}, {"q": "Equal fingerprints for X(j) and Y mean…", "o": ["X(j) = Y for sure", "X(j) = Y, or a false match", "X(j) ≠ Y"], "a": 1, "w": "Different strings can have the same value mod p."}, {"q": "Expected running time of randomized pattern matching:", "o": ["O(nm)", "O(n + m)", "O(m log n)"], "a": 1, "w": "O(m) for the first fingerprints, then O(1) per window."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1Wy6ODnM2xVMnsh2rTPCYTW6esZXXp-sU/view?usp=sharing"><i>ICS 553 – Pattern Matching and Selection: The Heist Edition</i></a>, lecture of 2 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §13.5, §13.12, p. 346.</li></ul>
+</sec>

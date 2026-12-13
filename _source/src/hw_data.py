@@ -204,7 +204,7 @@ add(4, "1d–e", "approximation-schemes", "PAS vs FPAS",
     "<p>(d) Both reach ratio 1 + ε. A PAS is polynomial in n for each fixed ε, but may be exponential in 1/ε, such as O(n<sup>1/ε</sup>). An FPAS is polynomial in both n and 1/ε.</p>"
     "<p>(e) 1 + ε = 1.2 gives ε = 0.2. The guide's subset-sum FPAS runs in Θ(n²/ε) = Θ(5n²). The CLRS trimming version, O(n² ln t / ε), gives O(n² log t).</p>",
     "ε = 0.2: Θ(n²/ε) = Θ(5n²) = Θ(n²)")
-add(4, "2", "approximation-algorithms", "Bin packing heuristics",
+add(4, "2", "bin-packing", "Bin packing heuristics",
     "Items 0.50, 0.52, 0.55, 0.41, 0.40, 0.10, 0.42. (a) Pack with FF, BF and FFD and give each ratio. (b) Give an instance with FF(I) ≥ 1.5·Opt(I). (c) Find the smallest N so that BFD has ratio 1.25 whenever Opt(I) ≥ N.",
     "<p>The sizes sum to 2.90, so Opt ≥ 3, and {0.55, 0.42}, {0.52, 0.41}, {0.50, 0.40, 0.10} shows Opt = 3.</p>"
     "<p>(a) FF: {0.50, 0.41}, {0.52, 0.40}, {0.55, 0.10}, {0.42} = 4. BF: {0.50, 0.10}, {0.52, 0.40}, {0.55, 0.41}, {0.42} = 4. FFD packs the optimal 3 bins.</p>"
@@ -296,7 +296,7 @@ add(5, "8", "mca", "Maximum-bottleneck path in a DAG",
     "Give an efficient algorithm for an s–t path of maximum bottleneck capacity in a directed acyclic graph.",
     "<p>Topologically sort. Set B[s] = ∞ and B[v] = 0 otherwise. For each u in order and each edge (u, v): if min(B[u], c(u, v)) &gt; B[v], set B[v] to it and pred[v] = u. Follow pred from t. Every edge into u comes earlier in the order, so B[u] is final when it is used.</p>",
     "DP in topological order: O(n + m)")
-add(5, "9", "matching-algorithms", "Hungarian tree method",
+add(5, "9", "hungarian-tree", "Hungarian tree method",
     "Apply the Hungarian tree method to the bipartite graph below (X = odd, Y = even).",
     "<p>Roots in order 1, 3, …, 15. Trees 1, 3, 5 and 7 reach free vertices directly: 1–2, 3–6, 5–10, 7–4. Root 9 reaches 8 through 9 6 3 8. Roots 11 and 13 take 16 and 12.</p>"
     "<p>Root 15 needs the long path 15 16 11 8 3 6 9 10 5 2 1 4 7 14, and M ⊕ p gives |M| = 8. No tree got stuck, so no Hungarian tree occurred.</p>",

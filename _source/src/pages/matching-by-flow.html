@@ -1,0 +1,28 @@
+<!--meta {"ghost": "X|Y", "lede": "In a <b>bipartite</b> graph, a maximum matching is a maximum flow in disguise. <b>BIMATCH1</b> directs every edge from X to Y, adds a source and a sink, gives every edge capacity 1, and reads the matching from the flow.", "meta": ["Lecture 2 Dec 2026", "§16.3", "Algorithm 16.1"], "diff": 2}-->
+<sec id="why-it-matters" t="Why it matters">
+<story t="The heist, part 13"><p>The crew now splits into two groups: drivers (X) and safecrackers (Y). Every team is one driver plus one safecracker who trust each other. The Fox wants as many teams as possible.</p></story><ul class="why"><li><span>Assigning workers to jobs, students to projects or drivers to riders are all bipartite matching.</span></li><li><span>BIMATCH1 shows the power of reductions in the other direction: a new problem solved by an old algorithm.</span></li></ul>
+</sec>
+<sec id="bipartite" t="Bipartite graphs">
+<div class="defn"><span class="mono">Definition</span><p>G = (V, E) is <g k="g-bipartite">bipartite</g> if V can be split into X and Y such that every edge (a, b) has a and b in different parts. Every edge joins a driver to a safecracker; none joins two drivers.</p></div>
+<p>Examples: K₃,₂ and the 3 × 4 grid are bipartite; a 5-cycle is not (an odd cycle cannot alternate sides). Matching in a bipartite graph can be solved in polynomial time, by two methods: network flow (this page) and the <a href="hungarian-tree.html">Hungarian tree method</a>.</p>
+</sec>
+<sec id="bimatch1" t="Matching by network flow (§16.3)">
+<div class="algo"><div class="algo-h"><span class="mono">Algorithm 16.1</span>BIMATCH1 · input bipartite G = (X ∪ Y, E), output a maximum matching M</div><ol class="code wrap"><li>Direct all edges of G from X to Y.</li><li>Add a source s and an edge (s, x) for each x ∈ X.</li><li>Add a sink t and an edge (y, t) for each y ∈ Y.</li><li>Give every directed edge capacity c(u, v) = 1.</li><li>Find a max flow. M is the set of X → Y edges carrying one unit, so |M| = |f|.</li></ol></div>
+<p><b>Running time:</b> building M from f is O(m); finding f depends on the max-flow algorithm, O(n³) with MPM. Total <b>O(n³)</b>, with n = |X| + |Y| and m ≤ |X|·|Y|.</p>
+<div class="lab no-print" data-widget="maxflow" data-modes="mpla,ff" data-nets="bip"></div>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Forgetting the unit capacities</b> in BIMATCH1: they are what stop a vertex from being matched twice.</p></div><div><p><b>Using a graph that is not bipartite.</b> BIMATCH1 needs the two sides X and Y to direct the edges from X to Y. General graphs need other methods.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">BIMATCH1</span><p>X = {x1, x2, x3}, Y = {y1, y2, y3}, edges x1y1, x1y2, x2y1, x3y2, x3y3. Build the network and give a max matching.</p>
+<details><summary>Answer</summary><div class="ans"><p>s → x1, x2, x3; X → Y edges as given; y1, y2, y3 → t; all capacities 1. One max flow sends x1→y2, x2→y1, x3→y3.</p><p class="final">M = {x1y2, x2y1, x3y3}, |M| = 3 (perfect)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">bipartite</span><p>Is a 6-cycle bipartite? A 7-cycle?</p>
+<details><summary>Answer</summary><div class="ans"><p>An even cycle alternates sides; an odd one cannot.</p><p class="final">6-cycle: yes. 7-cycle: no.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q": "In BIMATCH1, every edge gets capacity…", "o": ["1", "|X|", "the edge weight"], "a": 0, "w": "So each vertex is matched at most once."}, {"q": "Running time of BIMATCH1 with MPM:", "o": ["O(n²)", "O(n³)", "O(nm²)"], "a": 1, "w": "The max flow dominates; building M from f is O(m)."}, {"q": "Which graph is not bipartite?", "o": ["a 6-cycle", "the 3 × 4 grid", "a 5-cycle"], "a": 2, "w": "An odd cycle cannot alternate sides."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1M69OQkc9UnMJ5kaYTw3kIsLLRdG1ACTQ/view?usp=sharing"><i>ICS 553 – Matching Algorithms: The Heist Edition</i></a>, lecture of 2 Dec 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §16.3, §16.4, Algorithm 16.1.</li></ul>
+</sec>

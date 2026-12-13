@@ -1,22 +1,15 @@
-<!--meta {"ghost":"H","lede":"A <b>heap</b> is an array seen as a nearly complete binary tree, where every parent is at least as large as its children. <b>MAKEHEAP</b> builds one in Θ(n). <b>HEAPSORT</b> then moves the maximum to the end n − 1 times, for Θ(n log n) in every case and Θ(1) extra space.","meta":["Alsuwaiyel ch. 4"],"diff":2}-->
+<!--meta {"ghost": "H↓", "lede": "<b>MAKEHEAP</b> turns any array into a <a href=\"heaps.html\">heap</a> in Θ(n). <b>HEAPSORT</b> then moves the maximum to the end n − 1 times, for Θ(n log n) in every case and Θ(1) extra space.", "meta": ["Alsuwaiyel ch. 4"], "diff": 2}-->
 <sec id="why-it-matters" t="Why it matters">
-<ul class="why"><li><span>Heapsort is Θ(n log n) even in the worst case, like merge sort, but it sorts in place, like quicksort.</span></li><li><span>The heap is also the standard priority queue: it finds the maximum in O(1) and inserts or deletes in O(log n).</span></li></ul>
+<ul class="why"><li><span>Heapsort is Θ(n log n) even in the worst case, like merge sort, but it sorts in place, like quicksort.</span></li><li><span>MAKEHEAP shows why counting carefully matters: n/2 calls of O(log n) each add up to only Θ(n).</span></li></ul>
 </sec>
-<sec id="heaps" t="What a heap is">
-<p>A <g k="g-heap">heap</g> is an almost-complete binary tree: every level is full except perhaps the last, which is filled from the left. We store it in an array H[1..n] with no pointers. The root is H[1]. Node j has its children at <b>2j</b> and <b>2j + 1</b>, and its parent at <b>⌊j/2⌋</b>.</p>
-<div class="rule"><div class="eq">key(H[⌊j/2⌋]) ≥ key(H[j])   for 2 ≤ j ≤ n</div><div class="terms"><div><b>Heap property</b>every parent is at least as large as its children</div><div><b>Root</b>H[1] holds the maximum</div><div><b>Height</b>⌊log n⌋, so every root-to-leaf path is short</div><div><b>Leaves</b>nodes ⌊n/2⌋ + 1 to n</div></div></div>
-<p>This is the <g k="g-heap-property">heap property</g> for a max-heap. A min-heap reverses the inequality. The property says nothing about siblings: the left child may be smaller or larger than the right one.</p>
-</sec>
-<sec id="sift-down" t="SIFT-DOWN">
-<p><g k="g-sift-down">SIFT-DOWN</g>(H, i) repairs a heap when only H[i] may be too small. It compares H[i] with its <b>larger</b> child. If the child is larger, they are interchanged, and the key continues down from the child's position. It stops when the key is at least as large as both children, or when it reaches a leaf.</p>
-<div class="algo"><div class="algo-h"><span class="mono">Alsuwaiyel ch. 4</span>SIFT-DOWN</div><div class="algo-io"><p><b>Input:</b> an array H[1..n] and an index i, 1 ≤ i ≤ n</p><p><b>Output:</b> H[i] moved down, if needed, so that it is not smaller than its children</p></div><ol class="code"><li>done ← false</li><li>if 2i &gt; n then exit   {node i is a leaf}</li><li>repeat</li><li>    i ← 2i</li><li>    if i + 1 ≤ n and key(H[i + 1]) &gt; key(H[i]) then i ← i + 1</li><li>    if key(H[⌊i/2⌋]) &lt; key(H[i]) then interchange H[i] and H[⌊i/2⌋]</li><li>    else done ← true</li><li>    end if</li><li>until 2i &gt; n or done</li></ol></div>
-<p><b>Cost.</b> Each loop moves the key one level down and makes at most 2 comparisons. The tree has height ⌊log n⌋, so SIFT-DOWN makes at most <b>2⌊log n⌋ comparisons</b>: O(log n) time.</p>
-<p>The opposite operation is <g k="g-sift-up">SIFT-UP</g>(H, i): it moves a key that may be too <i>large</i> up, interchanging it with its parent while the parent is smaller. It needs one comparison per level, so it is also O(log n).</p>
+<sec id="recall" t="Recall: heaps">
+<p>A <a href="heaps.html">heap</a> stores an almost-complete binary tree in A[1..n]: node j has children 2j and 2j + 1, and every parent is at least as large as its children. <b>SIFT-DOWN</b>(A, i) lets a too-small key at node i sink by interchanging it with its larger child, in at most 2⌊log n⌋ comparisons.</p>
 </sec>
 <sec id="makeheap" t="MAKEHEAP">
 <p><g k="g-makeheap">MAKEHEAP</g> turns an arbitrary array into a heap. The nodes ⌊n/2⌋ + 1 to n are leaves, and a single leaf is already a heap. So it calls SIFT-DOWN on the remaining nodes from the bottom up: from ⌊n/2⌋ down to 1. When node i is processed, both of its subtrees are already heaps, so one SIFT-DOWN makes the subtree at i a heap.</p>
 <div class="algo"><div class="algo-h"><span class="mono">Alsuwaiyel ch. 4</span>MAKEHEAP</div><div class="algo-io"><p><b>Input:</b> an array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] transformed into a heap</p></div><ol class="code"><li>for i ← ⌊n/2⌋ downto 1</li><li>    SIFT-DOWN(A, i)</li><li>end for</li></ol></div>
 <p><b>Why it is Θ(n), not Θ(n log n).</b> A node at height h sinks at most h levels, at 2 comparisons each. At most about n/2<sup>h+1</sup> nodes have height h. So the total is at most Σ<sub>h≥1</sub> 2h · n/2<sup>h+1</sup> = n Σ<sub>h≥1</sub> h/2<sup>h</sup> = 2n. Most nodes are near the bottom, where sifting is cheap. Alsuwaiyel states the count C(n) of element comparisons as <b>n − 1 ≤ C(n) &lt; 4n</b>, so MAKEHEAP is Θ(n) time and Θ(1) space.</p>
+<div class="lab" data-widget="sortviz" data-algo="makeheap"></div><p class="mono">Try "Reversed (already a heap)": every SIFT-DOWN stops at once, so MAKEHEAP makes few comparisons.</p>
 <div class="tip"><p><b>Another way to build a heap.</b> Inserting the n elements one by one, each with SIFT-UP, also works. But it costs O(n log n), because the many nodes near the bottom may travel all the way up.</p></div>
 </sec>
 <sec id="heapsort" t="HEAPSORT">
@@ -39,34 +32,19 @@
 </tbody></table></div>
 <p>MAKEHEAP used 7 comparisons, and the whole sort used 15. The bold part at the end of the array is sorted and is no longer in the heap.</p>
 </sec>
-<sec id="other-operations" t="Other heap operations">
-<p>A heap is the usual way to implement a <g k="g-priority-queue">priority queue</g>. Alsuwaiyel lists these operations on a heap of n elements:</p>
-<div class="tbl-wrap"><table><thead><tr><th>Operation</th><th>How</th><th>Time</th></tr></thead><tbody>
-<tr><td>Find the maximum</td><td>read H[1]</td><td>Θ(1)</td></tr>
-<tr><td>INSERT(H, x)</td><td>n ← n + 1; H[n] ← x; SIFT-UP(H, n)</td><td>O(log n)</td></tr>
-<tr><td>DELETE(H, i)</td><td>move H[n] to H[i]; n ← n − 1; SIFT-UP or SIFT-DOWN at i, depending on whether the key went up or down</td><td>O(log n)</td></tr>
-<tr><td>DELETEMAX(H)</td><td>take H[1], then DELETE(H, 1)</td><td>O(log n)</td></tr>
-<tr><td>MAKEHEAP(A)</td><td>SIFT-DOWN from ⌊n/2⌋ down to 1</td><td>Θ(n)</td></tr>
-</tbody></table></div>
-<p>Seen this way, heapsort is n − 1 DELETEMAX operations, where each deleted maximum is stored in the slot the heap just gave up.</p>
-</sec>
 <sec id="common-mistakes" t="Common mistakes">
-<div class="mist"><div><p><b>Comparing with the wrong child.</b> SIFT-DOWN must interchange with the <i>larger</i> child. Swapping with the smaller one can put a smaller key above a larger one.</p></div><div><p><b>Saying MAKEHEAP is Θ(n log n).</b> n/2 calls of O(log n) each is only an upper bound. The tight count is Θ(n).</p></div><div><p><b>Starting MAKEHEAP at i = n or at i = 1.</b> Nodes above ⌊n/2⌋ are leaves, so start at ⌊n/2⌋. Going upward from 1 does not work, because the subtrees are not heaps yet.</p></div><div><p><b>Calling heapsort stable.</b> The long-distance interchanges can reverse equal keys. For [2a, 2b, 1] the output is [1, 2b, 2a].</p></div></div>
+<div class="mist"><div><p><b>Saying MAKEHEAP is Θ(n log n).</b> n/2 calls of O(log n) each is only an upper bound. The tight count is Θ(n).</p></div><div><p><b>Starting MAKEHEAP at i = n or at i = 1.</b> Nodes above ⌊n/2⌋ are leaves, so start at ⌊n/2⌋. Going upward from 1 does not work, because the subtrees are not heaps yet.</p></div><div><p><b>Calling heapsort stable.</b> The long-distance interchanges can reverse equal keys. For [2a, 2b, 1] the output is [1, 2b, 2a].</p></div></div>
 </sec>
 <sec id="practice" t="Practice" kind="practice">
-<div class="q"><span class="qn">Q1</span><span class="tag">heap property</span><p>Is [20, 15, 18, 7, 16, 10, 3] a heap? If not, name the first node that breaks the property.</p>
-<details><summary>Answer</summary><div class="ans"><p>Check each parent against its children. Node 1: 20 ≥ 15, 18. Node 2: 15 has children 7 and 16, and 15 &lt; 16.</p><p class="final">No: H[2] = 15 is smaller than its child H[5] = 16</p></div></details></div>
-<div class="q"><span class="qn">Q2</span><span class="tag">MAKEHEAP</span><p>Apply MAKEHEAP to A = [3, 8, 5, 1, 6, 2]. Give the heap and the number of comparisons.</p>
+<div class="q"><span class="qn">Q1</span><span class="tag">MAKEHEAP</span><p>Apply MAKEHEAP to A = [3, 8, 5, 1, 6, 2]. Give the heap and the number of comparisons.</p>
 <details><summary>Answer</summary><div class="ans"><p>i = 3: one child, 2; 5 ≥ 2 (1 comparison). i = 2: children 1 and 6, larger is 6; 8 ≥ 6 (2). i = 1: children 8 and 5; 3 &lt; 8, interchange → [8, 3, 5, 1, 6, 2]. At node 2: children 1 and 6; 3 &lt; 6, interchange → [8, 6, 5, 1, 3, 2]; node 5 is a leaf (4).</p><p class="final">[8, 6, 5, 1, 3, 2], 7 comparisons</p></div></details></div>
-<div class="q"><span class="qn">Q3</span><span class="tag">HEAPSORT</span><p>MAKEHEAP turns [1, 2, 3, 4, 5, 6, 7] into [7, 5, 6, 4, 2, 1, 3]. Show the array after the first iteration of HEAPSORT's loop (j = 7).</p>
+<div class="q"><span class="qn">Q2</span><span class="tag">HEAPSORT</span><p>MAKEHEAP turns [1, 2, 3, 4, 5, 6, 7] into [7, 5, 6, 4, 2, 1, 3]. Show the array after the first iteration of HEAPSORT's loop (j = 7).</p>
 <details><summary>Answer</summary><div class="ans"><p>Interchange A[1] and A[7]: [3, 5, 6, 4, 2, 1, 7]. SIFT-DOWN(A[1..6], 1): children 5 and 6, 3 &lt; 6, interchange → [6, 5, 3, 4, 2, 1, 7]. The key 3 is now at node 3. Its only child in A[1..6] is A[6] = 1, and 3 ≥ 1, so it stops.</p><p class="final">[6, 5, 3, 4, 2, 1, 7]</p></div></details></div>
-<div class="q"><span class="qn">Q4</span><span class="tag">analysis</span><p>Show that a heap with n nodes has height ⌊log n⌋, and use it to bound the comparisons of HEAPSORT.</p>
+<div class="q"><span class="qn">Q3</span><span class="tag">analysis</span><p>Show that a heap with n nodes has height ⌊log n⌋, and use it to bound the comparisons of HEAPSORT.</p>
 <details><summary>Answer</summary><div class="ans"><p>Levels 0 to h − 1 are full and level h has at least one node, so 2<sup>h</sup> ≤ n ≤ 2<sup>h+1</sup> − 1. Hence h ≤ log n &lt; h + 1, so h = ⌊log n⌋. Each SIFT-DOWN makes at most 2 comparisons per level. MAKEHEAP is fewer than 4n, and the n − 1 later calls are at most 2⌊log n⌋ each.</p><p class="final">C(n) &lt; 4n + 2(n − 1)⌊log n⌋ = O(n log n)</p></div></details></div>
-<div class="q"><span class="qn">Q5</span><span class="tag">priority queue</span><p>Insert 14 into the heap [16, 9, 10, 3, 5]. Which operation is used, and what is the result?</p>
-<details><summary>Answer</summary><div class="ans"><p>Put 14 at H[6], then SIFT-UP. Its parent is H[3] = 10 &lt; 14, interchange → [16, 9, 14, 3, 5, 10]. Its new parent is H[1] = 16 ≥ 14, stop.</p><p class="final">SIFT-UP: [16, 9, 14, 3, 5, 10]</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
-<div class="quiz" data-quiz='[{"q":"In the array form of a heap, the children of node j are at…","o":["2j and 2j + 1","j + 1 and j + 2","⌊j/2⌋ and ⌈j/2⌉"],"a":0,"w":"The parent of j is ⌊j/2⌋."},{"q":"MAKEHEAP on n elements runs in…","o":["Θ(log n)","Θ(n)","Θ(n log n)"],"a":1,"w":"Most nodes are near the bottom and sink only a little: fewer than 4n comparisons."},{"q":"The worst-case time and extra space of heapsort are…","o":["Θ(n log n) and Θ(1)","Θ(n²) and Θ(1)","Θ(n log n) and Θ(n)"],"a":0,"w":"n − 1 SIFT-DOWNs of O(log n) each, all inside the array."},{"q":"Which property does heapsort NOT have?","o":["in place","stable","Θ(n log n) worst case"],"a":1,"w":"Interchanges over long distances can reorder equal keys."}]'></div>
+<div class="quiz" data-quiz='[{"q": "MAKEHEAP on n elements runs in…", "o": ["Θ(log n)", "Θ(n)", "Θ(n log n)"], "a": 1, "w": "Most nodes are near the bottom and sink only a little: fewer than 4n comparisons."}, {"q": "The worst-case time and extra space of heapsort are…", "o": ["Θ(n log n) and Θ(1)", "Θ(n²) and Θ(1)", "Θ(n log n) and Θ(n)"], "a": 0, "w": "n − 1 SIFT-DOWNs of O(log n) each, all inside the array."}, {"q": "Which property does heapsort NOT have?", "o": ["in place", "stable", "Θ(n log n) worst case"], "a": 1, "w": "Interchanges over long distances can reorder equal keys."}]'></div>
 </sec>
 <sec id="sources" t="Sources" deep>
 <ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 4 (heaps: SIFT-UP, SIFT-DOWN, INSERT, DELETE, MAKEHEAP, HEAPSORT).</li></ul>

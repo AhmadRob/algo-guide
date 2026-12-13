@@ -604,30 +604,44 @@ const sortP=(bestL,worstL)=>[
   {l:worstL||'Reversed',f:s=>{s.arr=desc(s.arr);}}];
 
 
-function genHeap({arr}){
+function genHeapMode(mode){return function({arr}){
+  const off={sort:7,make:3,sift:0}[mode],P=k=>off+k;
   const a=arr.slice(),n=a.length,F=[];let cmp=0,sw=0,m=n;
   const fin=()=>{const o={};for(let x=m;x<n;x++)o[x]='sorted';return o};
   const push=o=>F.push({arr:a.slice(),marks:{},ptr:{},vars:{},line:[],note:'',m,...o,stats:{comparisons:cmp,interchanges:sw}});
   const sift=(i,ln)=>{ /* i is 1-based; heap is a[0..m-1] */
-    push({line:[ln,8,9],marks:{...fin(),[i-1]:'key'},ptr:{[i-1]:'i'},vars:{i,m},hl:[i-1],note:`SIFT-DOWN(A[1..${m}], ${i}): let A[${i}] = ${a[i-1]} sink until it is not smaller than its children.`});
-    if(2*i>m){push({line:[10],marks:{...fin(),[i-1]:'key'},ptr:{[i-1]:'i'},vars:{i,m},hl:[i-1],note:`2i = ${2*i} > m = ${m}: node ${i} is a leaf, so nothing to do.`});return}
+    push({line:[ln,P(1),P(2)].filter(Boolean),marks:{...fin(),[i-1]:'key'},ptr:{[i-1]:'i'},vars:{i,m},hl:[i-1],note:`SIFT-DOWN(A[1..${m}], ${i}): let A[${i}] = ${a[i-1]} sink until it is not smaller than its children.`});
+    if(2*i>m){push({line:[P(3)],marks:{...fin(),[i-1]:'key'},ptr:{[i-1]:'i'},vars:{i,m},hl:[i-1],note:`2i = ${2*i} > m = ${m}: node ${i} is a leaf, so nothing to do.`});return}
     let done=false;
     do{
       const p=i;i=2*i;
       let note;
       if(i+1<=m){cmp++;const big=a[i]>a[i-1];
         note=`Children of node ${p}: A[${i}] = ${a[i-1]} and A[${i+1}] = ${a[i]}. ${big?`The right one is larger, so i ← ${i+1}.`:'The left one is not smaller, so keep i.'}`;
-        push({line:[12,13],marks:{...fin(),[p-1]:'key',[i-1]:'cmp',[i]:'cmp'},ptr:{[p-1]:'⌊i/2⌋',[i-1]:'2i',[i]:'2i+1'},vars:{i:big?i+1:i,m},hl:[p-1,i-1,i],note});
+        push({line:[P(5),P(6)],marks:{...fin(),[p-1]:'key',[i-1]:'cmp',[i]:'cmp'},ptr:{[p-1]:'⌊i/2⌋',[i-1]:'2i',[i]:'2i+1'},vars:{i:big?i+1:i,m},hl:[p-1,i-1,i],note});
         if(big)i++;
-      }else push({line:[12,13],marks:{...fin(),[p-1]:'key',[i-1]:'cmp'},ptr:{[p-1]:'⌊i/2⌋',[i-1]:'i'},vars:{i,m},hl:[p-1,i-1],note:`Node ${p} has only one child: A[${i}] = ${a[i-1]}.`});
+      }else push({line:[P(5),P(6)],marks:{...fin(),[p-1]:'key',[i-1]:'cmp'},ptr:{[p-1]:'⌊i/2⌋',[i-1]:'i'},vars:{i,m},hl:[p-1,i-1],note:`Node ${p} has only one child: A[${i}] = ${a[i-1]}.`});
       cmp++;
       if(a[p-1]<a[i-1]){[a[p-1],a[i-1]]=[a[i-1],a[p-1]];sw++;
-        push({line:[14],marks:{...fin(),[p-1]:'swap',[i-1]:'swap'},ptr:{[i-1]:'i'},vars:{i,m},hl:[p-1,i-1],note:`A[${p}] was smaller than its larger child, so interchange them. The key moves down to node ${i}.`});
+        push({line:[P(7)],marks:{...fin(),[p-1]:'swap',[i-1]:'swap'},ptr:{[i-1]:'i'},vars:{i,m},hl:[p-1,i-1],note:`A[${p}] was smaller than its larger child, so interchange them. The key moves down to node ${i}.`});
       }else{done=true;
-        push({line:[15],marks:{...fin(),[p-1]:'key',[i-1]:'cmp'},ptr:{[p-1]:'⌊i/2⌋'},vars:{i,m},hl:[p-1],note:`A[${p}] = ${a[p-1]} is not smaller than A[${i}] = ${a[i-1]}: the heap property holds here, done.`});}
+        push({line:[P(8)],marks:{...fin(),[p-1]:'key',[i-1]:'cmp'},ptr:{[p-1]:'⌊i/2⌋'},vars:{i,m},hl:[p-1],note:`A[${p}] = ${a[p-1]} is not smaller than A[${i}] = ${a[i-1]}: the heap property holds here, done.`});}
     }while(!(2*i>m||done));
-    if(!done)push({line:[17],marks:{...fin(),[i-1]:'key'},vars:{i,m},hl:[i-1],note:`2i > m: the key reached a leaf at node ${i}.`});
+    if(!done)push({line:[P(10)],marks:{...fin(),[i-1]:'key'},vars:{i,m},hl:[i-1],note:`2i > m: the key reached a leaf at node ${i}.`});
   };
+  if(mode==='sift'){
+    push({line:[],note:`Start. Both subtrees of the root are heaps; only A[1] = ${a[0]} may be too small. SIFT-DOWN(A, 1) lets it sink.`});
+    sift(1,null);
+    let ok=true;for(let x=1;x<n;x++)if(a[(x-1)>>1]<a[x])ok=false;
+    push({line:[],note:ok?`Done: A is a heap again, after ${cmp} comparisons and ${sw} interchanges (at most 2⌊log n⌋ = ${2*Math.floor(Math.log2(n))} comparisons).`:`SIFT-DOWN is done, but A is still not a heap: the subtrees of node 1 were not heaps to begin with. MAKEHEAP fixes a whole array.`});
+    return F;
+  }
+  if(mode==='make'){
+    push({line:[],note:`Start. Nodes ${Math.floor(n/2)+1} to ${n} are leaves and already heaps. MAKEHEAP sifts down nodes ${Math.floor(n/2)} to 1.`});
+    for(let i=Math.floor(n/2);i>=1;i--){push({line:[1],vars:{i,m},hl:[i-1],note:`i = ${i}: both subtrees of node ${i} are heaps, so one SIFT-DOWN makes the subtree at ${i} a heap.`});sift(i,2)}
+    push({line:[3],note:`Done: A is a heap and A[1] = ${a[0]} is the maximum. MAKEHEAP used ${cmp} comparisons; the bound is n − 1 ≤ C(n) < 4n, here ${n-1} ≤ ${cmp} < ${4*n}.`});
+    return F;
+  }
   push({line:[],note:`Start. Phase 1 (MAKEHEAP) turns A into a max-heap; phase 2 moves the maximum to the end ${n-1} times.`});
   for(let i=Math.floor(n/2);i>=1;i--){push({line:[1],marks:fin(),vars:{i,m},hl:[i-1],note:`MAKEHEAP: i = ${i}. Nodes ${Math.floor(n/2)+1} to ${n} are leaves, so start at ⌊n/2⌋ = ${Math.floor(n/2)} and go down to 1.`});sift(i,2)}
   push({line:[3],marks:fin(),note:`A is now a heap: every node is at least as large as its children, and A[1] = ${a[0]} is the maximum. MAKEHEAP used ${cmp} comparisons.`});
@@ -639,7 +653,9 @@ function genHeap({arr}){
   }
   m=0;push({line:[7],marks:allMark(n,'sorted'),note:`Done: ${cmp} comparisons and ${sw} interchanges. Heapsort is Θ(n log n) in every case and sorts in place.`});
   return F;
-}
+}};
+
+const mkHeap=arr=>{const a=arr.slice(),n=a.length;const sd=i=>{for(;;){let c=2*i+1;if(c>=n)return;if(c+1<n&&a[c+1]>a[c])c++;if(a[i]<a[c]){[a[i],a[c]]=[a[c],a[i]];i=c}else return}};for(let i=(n>>1)-1;i>=0;i--)sd(i);return a};
 function heapTree(el,f,st){
   const n=f.arr.length,m=f.m,d=Math.floor(Math.log2(n)),W=Math.max(380,2**d*58),H=(d+1)*62+14;
   const X=i=>{const lv=Math.floor(Math.log2(i+1)),pos=i+1-2**lv;return (pos+.5)*W/2**lv},Y=i=>22+Math.floor(Math.log2(i+1))*62;
@@ -677,7 +693,9 @@ const SV={
 "bottomup":{name:"Bottom-Up Merge Sort",tag:"Algorithm 1.6",pseudo:[[0, "t ← 1"], [0, "while t < n"], [1, "s ← t; t ← 2s; i ← 0"], [1, "while i + t ≤ n"], [2, "merge(A, i + 1, i + s, i + t)"], [2, "i ← i + t"], [1, "end while"], [1, "if i + s < n then merge(A, i + 1, i + s, n)"], [0, "end while"]],gen:genBottomUp,presets:[{l:"Random",f:s=>{s.arr=randArr(s.arr.length,3,95);}},{l:"Sorted",f:s=>{s.arr=asc(s.arr);}},{l:"Reversed",f:s=>{s.arr=desc(s.arr);}},{l:"n = 11 (not a power of 2)",f:s=>{s.arr=randArr(11,3,95);}}],...{"arr": [38, 27, 43, 3, 9, 82, 10, 55], "maxLen": 14, "legend": [["runL", "left run"], ["runR", "right run"], ["sorted", "merged in this pass"]]}},
 "selection":{name:"Selection Sort",tag:"Algorithm 1.4",pseudo:[[0, "for i ← 1 to n − 1"], [1, "k ← i"], [1, "for j ← i + 1 to n   {find the ith smallest}"], [2, "if A[j] < A[k] then k ← j"], [1, "end for"], [1, "if k ≠ i then interchange A[i] and A[k]"], [0, "end for"]],gen:genSelection,presets:[{l:"Random",f:s=>{s.arr=randArr(s.arr.length,3,95);}},{l:"Sorted",f:s=>{s.arr=asc(s.arr);}},{l:"Reversed",f:s=>{s.arr=desc(s.arr);}}],...{"arr": [38, 27, 43, 3, 9, 82, 10, 55], "maxLen": 14, "legend": [["sorted", "final position"], ["min", "current minimum k"], ["cmp", "comparing A[j]"], ["swap", "interchanged"]]}},
 "insertion":{name:"Insertion Sort",tag:"Algorithm 1.5",pseudo:[[0, "for i ← 2 to n"], [1, "x ← A[i]"], [1, "j ← i − 1"], [1, "while (j > 0) and (A[j] > x)"], [2, "A[j+1] ← A[j]"], [2, "j ← j − 1"], [1, "end while"], [1, "A[j+1] ← x"], [0, "end for"]],gen:genInsertion,presets:[{l:"Random",f:s=>{s.arr=randArr(s.arr.length,3,95);}},{l:"Sorted (best)",f:s=>{s.arr=asc(s.arr);}},{l:"Reversed (worst)",f:s=>{s.arr=desc(s.arr);}}],...{"arr": [38, 27, 43, 3, 9, 82, 10, 55], "maxLen": 14, "legend": [["sorted", "sorted part"], ["hole", "gap where x goes"], ["cmp", "comparing with x"], ["swap", "just shifted right"], ["key", "x placed"]]}},
-"heap":{name:"HEAPSORT",tag:"Alsuwaiyel ch. 4",pseudo:[[0, "for i ← ⌊n/2⌋ downto 1   {MAKEHEAP}"], [1, "SIFT-DOWN(A[1..n], i)"], [0, "end for"], [0, "for j ← n downto 2"], [1, "interchange A[1] and A[j]"], [1, "SIFT-DOWN(A[1..j − 1], 1)"], [0, "end for"], [0, "procedure SIFT-DOWN(H[1..m], i)"], [1, "done ← false"], [1, "if 2i > m then exit   {i is a leaf}"], [1, "repeat"], [2, "i ← 2i"], [2, "if i + 1 ≤ m and H[i + 1] > H[i] then i ← i + 1"], [2, "if H[⌊i/2⌋] < H[i] then interchange H[i] and H[⌊i/2⌋]"], [2, "else done ← true"], [2, "end if"], [1, "until 2i > m or done"]],gen:genHeap,extra:heapTree,arr:[4,9,12,3,17,8,15,6,10],maxLen:14,presets:sortP("Sorted","Reversed"),legend:[["key","node being sifted down"],["cmp","children compared"],["swap","interchanged"],["sorted","final position"]]},
+"siftdown":{name:"SIFT-DOWN",tag:"Alsuwaiyel ch. 4",pseudo:[[0, "procedure SIFT-DOWN(H[1..m], i)"], [1, "done ← false"], [1, "if 2i > m then exit   {i is a leaf}"], [1, "repeat"], [2, "i ← 2i"], [2, "if i + 1 ≤ m and H[i + 1] > H[i] then i ← i + 1"], [2, "if H[⌊i/2⌋] < H[i] then interchange H[i] and H[⌊i/2⌋]"], [2, "else done ← true"], [2, "end if"], [1, "until 2i > m or done"]],gen:genHeapMode("sift"),extra:heapTree,arr:[3,17,15,10,9,8,12,4,6],maxLen:15,presets:[{l:"Root too small",f:s=>{const h=mkHeap(randArr(s.arr.length,3,95));h[0]=Math.floor(Math.random()*Math.min(...h.slice(1)));s.arr=h}},{l:"Stops halfway",f:s=>{const h=mkHeap(randArr(s.arr.length,3,95));const v=h.slice(1).sort((x,y)=>x-y);h[0]=v[Math.floor(v.length*0.6)];s.arr=h}},{l:"Already a heap",f:s=>{s.arr=mkHeap(randArr(s.arr.length,3,95))}}],legend:[["key","node being sifted down"],["cmp","children compared"],["swap","interchanged"]]},
+"makeheap":{name:"MAKEHEAP",tag:"Alsuwaiyel ch. 4",pseudo:[[0, "for i ← ⌊n/2⌋ downto 1"], [1, "SIFT-DOWN(A[1..n], i)"], [0, "end for"], [0, "procedure SIFT-DOWN(H[1..m], i)"], [1, "done ← false"], [1, "if 2i > m then exit   {i is a leaf}"], [1, "repeat"], [2, "i ← 2i"], [2, "if i + 1 ≤ m and H[i + 1] > H[i] then i ← i + 1"], [2, "if H[⌊i/2⌋] < H[i] then interchange H[i] and H[⌊i/2⌋]"], [2, "else done ← true"], [2, "end if"], [1, "until 2i > m or done"]],gen:genHeapMode("make"),extra:heapTree,arr:[4,9,12,3,17,8,15,6,10],maxLen:15,presets:sortP("Sorted","Reversed (already a heap)"),legend:[["key","node being sifted down"],["cmp","children compared"],["swap","interchanged"]]},
+"heap":{name:"HEAPSORT",tag:"Alsuwaiyel ch. 4",pseudo:[[0, "for i ← ⌊n/2⌋ downto 1   {MAKEHEAP}"], [1, "SIFT-DOWN(A[1..n], i)"], [0, "end for"], [0, "for j ← n downto 2"], [1, "interchange A[1] and A[j]"], [1, "SIFT-DOWN(A[1..j − 1], 1)"], [0, "end for"], [0, "procedure SIFT-DOWN(H[1..m], i)"], [1, "done ← false"], [1, "if 2i > m then exit   {i is a leaf}"], [1, "repeat"], [2, "i ← 2i"], [2, "if i + 1 ≤ m and H[i + 1] > H[i] then i ← i + 1"], [2, "if H[⌊i/2⌋] < H[i] then interchange H[i] and H[⌊i/2⌋]"], [2, "else done ← true"], [2, "end if"], [1, "until 2i > m or done"]],gen:genHeapMode("sort"),extra:heapTree,arr:[4,9,12,3,17,8,15,6,10],maxLen:14,presets:sortP("Sorted","Reversed"),legend:[["key","node being sifted down"],["cmp","children compared"],["swap","interchanged"],["sorted","final position"]]},
 "bubble":{name:"Bubble Sort",tag:"Algorithm 1.17",pseudo:[[0, "i ← 1; sorted ← false"], [0, "while i ≤ n − 1 and not sorted"], [1, "sorted ← true"], [1, "for j ← n down to i + 1"], [2, "if A[j] < A[j−1] then"], [3, "interchange A[j] and A[j−1]"], [3, "sorted ← false"], [2, "end if"], [1, "end for"], [1, "i ← i + 1"], [0, "end while"]],gen:genBubble,presets:[{l:"Random",f:s=>{s.arr=randArr(s.arr.length,3,95);}},{l:"Sorted (best)",f:s=>{s.arr=asc(s.arr);}},{l:"Reversed (worst)",f:s=>{s.arr=desc(s.arr);}}],...{"arr": [38, 27, 43, 3, 9, 82, 10, 55], "maxLen": 14, "legend": [["sorted", "final position"], ["cmp", "comparing A[j] and A[j−1]"], ["swap", "interchanged"]]}},
 "radix":{name:"Radix Sort",tag:"Algorithm 4.5",pseudo:[[0, "for j ← 1 to k"], [1, "Prepare 10 empty lists L0, L1, …, L9."], [1, "while L is not empty"], [2, "a ← next element in L. Delete a from L."], [2, "i ← jth digit in a. Append a to list Li."], [1, "end while"], [1, "L ← L0"], [1, "for i ← 1 to 9"], [2, "L ← L, Li   {append list Li to L}"], [1, "end for"], [0, "end for"], [0, "return L"]],gen:genRadix,presets:[{l:"Random 3-digit",f:s=>{s.arr=randArr(8,1,999);}},{l:"Random 2-digit",f:s=>{s.arr=randArr(8,1,99);}}],...{"arr": [170, 45, 75, 90, 802, 24, 2, 66], "maxLen": 10, "maxVal": 9999, "legend": [["", "Underlined digit = the digit used in this pass"], ["", "Filled chip = the element a being placed"]]}},
 "quick":{name:"Quick Sort",tag:"Algorithms 5.5 and 5.6",pseudo:[[0, "procedure quicksort(A, low, high)"], [1, "if low < high then"], [2, "split(A[low..high], w)   {w = new position of A[low]}"], [2, "quicksort(A, low, w − 1)"], [2, "quicksort(A, w + 1, high)"], [1, "end if"], [0, "procedure split(A[low..high])"], [1, "i ← low; x ← A[low]"], [1, "for j ← low + 1 to high"], [2, "if A[j] ≤ x then"], [3, "i ← i + 1"], [3, "if i ≠ j then interchange A[i] and A[j]"], [2, "end if"], [1, "end for"], [1, "interchange A[low] and A[i]"], [1, "w ← i; return A and w"]],gen:genQuick,presets:[{l:"Random",f:s=>{s.arr=randArr(s.arr.length,3,95);}},{l:"Sorted (worst)",f:s=>{s.arr=asc(s.arr);}},{l:"Reversed (worst)",f:s=>{s.arr=desc(s.arr);}}],...{"arr": [38, 27, 43, 3, 9, 82, 10, 55], "maxLen": 14, "legend": [["pivot", "pivot x"], ["le", "zone ≤ x"], ["cmp", "comparing A[j]"], ["swap", "interchanged"], ["found", "pivot placed"], ["sorted", "final position"], ["dim", "outside this range"]]}},
