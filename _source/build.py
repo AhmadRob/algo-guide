@@ -254,17 +254,19 @@ def topic_page(t):
     def sec(m):
         nonlocal n
         attrs = m.group(1)
-        sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1); title = html.unescape(title)
         kind = (re.search(r'kind="([^"]+)"', attrs) or [None, ""])[1]
-        cls = "blk reveal" + (" deep" if " deep" in attrs else "") + (" no-print" if "noprint" in attrs else "")
+        sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1); title = html.unescape(title)
+        quick_hide = " deep" in attrs or "noprint" in attrs or kind in ("practice", "check") or sid == "why-it-matters"
+        cls = "blk reveal" + (" deep" if quick_hide else "") + (" no-print" if "noprint" in attrs else "")
         n += 1; secs.append((sid, title))
-        toc.append(f'<a href="#{sid}"{" class=deep" if " deep" in attrs else ""}>{esc(title)}</a>')
+        toc.append(f'<a href="#{sid}"{" class=deep" if quick_hide else ""}>{esc(title)}</a>')
         extra = ""
         if kind == "practice":
             extra = '<span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span>'
         if kind == "check": extra = '<span class="score"></span>'
         return f'<section class="{cls}" id="{sid}"><div class="sh"><span class="mono">{n:02d}</span><h2>{esc(title)}</h2>{extra}</div>'
     body = re.sub(r'<sec\b([^>]*)>', sec, body).replace('</sec>', '</section>')
+    body = re.sub(r'<p>(?!\s*<(?:b|strong)>)', '<p class="ex">', body)  # explanation paragraphs, hidden in Quick revision
     words = len(re.sub(r'<[^>]+>', ' ', body).split())
     mins = max(3, round(words / 190))
     t["mins"] = mins; t["secs"] = secs; t["lede_txt"] = re.sub(r'<[^>]+>', '', meta["lede"])

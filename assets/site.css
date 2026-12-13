@@ -912,6 +912,11 @@ footer.foot .credit{max-width:76ch;text-wrap:pretty}
 .hwf-pl{font:italic 500 13px var(--f);fill:var(--ink)}
 .mk{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mk.ok{stroke:#1f7a4d}.mk.no{stroke:var(--red)}
 
+/* Quick revision: keep rules, pseudocode, tables, theorems and mistakes; hide explanations */
+body.quick .blk:has(> :not(.sh,p.ex)) > p.ex,body.quick details.story{display:none}
+@media print{body.quick .blk > p.ex,body.quick details.story{display:block!important}}
+body.quick .blk > .sh > span.mono:first-child{display:none}
+
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}
 :root[data-theme=dark]{--d-blue:#86a0ff;--d-green:#4cc38a;--d-amber:#e3a545;--d-rose:#ff6b81;--d-violet:#b49aff;--d-teal:#4fc8cc;--d-on:#111214}
