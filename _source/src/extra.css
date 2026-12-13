@@ -374,3 +374,4 @@ footer.foot .credit{max-width:76ch;text-wrap:pretty}
 .hwf-grid{stroke:var(--hair2);stroke-width:1}
 .hwf-pt{fill:var(--ink)}
 .hwf-pl{font:italic 500 13px var(--f);fill:var(--ink)}
+.mk{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.mk.ok{stroke:#1f7a4d}.mk.no{stroke:var(--red)}
