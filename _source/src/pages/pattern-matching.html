@@ -1,6 +1,6 @@
 <!--meta {"ghost": "I(x)", "lede": "To find a pattern Y in a text X, compare short <b>fingerprints</b> I(x) mod p of each window instead of whole strings. Each window's fingerprint comes from the previous one in O(1), so the expected time is O(n + m).", "meta": ["Lecture 2 Nov 2026", "§13.12"], "diff": 2}-->
 <sec id="why-it-matters" t="Why it matters">
-<story t="The heist, part 7"><p>The Fox searches a long security log for one short code (pattern matching), then picks the k-th lightest crate in the warehouse without sorting them all (selection). Both jobs get faster with a coin flip.</p></story><ul class="why"><li><span>Fingerprinting turns an O(nm) search into an expected O(n) one with a few lines of code.</span></li><li><span>It is a Monte Carlo algorithm: always fast, with a small chance of a false match.</span></li></ul>
+<story t="The heist, part 3"><p>The Fox searches a long security log for one short code (pattern matching), then picks the k-th lightest crate in the warehouse without sorting them all (selection). Both jobs get faster with a coin flip.</p></story><ul class="why"><li><span>Fingerprinting turns an O(nm) search into an expected O(n) one with a few lines of code.</span></li><li><span>It is a Monte Carlo algorithm: always fast, with a small chance of a false match.</span></li></ul>
 </sec>
 <sec id="pattern-matching" t="Pattern matching (§13.12)">
 <p>Given a text X = x₁x₂…x<sub>n</sub> and a pattern Y = y₁y₂…y<sub>m</sub>, with m ≤ n, does X contain Y? Assume the alphabet Σ = {0, 1}.</p>
@@ -31,6 +31,9 @@
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
 <div class="quiz" data-quiz='[{"q": "Updating the window fingerprint costs…", "o": ["O(m)", "O(1)", "O(log n)"], "a": 1, "w": "Double, drop the old bit, add the new one."}, {"q": "Equal fingerprints for X(j) and Y mean…", "o": ["X(j) = Y for sure", "X(j) = Y, or a false match", "X(j) ≠ Y"], "a": 1, "w": "Different strings can have the same value mod p."}, {"q": "Expected running time of randomized pattern matching:", "o": ["O(nm)", "O(n + m)", "O(m log n)"], "a": 1, "w": "O(m) for the first fingerprints, then O(1) per window."}]'></div>
+</sec>
+<sec id="next" t="Next: primality" deep>
+<p>The lecture ended with a preview of Fermat's Little Theorem: if p is prime, then a<sup>p−1</sup> mod p = 1. The notes write 273 and 341 as examples for the next class. <a href="primality-test.html">Primality testing →</a> (The notes also have a "Quiz #2" heading with nothing under it.)</p>
 </sec>
 <sec id="sources" t="Sources" deep>
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1Wy6ODnM2xVMnsh2rTPCYTW6esZXXp-sU/view?usp=sharing"><i>ICS 553 – Pattern Matching and Selection: The Heist Edition</i></a>, lecture of 2 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §13.5, §13.12, p. 346.</li></ul>

@@ -1,6 +1,6 @@
 <!--meta {"ghost": "1·2·3", "lede": "When only the <b>exact</b> answer will do, <b>backtracking</b> builds a solution one choice at a time and steps back as soon as a choice breaks a rule, so whole branches of the search tree are never visited. 3-coloring is the first example.", "meta": ["Class presentation", "Alsuwaiyel §12.2"], "diff": 3}-->
 <sec id="why-it-matters" t="Why it matters">
-<story t="The heist, the vault"><p>The vault lock takes one symbol at a time. The Fox does not try every full code. As soon as a prefix trips the alarm, the Fox stops, steps back one symbol and tries the next. Whole families of codes are never touched: that is backtracking.</p></story>
+<story t="The heist"><p>The Fox's first job is a vault whose lock takes one symbol at a time. The Fox does not try every full code. As soon as a prefix trips the alarm, the Fox stops, steps back one symbol and tries the next. Whole families of codes are never touched: that is backtracking.</p></story>
 <ul class="why"><li><span>Approximation gives up exactness. Backtracking keeps it and gives up worst-case speed: it is still exponential, but it skips most of the search tree in practice.</span></li><li><span>For many hard problems, backtracking and branch and bound are the only known exact methods.</span></li></ul>
 </sec>
 <sec id="idea" t="The idea">

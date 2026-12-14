@@ -1,6 +1,6 @@
 <!--meta {"ghost":"r(u,v)","lede":"A map of everything you can still change about a flow: how much <b>room is left</b> on each edge, and how much flow you could <b>send back</b>. A path from s to t on this map means the flow is not maximum yet.","meta":["Lecture 16 Nov 2026","Ford–Fulkerson, 1956"],"diff":2}-->
 <sec id="why-it-matters" t="Why it matters">
-<story t="The heist, part 9½"><p>Before pushing more loot, the Fox draws a map of what is still possible: how much room each tunnel has left, and which loads could be sent back. That map is the residual graph.</p></story>
+<story t="The heist, part 10½"><p>Before pushing more loot, the Fox draws a map of what is still possible: how much room each tunnel has left, and which loads could be sent back. That map is the residual graph.</p></story>
 <ul class="why"><li><span>Every max-flow algorithm in this course (Ford–Fulkerson, MCA, MPLA, Dinic, MPM) works on the residual graph, not on G.</span></li><li><span>It is how a flow <b>corrects its own mistakes</b>: undo edges let a later path cancel flow sent earlier.</span></li><li><span>It gives the stopping rule: no s–t path in R means the flow is maximum.</span></li></ul>
 </sec>
 <sec id="residual-capacity" t="Residual capacity">
