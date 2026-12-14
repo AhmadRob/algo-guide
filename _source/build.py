@@ -16,7 +16,7 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
 PARTS = json.load(open(os.path.join(SRC, "topics.json")))
 GLOSS = json.load(open(os.path.join(SRC, "glossary.json")))
-GPART = {k: 6 for k in GLOSS}
+GPART = {k: 7 for k in GLOSS}
 for _f in sorted(glob.glob(os.path.join(SRC, "gloss", "*.json"))):
     _d = json.load(open(_f)); GLOSS.update(_d)
     for _k in _d: GPART[_k] = int(re.search(r"part(\d)", _f).group(1))

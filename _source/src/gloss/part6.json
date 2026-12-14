@@ -1,82 +1,58 @@
 {
-"g-source-sink": {
-"t": "Source and sink",
-"d": "The vertex s where flow starts and the vertex t where it ends."
+"g-randomized-algorithm": {
+"t": "Randomized algorithm",
+"d": "An algorithm that receives the input and a string of random bits; two runs on the same input may behave differently."
 },
-"g-capacity-constraint": {
-"t": "Capacity constraint",
-"d": "f(u, v) ≤ c(u, v): no edge carries more than its capacity."
+"g-las-vegas": {
+"t": "Las Vegas algorithm",
+"d": "Always gives the correct answer, or no answer at all."
 },
-"g-flow-conservation": {
-"t": "Flow conservation",
-"d": "Every vertex except s and t passes on exactly what it receives: Σ f(u, v) over v = 0."
+"g-monte-carlo": {
+"t": "Monte Carlo algorithm",
+"d": "Always gives an answer, correct most of the time; the error probability can be made negligible."
 },
-"g-flow-value": {
-"t": "Value of a flow |f|",
-"d": "The net flow leaving the source, f(s, V). Equals the net flow across every cut."
+"g-expected-time": {
+"t": "Expected running time",
+"d": "For a randomized algorithm: the input is fixed and we average over its random choices. Contrast with average time over inputs."
 },
-"g-ford-fulkerson": {
-"t": "Ford–Fulkerson",
-"d": "Augment along any augmenting path until none is left. O(m·|f*|) for integer capacities: can be exponential."
+"g-sample": {
+"t": "sample(A)",
+"d": "A[j] with j chosen uniformly at random from 1..n: every element has probability 1/n."
 },
-"g-mca": {
-"t": "MCA (maximum capacity augmentation)",
-"d": "Edmonds–Karp heuristic: augment along the path with the largest bottleneck. O(m·n²·log C*)."
+"g-randomized-quicksort": {
+"t": "Randomized quicksort",
+"d": "Quicksort with a random pivot. Expected Θ(n log n); worst case Θ(n²), but no input forces it."
 },
-"g-level-graph": {
-"t": "Level graph",
-"d": "From R, keep only edges (u, v) with Level(v) = Level(u) + 1, where Level is the BFS distance from s."
+"g-fingerprint": {
+"t": "Fingerprint",
+"d": "A short value h(x) standing for a long string x, such as I(x) mod p. Different fingerprints prove x ≠ y."
 },
-"g-mpla": {
-"t": "MPLA (minimum path length augmentation)",
-"d": "Edmonds–Karp: augment along shortest paths, phase by phase in level graphs. O(n·m²)."
+"g-false-match": {
+"t": "False match",
+"d": "x ≠ y but h(x) = h(y): the failure case of fingerprint tests."
 },
-"g-blocking-flow": {
-"t": "Blocking flow",
-"d": "A flow in H where every s–t path has at least one saturated edge."
+"g-quickselect": {
+"t": "QuickSelect",
+"d": "Find the k-th smallest by partitioning around a random pivot and recursing into one side. Expected Θ(n), worst Θ(n²)."
 },
-"g-dinic": {
-"t": "Dinic's algorithm",
-"d": "Max flow by finding a blocking flow in each level graph. O(m·n²)."
+"g-flt": {
+"t": "Fermat's Little Theorem",
+"d": "If p is prime and 1 ≤ a < p, then aᵖ⁻¹ ≡ 1 (mod p)."
 },
-"g-mpm": {
-"t": "MPM algorithm",
-"d": "Malhotra, Pramodh-Kumar and Maheshwari's max-flow algorithm. O(n³)."
+"g-modexp": {
+"t": "Repeated squaring (ModExp)",
+"d": "Compute aᵐ mod n with Θ(log m) multiplications by squaring and multiplying in the powers for the 1-bits of m. Θ(log³ n) bit time."
 },
-"g-matching": {
-"t": "Matching",
-"d": "A set M of edges where no two share a vertex. Its size is |M|."
+"g-pseudoprime": {
+"t": "Pseudoprime to base b",
+"d": "A composite n with bⁿ⁻¹ ≡ 1 (mod n), such as 341 to base 2."
 },
-"g-free-vertex": {
-"t": "Free vertex",
-"d": "A vertex not touched by any edge of the matching."
+"g-carmichael": {
+"t": "Carmichael number",
+"d": "A composite that is a pseudoprime to every base sharing no factor with it, such as 561 = 3·11·17."
 },
-"g-perfect-matching": {
-"t": "Perfect matching",
-"d": "A matching in which every vertex is matched."
-},
-"g-alternating-path": {
-"t": "Alternating path",
-"d": "A simple path whose edges alternate between matched and unmatched."
-},
-"g-augmenting-path-m": {
-"t": "Augmenting path (matching)",
-"d": "An alternating path whose two endpoints are free. Its length is odd; M ⊕ p has one more edge."
-},
-"g-symmetric-difference": {
-"t": "Symmetric difference A ⊕ B",
-"d": "(A ∪ B) − (A ∩ B): the edges in exactly one of the two sets."
-},
-"g-bipartite": {
-"t": "Bipartite graph",
-"d": "V splits into X and Y so that every edge joins X to Y."
-},
-"g-hungarian-tree": {
-"t": "Hungarian tree",
-"d": "A blocked alternating path tree whose leaves are all matched: no augmenting path starts at its root."
-},
-"g-hopcroft-karp": {
-"t": "Hopcroft–Karp (BIMATCH3)",
-"d": "Bipartite maximum matching in O(n²·⁵)."
+"g-prime-test": {
+"t": "Prime-Test",
+"d": "Pick a random base a; if aⁿ⁻¹ ≡ 1 (mod n) say probably prime, else definitely composite. Monte Carlo."
 }
 }

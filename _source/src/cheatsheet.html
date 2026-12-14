@@ -94,13 +94,14 @@ footer{margin-top:5px;padding-top:3px;border-top:1px solid var(--hair);font:400 
 <p><b>FF &lt; 2·Opt:</b> no two bins half empty. <b>XVC:</b> chosen edges disjoint, each forces one optimal vertex. <b>XETSP:</b> |T| &lt; |t*| (drop an edge of t*), |t| ≤ 2|T| by triangle inequality. <b>XKS:</b> Opt ≤ Frac ≤ G + v<sub>k</sub> ≤ 2·max(G, v<sub>max</sub>).</p>
 <p><b>DP:</b> V[i,j] = V[i−1,j] if j &lt; sᵢ, else max(V[i−1,j], V[i−1,j−sᵢ]+vᵢ). Example C = 9 → 12.</p>
 <p><b>PAS:</b> poly in n per ε. <b>FPAS:</b> poly in n and 1/ε. <b>Asymptotic ratio:</b> large Opt only; FF R∞ = 1.7.</p>
-<p><b>Exact search.</b> <b>Backtracking:</b> DFS over choices; partial → advance, clash → next value, all fail → back. 3-COLOR O(n·3ⁿ); queens clash if x[i] = x[j] or |x[i] − x[j]| = |i − j|. <b>Branch and bound:</b> bound per node, prune if bound ≥ U. TSP: reduce rows then columns, bound = total subtracted; include (i, j): drop row i, col j, block the closing edge; exclude: (i, j) = ∞. Example: 63 → tour 1→3→5→4→2→1 = 67.</p>
+<h2><span class="n">PART 5</span>Backtracking and branch and bound</h2>
+<p><b>Backtracking:</b> DFS over choices; partial → advance, clash → next value, all fail → back. 3-COLOR O(n·3ⁿ); queens clash if x[i] = x[j] or |x[i] − x[j]| = |i − j|. <b>Branch and bound:</b> bound per node, prune if bound ≥ U. TSP: reduce rows then columns, bound = total subtracted; include (i, j): drop row i, col j, block the closing edge; exclude: (i, j) = ∞. Example: 63 → tour 1→3→5→4→2→1 = 67.</p>
 
-<h2><span class="n">PART 5</span>Randomization</h2>
+<h2><span class="n">PART 6</span>Randomization</h2>
 <p><b>Las Vegas:</b> always correct or no answer. <b>Monte Carlo:</b> always answers, rarely wrong. <b>Expected time</b> averages the algorithm's coins for a fixed input (vs average over inputs).</p>
 <ul><li>Above median: max of k samples; success 1 − 1/2<sup>k</sup>; k = log n → 1 − 1/n in Θ(log n).</li><li>Randomized quicksort: expected Θ(n log n); worst Θ(n²) but no bad input.</li><li>Fingerprint I<sub>p</sub>(x) = I(x) mod p; O(log p) bits; equal fingerprints may be a <b>false match</b>.</li><li>Pattern matching: I<sub>p</sub>(X(j+1)) = 2I<sub>p</sub>(X(j)) − 2<sup>m</sup>x<sub>j</sub> + x<sub>j+m</sub> mod p, O(1) per step; O(n + m). Brute force O(nm).</li><li>QuickSelect: random pivot, A₁ &lt; x, A₂ = x, A₃ &gt; x, recurse one side; expected Θ(n) (4n), worst Θ(n²).</li><li>FLT: p prime ⇒ a<sup>p−1</sup> ≡ 1 (mod p). 2<sup>1663</sup> mod 11 = 8.</li><li>ModExp: repeated squaring, Θ(log m) mults, Θ(log³ n). 3<sup>19</sup> mod 11 = 4.</li><li>Pseudoprime base b: composite with b<sup>n−1</sup> ≡ 1 (341, base 2). Carmichael: all coprime bases (561 = 3·11·17).</li><li>Prime-Test: composite is certain; correct ≥ 1/2 if not Carmichael; k runs → (1/2)<sup>k</sup>.</li></ul>
 
-<h2><span class="n">PART 6</span>Flow and matching</h2>
+<h2><span class="n">PART 7</span>Flow and matching</h2>
 <p><b>Flow:</b> skew symmetry, capacity, conservation; |f| = f(s, V). <b>Cut</b> {S, T}: c(S,T) counts S→T only; f(S,T) counts T→S negative. <b>|f| = f(S,T) ≤ c(S,T)</b> for every cut.</p>
 <p><b>Residual</b> r(u,v) = c − f; undo edge v→u = f; |E<sub>f</sub>| ≤ 2|E|. Augmenting path: s→t in R; B-cap = min r. Lemma 1: f + f′ has value |f|+|f′|; Lemma 2: max flow in R = |f*| − |f|.</p>
 <div class="box"><b>Max-flow min-cut:</b> c(S,T) = |f| ⇔ f max ⇔ no augmenting path. Reachable-from-s set gives the min cut.</div>

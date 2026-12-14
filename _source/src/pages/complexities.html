@@ -51,12 +51,16 @@
 <tr><td><a href="knapsack.html#xks">XKS</a></td><td>0/1 knapsack</td><td>R ≤ 2</td><td>Θ(n log n)</td></tr>
 <tr><td><a href="approximation-schemes.html#pas">Knapsack PAS</a></td><td>0/1 knapsack</td><td>1 + 1/k</td><td>O(k·n<sup>k+1</sup>)</td></tr>
 <tr><td><a href="approximation-schemes.html#fpas">Subset sum FPAS</a></td><td>subset sum</td><td>1 + ε</td><td>Θ(n²/ε)</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk" id="backtracking"><div class="sh"><span class="mono">Part 5</span><h2>Backtracking and branch and bound</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Guarantee</th><th>Time</th></tr></thead><tbody>
 <tr><td><a href="backtracking.html#three-coloring">3-COLOR backtracking</a></td><td>3-coloring</td><td>exact</td><td>O(n · 3<sup>n</sup>) worst case; O(n) space</td></tr>
 <tr><td><a href="n-queens.html#eight-queens">n-queens backtracking</a></td><td>n-queens</td><td>exact</td><td>O(n) per safety check; 8<sup>8</sup> boards vs 8! permutations</td></tr>
 <tr><td><a href="branch-and-bound.html#tsp-example">TSP branch and bound</a></td><td>TSP</td><td>exact (optimal)</td><td>O(n²) per node; best O(n³), worst O(n² · (n − 1)!)</td></tr>
 </tbody></table></div>
 </section>
-<section class="blk" id="randomization"><div class="sh"><span class="mono">Part 5</span><h2>Randomization</h2></div>
+<section class="blk" id="randomization"><div class="sh"><span class="mono">Part 6</span><h2>Randomization</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Type</th><th>Time</th><th>Error</th></tr></thead><tbody>
 <tr><td><a href="randomized-algorithms.html#above-median">Above the median</a></td><td>Monte Carlo</td><td>Θ(log n) with k = log n</td><td>1/2<sup>k</sup> = 1/n</td></tr>
 <tr><td><a href="randomized-algorithms.html#randomized-quicksort">Randomized quicksort</a></td><td>Las Vegas</td><td>expected Θ(n log n); worst Θ(n²)</td><td>none</td></tr>
@@ -67,7 +71,7 @@
 <tr><td><a href="primality-test.html#prime-test">Prime-Test</a></td><td>Monte Carlo</td><td>Θ(log³ n) per try</td><td>≤ 1/2 per try (not Carmichael); (1/2)<sup>k</sup> after k</td></tr>
 </tbody></table></div>
 </section>
-<section class="blk" id="flow-matching"><div class="sh"><span class="mono">Part 6</span><h2>Flow and matching</h2></div>
+<section class="blk" id="flow-matching"><div class="sh"><span class="mono">Part 7</span><h2>Flow and matching</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Rule</th><th>Time</th></tr></thead><tbody>
 <tr><td><a href="mca.html#ford-fulkerson">Ford–Fulkerson</a></td><td>max flow</td><td>any augmenting path</td><td>O(m·|f*|)</td></tr>
 <tr><td><a href="mca.html#mca">MCA</a></td><td>max flow</td><td>widest path</td><td>O(m·n²·log C*)</td></tr>

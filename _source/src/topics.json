@@ -131,7 +131,7 @@
  },
  {
   "title": "Approximation",
-  "blurb": "Near-optimal answers with a guaranteed bound, for problems we cannot solve exactly in time, and exact search with backtracking and branch and bound when only the optimum will do.",
+  "blurb": "Near-optimal answers with a guaranteed bound, for problems we cannot solve exactly in time.",
   "topics": [
    {
     "slug": "approximation-algorithms",
@@ -156,7 +156,13 @@
    {
     "slug": "approximation-schemes",
     "title": "Approximation schemes"
-   },
+   }
+  ]
+ },
+ {
+  "title": "Backtracking and branch and bound",
+  "blurb": "Exact search for NP-hard problems: build a solution step by step, and drop every branch that cannot succeed or cannot beat the best answer so far.",
+  "topics": [
    {
     "slug": "backtracking",
     "title": "Backtracking and 3-coloring"

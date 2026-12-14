@@ -1,7 +1,7 @@
 <!--meta {"ghost":"s→t","lede":"A <b>network</b> is a directed graph with a source s, a sink t and a capacity on every edge. A <b>flow</b> respects the capacities and is conserved at every middle vertex. Whatever <b>cut</b> you draw between s and t, the net flow across it is the same.","meta":["Lecture 11 Nov 2026","§15"],"diff":2}-->
 <sec id="why-it-matters" t="Why it matters">
 <story t="The heist, part 9"><p>The Fox moves loot from the vault s to the hideout t through a network of tunnels. Each tunnel can carry only so many bags per hour. How much can reach the hideout?</p></story>
-<ul class="why"><li><span>Max flow models shipping, traffic, bandwidth and, as Part 6 shows, matching.</span></li><li><span>It is not hard: it can be solved exactly in polynomial time by iterative improvement.</span></li></ul>
+<ul class="why"><li><span>Max flow models shipping, traffic, bandwidth and, as Part 7 shows, matching.</span></li><li><span>It is not hard: it can be solved exactly in polynomial time by iterative improvement.</span></li></ul>
 </sec>
 <sec id="network" t="Network (G, s, t, c)">
 <div class="defn"><span class="mono">Definition</span><p>A <g k="g-network">network</g> (G, s, t, c) has: <b>G = (V, E)</b>, a directed graph with |V| = n and |E| = m; <b>s, t ∈ V</b>, the <g k="g-source-sink">source and sink</g>; and <b>c: V × V → ℝ</b>, a capacity function, where c(u, v) is the most that can flow from u to v.</p></div>
