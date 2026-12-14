@@ -15,6 +15,20 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 
 PARTS = json.load(open(os.path.join(SRC, "topics.json")))
+for _i, _p in enumerate(PARTS):
+    if "subs" in _p:
+        _p["topics"] = []
+        for _j, _s in enumerate(_p["subs"]):
+            _s["n"] = f"{_i+1}.{_j+1}"
+            for _t in _s["topics"]:
+                _t["sub"], _t["subn"], _t["subch"] = _s["title"], _s["n"], _s["ch"]
+                _p["topics"].append(_t)
+def sub_head(t, cls="sub-h", tag="li"):
+    """Heading before the first topic of a sub-part."""
+    for _s in next((p for p in PARTS if t in p["topics"]), {}).get("subs", []):
+        if _s["topics"] and _s["topics"][0] is t:
+            return f'<{tag} class="{cls}"><span class="mono">{_s["n"]}</span><span class="t">{esc(_s["title"])}</span><span class="mono ch">{_s["ch"]}</span></{tag}>'
+    return ""
 GLOSS = json.load(open(os.path.join(SRC, "glossary.json")))
 GPART = {k: 5 for k in GLOSS}
 for _f in sorted(glob.glob(os.path.join(SRC, "gloss", "*.json"))):
@@ -49,6 +63,7 @@ def sidebar(cur):
     for i, p in enumerate(PARTS):
         h.append(f'<div class="part"><h4><span class="mono">Part {i+1}</span>{esc(p["title"])}</h4><ul>')
         for t in p["topics"]:
+            h.append(sub_head(t))
             a = ' aria-current="page"' if t["slug"] == cur else ""
             soon = "" if built(t["slug"]) else ' class="soon"'
             h.append(f'<li{soon}><a href="{t["slug"]}.html"{a}>{esc(t["title"])}</a></li>')
@@ -284,7 +299,7 @@ def topic_page(t):
     dots = "".join(f'<i class="{"f" if k < d else ""}"></i>' for k in range(3))
     metas = "".join(f'<span class="mono">{esc(x)}</span>' for x in meta.get("meta", []))
     hero = (f'<div class="hero"><div class="ghost" aria-hidden="true">{meta.get("ghost","")}</div>'
-            f'<div class="crumb"><span class="mono">Part {t["part"]}</span><span class="mono">{esc(t["ptitle"])}</span></div>'
+            f'<div class="crumb"><span class="mono">Part {t.get("subn", t["part"])}</span><span class="mono">{esc(t["ptitle"])}{(" · " + esc(t["sub"])) if t.get("sub") else ""}</span></div>'
             f'<h1>{esc(t["title"])}</h1><p class="lede">{meta["lede"]}</p>'
             f'<div class="meta"><span class="mono">≈ {mins} min read</span><span class="mono dots" aria-label="Difficulty {d} of 3">{dots} difficulty</span>{metas}</div>'
             '<div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>')
@@ -352,7 +367,9 @@ def gen_practice():
          '<section class="blk" id="test-me"><div class="sh"><h2>Test me: a random mixed quiz</h2></div><div class="lab no-print" data-widget="testme"></div></section>']
     for i, p in enumerate(PARTS):
         h.append(f'<section class="blk" id="part-{i+1}"><div class="sh"><span class="mono">Part {i+1}</span><h2>{esc(p["title"])}</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>')
-        for t in (BY[x["slug"]] for x in p["topics"]):
+        for x in p["topics"]:
+            h.append(sub_head(x, "pr-sub", "h3"))
+            t = BY[x["slug"]]
             if not t.get("qs"): continue
             h.append(f'<h3 class="pr-t"><a href="{t["slug"]}.html">{esc(t["title"])}</a></h3>' + "".join(t["qs"]))
         h.append("</section>")
@@ -374,7 +391,9 @@ def parts_cards():
     h = ['<div class="parts">']
     for i, p in enumerate(PARTS):
         h.append(f'<div class="pcard reveal"><div><span class="pn">PART {i+1}</span><h3>{esc(p["title"])}</h3><p>{esc(p["blurb"])}</p></div><ol>')
-        for t in (BY[x["slug"]] for x in p["topics"]):
+        for x in p["topics"]:
+            h.append(sub_head(x))
+            t = BY[x["slug"]]
             mins = f'<span>{t["mins"]} min</span>' if t.get("mins") else '<span>soon</span>'
             h.append(f'<li><a href="{t["slug"]}.html">{esc(t["title"])}{mins}</a></li>')
         h.append(f'</ol><div class="pg" aria-hidden="true">{i+1}</div></div>')

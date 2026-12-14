@@ -131,59 +131,77 @@
  },
  {
   "title": "Coping with hardness",
-  "blurb": "Alsuwaiyel's three ways to cope with NP-hard problems, in his order: backtracking and branch and bound (ch. 12), randomized algorithms (ch. 13) and approximation algorithms (ch. 14).",
-  "topics": [
+  "blurb": "Three ways to cope with NP-hard problems, as in Alsuwaiyel: near-optimal answers with a guaranteed bound, fast answers from random choices, and exact search that prunes what cannot win.",
+  "subs": [
    {
-    "slug": "backtracking",
-    "title": "Backtracking and 3-coloring"
+    "title": "Approximation",
+    "ch": "ch. 14",
+    "topics": [
+     {
+      "slug": "approximation-algorithms",
+      "title": "Approximation algorithms"
+     },
+     {
+      "slug": "bin-packing",
+      "title": "Bin packing: FF and FFD"
+     },
+     {
+      "slug": "approximate-vertex-cover",
+      "title": "Approximate vertex cover"
+     },
+     {
+      "slug": "approximate-etsp",
+      "title": "Approximate Euclidean TSP"
+     },
+     {
+      "slug": "knapsack",
+      "title": "The knapsack problem"
+     },
+     {
+      "slug": "approximation-schemes",
+      "title": "Approximation schemes"
+     }
+    ]
    },
    {
-    "slug": "n-queens",
-    "title": "The n-queens problem"
+    "title": "Randomization",
+    "ch": "ch. 13",
+    "topics": [
+     {
+      "slug": "randomized-algorithms",
+      "title": "Randomized algorithms"
+     },
+     {
+      "slug": "quickselect",
+      "title": "QuickSelect"
+     },
+     {
+      "slug": "pattern-matching",
+      "title": "Randomized pattern matching"
+     },
+     {
+      "slug": "primality-test",
+      "title": "Primality testing"
+     }
+    ]
    },
    {
-    "slug": "branch-and-bound",
-    "title": "Branch and bound and the TSP"
-   },
-   {
-    "slug": "randomized-algorithms",
-    "title": "Randomized algorithms"
-   },
-   {
-    "slug": "quickselect",
-    "title": "QuickSelect"
-   },
-   {
-    "slug": "pattern-matching",
-    "title": "Randomized pattern matching"
-   },
-   {
-    "slug": "primality-test",
-    "title": "Primality testing"
-   },
-   {
-    "slug": "approximation-algorithms",
-    "title": "Approximation algorithms"
-   },
-   {
-    "slug": "bin-packing",
-    "title": "Bin packing: FF and FFD"
-   },
-   {
-    "slug": "approximate-vertex-cover",
-    "title": "Approximate vertex cover"
-   },
-   {
-    "slug": "approximate-etsp",
-    "title": "Approximate Euclidean TSP"
-   },
-   {
-    "slug": "knapsack",
-    "title": "The knapsack problem"
-   },
-   {
-    "slug": "approximation-schemes",
-    "title": "Approximation schemes"
+    "title": "Backtracking and branch and bound",
+    "ch": "ch. 12",
+    "topics": [
+     {
+      "slug": "backtracking",
+      "title": "Backtracking and 3-coloring"
+     },
+     {
+      "slug": "n-queens",
+      "title": "The n-queens problem"
+     },
+     {
+      "slug": "branch-and-bound",
+      "title": "Branch and bound and the TSP"
+     }
+    ]
    }
   ]
  },

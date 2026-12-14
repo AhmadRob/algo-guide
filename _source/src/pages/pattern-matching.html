@@ -1,6 +1,6 @@
 <!--meta {"ghost": "I(x)", "lede": "To find a pattern Y in a text X, compare short <b>fingerprints</b> I(x) mod p of each window instead of whole strings. Each window's fingerprint comes from the previous one in O(1), so the expected time is O(n + m).", "meta": ["Lecture 2 Nov 2026", "§13.12"], "diff": 2}-->
 <sec id="why-it-matters" t="Why it matters">
-<story t="The heist, part 3"><p>The Fox searches a long security log for one short code (pattern matching), then picks the k-th lightest crate in the warehouse without sorting them all (selection). Both jobs get faster with a coin flip.</p></story><ul class="why"><li><span>Fingerprinting turns an O(nm) search into an expected O(n) one with a few lines of code.</span></li><li><span>It is a Monte Carlo algorithm: always fast, with a small chance of a false match.</span></li></ul>
+<story t="The heist, part 7"><p>The Fox searches a long security log for one short code (pattern matching), then picks the k-th lightest crate in the warehouse without sorting them all (selection). Both jobs get faster with a coin flip.</p></story><ul class="why"><li><span>Fingerprinting turns an O(nm) search into an expected O(n) one with a few lines of code.</span></li><li><span>It is a Monte Carlo algorithm: always fast, with a small chance of a false match.</span></li></ul>
 </sec>
 <sec id="pattern-matching" t="Pattern matching (§13.12)">
 <p>Given a text X = x₁x₂…x<sub>n</sub> and a pattern Y = y₁y₂…y<sub>m</sub>, with m ≤ n, does X contain Y? Assume the alphabet Σ = {0, 1}.</p>

@@ -1,14 +1,14 @@
 <!--meta {"ghost": "≈", "lede": "When the optimum is too slow to find, settle for a fast answer with a <b>guarantee</b>: never more than k away (a difference bound), or never more than R times the optimum (a ratio).", "meta": ["Lecture 5 Oct 2026", "Notes §14", "CLRS ch. 35"], "diff": 2}-->
 <sec id="why-it-matters" t="Why it matters">
-<story t="The heist, part 5"><p>The Fox must carry all the loot in the fewest getaway bags (each bag holds 1). Finding the perfect plan is too slow, so the Fox uses a fast rule with a promised quality: an approximation algorithm.</p></story>
+<story t="The heist"><p>The Fox must carry all the loot in the fewest getaway bags (each bag holds 1). Finding the perfect plan is too slow, so the Fox uses a fast rule with a promised quality: an approximation algorithm.</p></story>
 <ul class="why"><li><span>Part 3 showed many useful problems are NP-complete. We still need answers to them.</span></li><li><span>An approximation algorithm runs in polynomial time and proves how close its answer is.</span></li></ul>
 </sec>
 <sec id="coping" t="Coping with hardness">
 <p>When the optimum is too slow to find, there are three ways forward:</p>
 <div class="tbl-wrap"><table><thead><tr><th>Method</th><th>What it gives up</th><th>In this guide</th></tr></thead><tbody>
-<tr><td><b>Approximation</b></td><td>exactness: a near-optimal answer plus a quality guarantee</td><td>Chapter 14, this page and the next ones</td></tr>
-<tr><td><b>Randomization</b></td><td>certainty: it makes random choices while running</td><td><a href="randomized-algorithms.html">Chapter 13</a></td></tr>
-<tr><td><b>Backtracking</b></td><td>speed in the worst case: builds solutions step by step and drops dead ends</td><td><a href="backtracking.html">Chapter 12</a>, from the class presentations</td></tr>
+<tr><td><b>Approximation</b></td><td>exactness: a near-optimal answer plus a quality guarantee</td><td>Part 4.1 (ch. 14), this page and the next ones</td></tr>
+<tr><td><b>Randomization</b></td><td>certainty: it makes random choices while running</td><td><a href="randomized-algorithms.html">Part 4.2</a> (ch. 13)</td></tr>
+<tr><td><b>Backtracking</b></td><td>speed in the worst case: builds solutions step by step and drops dead ends</td><td><a href="backtracking.html">Part 4.3</a> (ch. 12), from the class presentations</td></tr>
 </tbody></table></div>
 <p>An <g k="g-approximation-algorithm">approximation algorithm</g> gives a "reasonable" solution plus a <b>performance bound</b>: a promise that it is never far from the optimum. It does not have to be optimal. Example: color a graph G with at most χ(G) + k or 2·χ(G) colors.</p>
 </sec>

@@ -6,7 +6,7 @@ A free study guide to design and analysis of algorithms, built from my notes for
 
 ## What's inside
 
-- 50 topic pages in five parts, one idea per page: foundations and analysis, searching and sorting, hardness (P, NP, reductions), coping with hardness (backtracking and branch and bound, randomization, approximation, in Alsuwaiyel's order), and network flow and matching.
+- 50 topic pages in five parts, one idea per page: foundations and analysis, searching and sorting, hardness (P, NP, reductions), coping with hardness (approximation, randomization, and backtracking and branch and bound), and network flow and matching.
 - Every topic: why it matters, the rules and algorithms, worked examples, common mistakes, practice with answers and a short quiz. A **Quick revision** switch hides the background sections.
 - 35 step-by-step labs: the twelve searching and sorting visualizers (SIFT-DOWN, MAKEHEAP and heapsort included), ten NP-completeness reductions, bin packing, vertex cover, XETSP, knapsack DP, 3-coloring and n-queens backtracking, QuickSelect, fingerprint matching, ModExp, residual graphs, Ford–Fulkerson, MCA, MPLA and the Hungarian tree method.
 - 119 worked problems with full answers, a 133-question quiz bank and a 154-term glossary.

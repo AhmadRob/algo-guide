@@ -392,3 +392,16 @@ body.quick .blk > .sh > span.mono:first-child{display:none}
 .dg.hp .te.on{stroke:var(--red);stroke-width:2.6}
 .hp-wrap{padding:6px 0 4px}.hp-wrap svg{display:block;margin:0 auto}
 .dg.hp .hpn.key text:not(.hpi),.dg.hp .hpn.swap text:not(.hpi){fill:var(--ink)}
+
+/* sub-parts inside a part */
+.side .part li.sub-h{list-style:none;margin:12px 0 4px;padding:0;font:600 .7rem var(--m);letter-spacing:.04em;text-transform:uppercase;color:var(--red);display:flex;gap:6px;align-items:baseline}
+.side .part li.sub-h:first-child{margin-top:4px}
+.side .part li.sub-h .ch{margin-inline-start:auto;color:var(--mid);font-weight:500;text-transform:none}
+.pcard li.sub-h{counter-increment:none;border-bottom:1px solid var(--hair);padding:14px 0 6px;font:600 .72rem var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--red);display:flex;gap:8px;align-items:baseline}
+.pcard li.sub-h:first-child{padding-top:2px}
+.pcard li.sub-h .ch{margin-inline-start:auto;color:var(--mid);font-weight:500;text-transform:none}
+h3.pr-sub{font:600 .8rem var(--m);letter-spacing:.05em;text-transform:uppercase;color:var(--red);display:flex;gap:8px;align-items:baseline;margin:28px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--hair)}
+h3.pr-sub .ch{margin-inline-start:auto;color:var(--mid);font-weight:500;text-transform:none}
+.side .part li.sub-h .t,.pcard li.sub-h .t,h3.pr-sub .t{flex:1;min-width:0}
+.side .part li.sub-h .ch,.pcard li.sub-h .ch,h3.pr-sub .ch{white-space:nowrap}
+.side .part li.sub-h{line-height:1.35}
