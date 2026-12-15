@@ -419,3 +419,4 @@ h3.pr-sub .ch{margin-inline-start:auto;color:var(--mid);font-weight:500;text-tra
   .side-hidden .shell.has-toc main{grid-column:2}
 }
 @media print{.side-hidden main{max-width:none}}
+@media(max-width:1079.98px){main .col{margin-inline:auto}}

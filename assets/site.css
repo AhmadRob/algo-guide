@@ -955,6 +955,7 @@ h3.pr-sub .ch{margin-inline-start:auto;color:var(--mid);font-weight:500;text-tra
   .side-hidden .shell.has-toc main{grid-column:2}
 }
 @media print{.side-hidden main{max-width:none}}
+@media(max-width:1079.98px){main .col{margin-inline:auto}}
 
 /* ---------- reduction diagrams (ported) ---------- */
 :root{--d-blue:#2f56d0;--d-green:#16794a;--d-amber:#b7791f;--d-rose:#c2364f;--d-violet:#6d45c9;--d-teal:#0b7a80;--d-on:#fff}
