@@ -98,7 +98,7 @@ def head(title, desc, cur=""):
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script>try{{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><script>try{{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}}catch(e){{}}</script>
 </head>
 <body>
@@ -125,7 +125,7 @@ FOOT = (f'<footer class="foot"><p class="credit">{CREDIT}</p><div class="links">
 
 TAIL = '''<script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
 <script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>'''
 
