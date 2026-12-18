@@ -5,6 +5,7 @@
 <sec id="reduction" t="Polynomial-time reduction">
 <div class="defn"><span class="mono">Definition</span><p>For decision problems A and B, <b>A ∝ B</b> (A reduces to B) if there is a polynomial-time way to turn any instance of A into an instance of B so that the A instance is "yes" <b>exactly when</b> the B instance is "yes".</p></div>
 <p>In simple words, solving B lets us solve A, so B is <b>at least as hard</b> as A: a <g k="g-reduction">reduction</g>.</p>
+<gfig k="reduce" cap="A ∝ B: convert the A instance in polynomial time, ask the B solver, and return its answer unchanged."/>
 <h4>Example: Sum 15 ∝ Tic-Tac-Toe</h4>
 <p>In Sum 15, two players take turns picking numbers from 1 to 9; the first to hold three numbers that add up to 15 wins. Place 1 to 9 in a magic square, where every row, column and diagonal adds up to 15:</p>
 <div class="tbl-wrap" style="max-width:220px"><table class="magic"><tbody><tr><td>2</td><td>7</td><td>6</td></tr><tr><td>9</td><td>5</td><td>1</td></tr><tr><td>4</td><td>3</td><td>8</td></tr></tbody></table></div>

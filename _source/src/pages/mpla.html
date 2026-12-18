@@ -9,6 +9,7 @@
 </sec>
 <sec id="level-graph" t="The level graph (§15.5)">
 <div class="defn"><span class="mono">Definition</span><p><b>Level(u)</b> = the minimum number of edges in a path from s to u. The <g k="g-level-graph">level graph</g> is L = (V, E<sub>L</sub>) with E<sub>L</sub> = {(u, v) ∈ E | Level(v) = Level(u) + 1}: only edges that go exactly one level forward are kept.</p></div>
+<gfig k="levels" cap="The MPLA input sorted by BFS level from s. Solid edges go one level forward and stay in L; dashed edges stay inside a level or go back, so L drops them."/>
 </sec>
 <sec id="mpla" t="The algorithm">
 <p><g k="g-mpla">MPLA</g>, by Edmonds and Karp: <b>choose an augmenting path p of minimum length |p|</b> (fewest edges), and increase the flow by B-cap(p).</p>

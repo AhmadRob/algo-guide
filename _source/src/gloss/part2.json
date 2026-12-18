@@ -82,5 +82,9 @@
 "g-priority-queue": {
 "t": "Priority queue",
 "d": "A set where you can insert elements and remove the one with the highest priority. A heap does both in O(log n)."
+},
+"g-leaf": {
+"t": "Leaf",
+"d": "A node of a tree with no children. In a heap H[1..n], the nodes ⌊n/2⌋ + 1 to n are leaves."
 }
 }

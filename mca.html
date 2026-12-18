@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -58,7 +58,9 @@
 <p class="ex">So <b>|f*| = 2 + 5 + 3 = 10</b>. After step 1, R has s → a = 4 with undo a → s = 2, a → c = 7 with c → a = 2, and c → t = 0 with t → c = 2.</p>
 </section>
 <section class="blk reveal" id="why-slow"><div class="sh"><span class="mono">04</span><h2>Why FF can be slow</h2></div>
-<p class="ex">The time of FF depends on the <b>values</b> of the input, not just its size. In the notes' example, every edge has capacity 500 except b → a, which has capacity 1. With bad luck, FF picks p = s, b, a, t (B = 1), then p = s, a, b, t (B = 1) through the undo edge a → b, and keeps zig-zagging: <b>1000 iterations</b> to reach |f*| = 1000.</p>
+<p class="ex">The time of FF depends on the <b>values</b> of the input, not just its size. In the notes' example, every edge has capacity 500 except b → a, which has capacity 1.</p>
+<figure class="figs"><div data-widget="flowfig" data-mode="g" data-aria="The 500 and 1 network" data-net='{"w": 520, "h": 250, "s": "s", "t": "t", "nodes": {"s": {"x": 50, "y": 125}, "a": {"x": 260, "y": 40}, "b": {"x": 260, "y": 210}, "t": {"x": 470, "y": 125}}, "edges": [["s", "a", 500, 0], ["s", "b", 500, 0], ["b", "a", 1, 0], ["a", "t", 500, 0], ["b", "t", 500, 0]]}'></div><figcaption>The trap: the middle edge b → a has capacity 1. Paths through it carry only 1 unit each.</figcaption></figure>
+<p class="ex"> With bad luck, FF picks p = s, b, a, t (B = 1), then p = s, a, b, t (B = 1) through the undo edge a → b, and keeps zig-zagging: <b>1000 iterations</b> to reach |f*| = 1000.</p>
 <ul><li>Each iteration adds at least 1, so there are at most |f*| iterations.</li><li>Each augmenting path is found in O(m) by DFS.</li><li>So the total is <b>O(m·|f*|)</b>, which is <b>exponential in the input size</b>: writing 1000 takes about 10 bits, but FF may need 1000 steps.</li></ul>
 </section>
 <section class="blk reveal" id="mca"><div class="sh"><span class="mono">05</span><h2>Maximum capacity augmentation (§15.4)</h2></div>
@@ -92,7 +94,7 @@
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1WdRvCK0saoXyS4HqqU2R6IyKS7N_QU69/view?usp=sharing"><i>ICS 553 – MCA: The Heist Edition</i></a>, lecture of 18 Nov 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §15.4, Algorithm 15.1.</li></ul>
 </section>
 <nav class="pager" aria-label="Previous and next topic"><a href="residual-graphs.html"><span class="mono">← Previous</span><b>Residual graphs</b></a><a class="nx" href="mpla.html"><span class="mono">Next →</span><b>MPLA and level graphs</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#recall">Recall: residual graph and augmenting path</a><a href="#ford-fulkerson">Ford–Fulkerson</a><a href="#why-slow">Why FF can be slow</a><a href="#mca">Maximum capacity augmentation (§15.4)</a><a href="#try-it" class=deep>Try it</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

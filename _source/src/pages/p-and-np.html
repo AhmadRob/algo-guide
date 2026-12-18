@@ -18,12 +18,12 @@
 <sec id="class-p" t="Class P">
 <p>An algorithm is <b>deterministic</b> if it has only one choice at each step. <g k="g-class-p">P</g> is the set of all decision problems that a deterministic algorithm can solve in polynomial time.</p>
 <p>Examples: "Is the array sorted?" takes O(n). "Is G 2-colorable?" is polynomial, because a graph is 2-colorable exactly when it has no odd cycle.</p>
-<div class="thm"><span class="mono">Theorem</span><p><b>P is closed under complementation.</b> If a deterministic polynomial algorithm solves a problem, flipping its yes/no answer solves the complement in the same time. So Not-sorted and Not-2-colorable are in P too.</p></div>
+<div class="thm"><span class="mono">Theorem</span><p><b>P is closed under complementation.</b> The complement of a problem asks the opposite question ("Is the array <i>not</i> sorted?"). If a deterministic polynomial algorithm solves a problem, just flip its yes/no answer: that solves the complement in the same time. So Not-sorted and Not-2-colorable are in P too.</p></div>
 </sec>
 <sec id="class-np" t="Class NP">
 <p><g k="g-class-np">NP</g> is the set of all decision problems that a <b>nondeterministic</b> algorithm can solve in polynomial time. Such an algorithm works in two phases:</p>
 <ol><li><b>Guess</b> a solution in O(n<sup>i</sup>) time.</li><li><b>Verify</b> the guess in O(n<sup>j</sup>) time.</li></ol>
-<p>The total is O(n<sup>k</sup>) with k = max(i, j). In simple words, a problem is in NP if a proposed solution, a <g k="g-witness">witness</g>, can be checked quickly, even if finding one may be hard.</p>
+<p>The total is O(n<sup>k</sup>) with k = max(i, j). In simple words, a problem is in NP if a proposed solution, called a <g k="g-witness">witness</g>, can be checked quickly, even if finding one may be hard. Think of a Sudoku: solving it can take long, but checking a filled grid is quick.</p>
 <figure><div data-widget="fig" data-fig="np"></div><figcaption>P sits inside NP; the NP-complete problems are the hardest ones in NP.</figcaption></figure>
 <h4>Example: k-Coloring is in NP</h4>
 <p><b>Informally:</b> if someone gives us a coloring C(x) for every vertex, we can check it in polynomial time by visiting each edge (x, y) and confirming C(x) ≠ C(y).</p>

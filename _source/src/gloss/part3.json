@@ -138,5 +138,17 @@
 "g-cooks-theorem": {
 "t": "Cook's theorem",
 "d": "SAT is NP-complete: every problem in NP reduces to it in polynomial time."
+},
+"g-planar": {
+"t": "Planar graph",
+"d": "A graph you can draw on paper with no two edges crossing. Every planar graph can be colored with at most 4 colors."
+},
+"g-complete-graph": {
+"t": "Complete graph Kₙ",
+"d": "A graph on n vertices where every pair is joined by an edge, so it has n(n − 1)/2 edges."
+},
+"g-directed-graph": {
+"t": "Directed graph",
+"d": "A graph whose edges are arrows: u → v goes from u to v, not back."
 }
 }

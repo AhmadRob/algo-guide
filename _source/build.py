@@ -35,6 +35,14 @@ for _f in sorted(glob.glob(os.path.join(SRC, "gloss", "*.json"))):
     _d = json.load(open(_f)); GLOSS.update(_d)
     for _k in _d: GPART[_k] = int(re.search(r"part(\d)", _f).group(1))
 EXTRA = json.load(open(os.path.join(SRC, "extras.json")))  # non-topic pages
+import sys; sys.path.insert(0, SRC); import figs  # small static drawings (hover cards and page figures)
+AUTO = {}  # glossary key -> compiled pattern: the first plain use on a page gets a hover card
+for _k, _v in json.load(open(os.path.join(SRC, "gloss_tips.json"))).items():
+    if _k not in GLOSS: raise SystemExit(f"gloss_tips: unknown key {_k}")
+    if _v.get("ex"): GLOSS[_k]["ex"] = _v["ex"]
+    if _v.get("fig"): GLOSS[_k]["f"] = figs.TIPS[_v["fig"]]()
+    if _v.get("auto"): AUTO[_k] = re.compile(r"(?<![\w-])(" + "|".join(_v["auto"]) + r")(?![\w-])", re.I)
+
 
 TOPICS = [dict(t, part=i + 1, ptitle=p["title"]) for i, p in enumerate(PARTS) for t in p["topics"]]
 BY = {t["slug"]: t for t in TOPICS}
@@ -98,7 +106,7 @@ def head(title, desc, cur=""):
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><script>try{{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}}catch(e){{}}</script>
 </head>
 <body>
@@ -124,8 +132,8 @@ FOOT = (f'<footer class="foot"><p class="credit">{CREDIT}</p><div class="links">
         f'<a href="{NOTES_PDF}">Notes (PDF)</a><a href="{CHEAT_PDF}">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer>')
 
 TAIL = '''<script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>'''
 
@@ -241,7 +249,37 @@ def gen_homework():
                  + "".join(hw_item(x, True) for x in xs) + "</section>")
     return "".join(h)
 
-def expand(body, used):
+SKIP_AUTO = {"dt", "a", "dfn", "h1", "h2", "h3", "h4", "h5", "summary", "code", "var", "script", "style", "svg", "button", "story", "th", "figcaption", "b"}
+def autolink(body, used):
+    """Give the first plain mention of a hover term on each page a hover card (if the page has none yet)."""
+    out, stack = [], []
+    for part in re.split(r"(<[^>]+>)", body):
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                name = m.group(2).lower()
+                if m.group(1): 
+                    if name in stack: del stack[len(stack) - 1 - stack[::-1].index(name)]
+                elif name in SKIP_AUTO and not part.endswith("/>"): stack.append(name)
+            out.append(part); continue
+        if not stack:
+            for k, rx in AUTO.items():
+                if k in used: continue
+                mm = rx.search(part)
+                if mm:
+                    used.add(k)
+                    part = part[:mm.start()] + f'<dfn data-g="{k}">{mm.group(0)}</dfn>' + part[mm.end():]
+                    break
+        out.append(part)
+    return "".join(out)
+
+def gfig(m):
+    f = figs.PAGE.get(m.group(1)) or figs.TIPS.get(m.group(1))
+    if not f: raise SystemExit(f"unknown figure {m.group(1)}")
+    cap = f"<figcaption>{m.group(2)}</figcaption>" if m.group(2) else ""
+    return f'<figure class="gfig">{f()}{cap}</figure>'
+
+def expand(body, used, auto=True):
     body = re.sub(r'<redcard id="([\w-]+)"\s*/>', lambda m: red_card(m.group(1)), body)
     body = re.sub(r'<pseudo k="(\w+)"\s*/>', lambda m: pseudo_block(m.group(1)), body)
     def g(m):
@@ -250,9 +288,17 @@ def expand(body, used):
         used.add(k)
         return f'<dfn data-g="{k}">{m.group(2)}</dfn>'
     body = re.sub(r'<g k="([\w-]+)">(.*?)</g>', g, body, flags=re.S)
+    if auto: body = autolink(body, used)
+    body = re.sub(r'<gfig k="(\w+)"(?: cap="([^"]*)")?\s*/>', gfig, body)
     body = re.sub(r'<story t="([^"]*)">', lambda m: f'<details class="story"><summary><span class="mono">Story mode</span><b>{m.group(1)}</b></summary><div class="story-body">', body)
     body = body.replace('</story>', '</div></details>')
     return body
+
+GARROW = ('<svg class="garr" viewBox="0 0 100 40" aria-hidden="true"><path d="M4 20H92M72 6L94 20L72 34" '
+          'fill="none" vector-effect="non-scaling-stroke"/></svg>')
+def ghost(g):
+    """Outlined hero word; an arrow is drawn as a clean outline, since font arrows overlap when stroked."""
+    return g.replace("→", GARROW)
 
 def topic_page(t):
     raw = open(os.path.join(SRC, "pages", t["slug"] + ".html")).read()
@@ -298,7 +344,7 @@ def topic_page(t):
     d = meta.get("diff", 2)
     dots = "".join(f'<i class="{"f" if k < d else ""}"></i>' for k in range(3))
     metas = "".join(f'<span class="mono">{esc(x)}</span>' for x in meta.get("meta", []))
-    hero = (f'<div class="hero"><div class="ghost" aria-hidden="true">{meta.get("ghost","")}</div>'
+    hero = (f'<div class="hero"><div class="ghost" aria-hidden="true">{ghost(meta.get("ghost",""))}</div>'
             f'<div class="crumb"><span class="mono">Part {t.get("subn", t["part"])}</span><span class="mono">{esc(t["ptitle"])}{(" · " + esc(t["sub"])) if t.get("sub") else ""}</span></div>'
             f'<h1>{esc(t["title"])}</h1><p class="lede">{meta["lede"]}</p>'
             f'<div class="meta"><span class="mono">≈ {mins} min read</span><span class="mono dots" aria-label="Difficulty {d} of 3">{dots} difficulty</span>{metas}</div>'
@@ -312,7 +358,7 @@ GEN = {"glossary": lambda: gen_glossary(), "practice": lambda: gen_practice(), "
 
 def plain_page(slug, title, desc, wide=False):
     raw = GEN[slug]() if slug in GEN else open(os.path.join(SRC, "pages", slug + ".html")).read()
-    used = set(); body = expand(raw, used)
+    used = set(); body = expand(raw, used, slug not in ("glossary", "flashcards"))
     body = body.replace('<section class="blk"', '<section class="blk reveal"')
     body = body.replace("{{STATS}}", stats()).replace("{{PARTS}}", parts_cards())
     page = (head(title, desc, slug) + '<div class="shell">' + sidebar(slug) +
@@ -353,7 +399,9 @@ def gen_glossary():
         link = f' <a href="{t["slug"]}.html">→ {esc(t["title"])}</a>' if t else ""
         nm, sub = gl_name(GLOSS[k]["t"])
         small = f'<small>{esc(sub)}</small>' if sub else ""
-        body.append(f'<div class="ent" id="{k}"><dt>{esc(nm)}{small}</dt><dd>{esc(GLOSS[k]["d"])}{link}</dd></div>')
+        ex = f'<span class="gl-ex"><i>Example</i> {esc(GLOSS[k]["ex"])}</span>' if GLOSS[k].get("ex") else ""
+        fg = f'<span class="gl-fig">{GLOSS[k]["f"]}</span>' if GLOSS[k].get("f") else ""
+        body.append(f'<div class="ent" id="{k}"><dt>{esc(nm)}{small}</dt><dd>{esc(GLOSS[k]["d"])}{ex}{fg}{link}</dd></div>')
     body.append("</dl></div></div>")
     nav = '<nav class="gl-letters" aria-label="Letters">' + "".join(f'<a href="#{gid}">{L}</a>' for L, gid in letters) + "</nav>"
     js = ("<script>{const f=document.getElementById('glf');f.addEventListener('input',()=>{const v=f.value.toLowerCase().trim();"

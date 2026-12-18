@@ -1,0 +1,197 @@
+{
+ "g-bipartite": {
+  "ex": "Students and courses: every edge joins a student to a course, never two students.",
+  "fig": "bipartite",
+  "auto": [
+   "bipartite graphs?",
+   "bipartite"
+  ]
+ },
+ "g-planar": {
+  "ex": "A map of countries is planar: borders meet but never cross. K₄ is planar; K₅ is not.",
+  "fig": "planar",
+  "auto": [
+   "planar graphs?",
+   "planar"
+  ]
+ },
+ "g-complete-graph": {
+  "ex": "K₃ is a triangle; K₄ has 4 vertices and 6 edges.",
+  "fig": "complete",
+  "auto": [
+   "complete graphs?"
+  ]
+ },
+ "g-directed-graph": {
+  "ex": "One-way streets: you can drive from a to b but not from b to a.",
+  "fig": "directed",
+  "auto": [
+   "directed graphs?"
+  ]
+ },
+ "g-clique": {
+  "ex": "In a friendship graph, a group where everyone knows everyone.",
+  "fig": "clique",
+  "auto": [
+   "cliques?"
+  ]
+ },
+ "g-vertex-cover": {
+  "ex": "Guards at street corners so that every street has a guard at one end.",
+  "fig": "vertex_cover",
+  "auto": [
+   "vertex covers?"
+  ]
+ },
+ "g-independent-set": {
+  "ex": "Guests to invite so that no two of them dislike each other.",
+  "fig": "independent_set",
+  "auto": [
+   "independent sets?"
+  ]
+ },
+ "g-coloring": {
+  "ex": "Exam timetabling: courses that share a student need different time slots (colors).",
+  "fig": "coloring",
+  "auto": [
+   "colorings?",
+   "3-coloring"
+  ]
+ },
+ "g-matching": {
+  "ex": "Pairing workers with jobs so no worker gets two jobs and no job gets two workers.",
+  "fig": "matching"
+ },
+ "g-perfect-matching": {
+  "ex": "With 3 workers and 3 jobs, everyone gets exactly one job.",
+  "fig": "perfect_matching",
+  "auto": [
+   "perfect matchings?"
+  ]
+ },
+ "g-alternating-path": {
+  "ex": "Unmatched edge, matched edge, unmatched edge, matched edge… taking turns along the path.",
+  "fig": "alternating",
+  "auto": [
+   "alternating paths?"
+  ]
+ },
+ "g-augmenting-path-m": {
+  "ex": "Path a–b–c–d with b–c matched and a, d free. Flip it: a–b and c–d become matched, so the matching grows by 1.",
+  "fig": "aug_path_m"
+ },
+ "g-hamiltonian-cycle": {
+  "ex": "A tour that visits every city exactly once and comes home.",
+  "fig": "hamiltonian",
+  "auto": [
+   "Hamiltonian cycles?"
+  ]
+ },
+ "g-euler-cycle": {
+  "ex": "Drawing a square without lifting your pen and without tracing a line twice.",
+  "fig": "euler",
+  "auto": [
+   "Euler cycles?",
+   "Euler tours?"
+  ]
+ },
+ "g-triangle-inequality": {
+  "ex": "Riyadh to Dammam directly is never longer than Riyadh → Hofuf → Dammam.",
+  "fig": "triangle",
+  "auto": [
+   "triangle inequality"
+  ]
+ },
+ "g-euclidean": {
+  "ex": "From (1, 1) to (4, 5): √(3² + 4²) = √25 = 5.",
+  "fig": "euclid",
+  "auto": [
+   "Euclidean"
+  ]
+ },
+ "g-etsp": {
+  "ex": "Cities as dots on a map, distances measured with a ruler.",
+  "fig": "euclid"
+ },
+ "g-prime": {
+  "ex": "7 is prime: 7 dots fit only in one row. 6 is not: 2 × 3.",
+  "fig": "prime",
+  "auto": [
+   "primes?",
+   "prime numbers?"
+  ]
+ },
+ "g-composite": {
+  "ex": "12 = 3 × 4 and 341 = 11 × 31 are composite. 13 is not (it is prime).",
+  "fig": "composite",
+  "auto": [
+   "composites?"
+  ]
+ },
+ "g-pseudoprime": {
+  "ex": "341 = 11 × 31 is composite, yet 2³⁴⁰ mod 341 = 1, so base 2 is fooled."
+ },
+ "g-carmichael": {
+  "ex": "561 = 3 × 11 × 17: a⁵⁶⁰ mod 561 = 1 for every a sharing no factor with 561."
+ },
+ "g-flt": {
+  "ex": "p = 5, a = 2: 2⁴ = 16, and 16 mod 5 = 1."
+ },
+ "g-modulo": {
+  "ex": "17 mod 5 = 2, because 17 = 3 × 5 + 2. Clock time is mod 12: 3 hours after 11 is 2."
+ },
+ "g-tree": {
+  "ex": "A family tree, or the folders on a computer.",
+  "fig": "tree"
+ },
+ "g-leaf": {
+  "ex": "In a heap of 9 nodes, nodes 5 to 9 are leaves.",
+  "fig": "leaf",
+  "auto": [
+   "leaf"
+  ]
+ },
+ "g-spanning-tree": {
+  "ex": "Cables that connect every house with no loop.",
+  "fig": "spanning",
+  "auto": [
+   "spanning trees?"
+  ]
+ },
+ "g-mst": {
+  "ex": "The cheapest set of roads that still connects every town.",
+  "fig": "mst"
+ },
+ "g-cut": {
+  "ex": "Cut S = {s, a, c}: count only edges going from S to T.",
+  "fig": "cut"
+ },
+ "g-infimum": {
+  "ex": "The numbers greater than 1 have no smallest member (1.1, 1.01, 1.001…), but their infimum is 1.",
+  "fig": "infimum",
+  "auto": [
+   "infimum"
+  ]
+ },
+ "g-graph": {
+  "ex": "Cities (vertices) and roads (edges)."
+ },
+ "g-network": {
+  "ex": "Water pipes from a pump s to a tank t, each pipe with a maximum rate."
+ },
+ "g-degree": {
+  "ex": "In a triangle every vertex has degree 2."
+ },
+ "g-simple-graph": {
+  "ex": "A road map with no road from a town to itself and at most one road between two towns."
+ },
+ "g-isomorphic": {
+  "ex": "A 4-cycle drawn as a square and the same 4-cycle drawn with its corners in another order: different pictures, the same edges."
+ },
+ "g-chromatic-number": {
+  "ex": "A triangle needs 3 colors, so χ = 3. A path needs only 2."
+ },
+ "g-np-complete": {
+  "ex": "SAT, 3SAT, clique, vertex cover, Hamiltonian cycle."
+ }
+}

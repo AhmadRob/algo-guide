@@ -534,8 +534,8 @@
   "q": "1a–c",
   "slug": "approximation-algorithms",
   "t": "Difference bounds and ratios",
-  "q_html": "(a) Give an approximation algorithm for coloring planar graphs with difference bound K = 1. (b) How do the absolute and the asymptotic performance ratio differ? (c) Why does R<sup>∞</sup> use the infimum rather than the minimum?",
-  "a": "<p>(a) If G has no edges, use 1 color. If G is bipartite (BFS), use 2. Both are optimal. Otherwise χ(G) ≥ 3, so 4-color it with the O(n²) four-color algorithm: A − Opt ≤ 1.</p><p>(b) The absolute ratio must hold for every instance. The asymptotic ratio only for instances with Opt(I) ≥ N, so R<sup>∞</sup> ≤ R. FFD: R = 3/2 but R<sup>∞</sup> = 11/9.</p><p>(c) The valid ratios may form an open set. If A(I) ≤ Opt(I) + 1, then every r &gt; 1 works for large N, but r = 1 never does. The set (1, ∞) has no minimum, but its infimum is 1, so R<sup>∞</sup> = 1.</p>",
+  "q_html": "(a) Give an approximation algorithm for coloring planar graphs with difference bound K = 1. (b) How do the absolute and the asymptotic performance ratio differ? (c) Why does R<sub>∞</sub> use the infimum rather than the minimum?",
+  "a": "<p>(a) If G has no edges, use 1 color. If G is bipartite (BFS), use 2. Both are optimal. Otherwise χ(G) ≥ 3, so 4-color it with the O(n²) four-color algorithm: A − Opt ≤ 1.</p><p>(b) The absolute ratio must hold for every instance. The asymptotic ratio only for instances with Opt(I) ≥ N, so R<sub>∞</sub> ≤ R. FFD: R = 3/2 but R<sub>∞</sub> = 11/9.</p><p>(c) The valid ratios may form an open set. If A(I) ≤ Opt(I) + 1, then every r &gt; 1 works for large N, but r = 1 never does. The set (1, ∞) has no minimum, but its infimum is 1, so R<sub>∞</sub> = 1.</p>",
   "final": "K = 1 by 1, 2 or 4 colors; R∞ ≤ R; the infimum exists even when the minimum does not"
  },
  {

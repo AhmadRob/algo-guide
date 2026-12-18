@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -69,7 +69,7 @@
 <tr><td>2-Coloring, sorted?</td><td>P</td><td>no odd cycle; one pass</td></tr>
 <tr><td>Circuit-SAT</td><td>NP-complete</td><td>first NP-complete problem</td></tr>
 <tr><td><a href="circuit-sat.html">SAT</a>, <a href="sat-to-3sat.html">3SAT</a></td><td>NP-complete</td><td>Circuit-SAT ∝ SAT ∝ 3SAT</td></tr>
-<tr><td><a href="clique.html">Clique</a>, <a href="vertex-cover.html">VC</a>, <a href="independent-set.html">IS</a></td><td>NP-complete</td><td>SAT ∝ Clique, SAT ∝ VC, VC ↔ IS, Clique ∝ IS</td></tr>
+<tr><td><a href="clique.html">Clique</a>, <a href="vertex-cover.html">VC</a>, <a href="independent-set.html">IS</a></td><td>NP-complete</td><td>SAT ∝ <dfn data-g="g-clique">Clique</dfn>, SAT ∝ VC, VC ↔ IS, Clique ∝ IS</td></tr>
 <tr><td><a href="reductions.html#hc-to-ts">HC, TSP, Directed HC</a></td><td>NP-complete</td><td>HC ∝ TSP, HC ∝ Directed HC</td></tr>
 <tr><td><a href="co-np.html#3sat-to-3color">3Color</a></td><td>NP-complete</td><td>3SAT ∝ 3Color</td></tr>
 <tr><td><a href="co-np.html#co-np">UNSAT, TAUT</a></td><td>Co-NP-complete</td><td>complement of SAT; ¬f</td></tr>
@@ -79,13 +79,13 @@
 </section>
 <section class="blk reveal" id="approximation"><div class="sh"><span class="mono">Part 4.1 · ch. 14</span><h2>Approximation</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Guarantee</th><th>Time</th></tr></thead><tbody>
-<tr><td><a href="approximation-algorithms.html#difference-bound">XPColor</a></td><td>planar coloring</td><td>difference ≤ 1</td><td>polynomial</td></tr>
+<tr><td><a href="approximation-algorithms.html#difference-bound">XPColor</a></td><td><dfn data-g="g-planar">planar</dfn> coloring</td><td>difference ≤ 1</td><td>polynomial</td></tr>
 <tr><td><a href="bin-packing.html#first-fit">First Fit</a></td><td>bin packing</td><td>&lt; 2·Opt; ≤ 1.7·Opt + 2</td><td>O(n<sup>2</sup>)</td></tr>
 <tr><td><a href="bin-packing.html#ffd">FFD</a></td><td>bin packing</td><td>≤ (11/9)·Opt + 4</td><td>O(n<sup>2</sup>)</td></tr>
 <tr><td><a href="approximate-vertex-cover.html#best-fit">BF / BFD</a></td><td>bin packing</td><td>17/10 / 11/9</td><td></td></tr>
-<tr><td><a href="approximate-vertex-cover.html#vertex-cover">Greedy VC</a></td><td>vertex cover</td><td>unbounded</td><td></td></tr>
+<tr><td><a href="approximate-vertex-cover.html#vertex-cover">Greedy VC</a></td><td><dfn data-g="g-vertex-cover">vertex cover</dfn></td><td>unbounded</td><td></td></tr>
 <tr><td><a href="approximate-vertex-cover.html#vertex-cover">XVC</a></td><td>vertex cover</td><td>R = 2</td><td></td></tr>
-<tr><td><a href="approximate-etsp.html#xetsp">XETSP</a></td><td>Euclidean TSP</td><td>R &lt; 2</td><td>MST: Kruskal O(m log n), Prim Θ(n<sup>2</sup>)</td></tr>
+<tr><td><a href="approximate-etsp.html#xetsp">XETSP</a></td><td><dfn data-g="g-euclidean">Euclidean</dfn> TSP</td><td>R &lt; 2</td><td>MST: Kruskal O(m log n), Prim Θ(n<sup>2</sup>)</td></tr>
 <tr><td><a href="knapsack.html#dp">Knapsack DP</a></td><td>0/1 knapsack</td><td>exact</td><td>Θ(nC) pseudo-polynomial; Θ(C) space</td></tr>
 <tr><td><a href="knapsack.html#fractional">Fractional greedy</a></td><td>fractional knapsack</td><td>exact</td><td>Θ(n log n)</td></tr>
 <tr><td><a href="knapsack.html#xks">XKS</a></td><td>0/1 knapsack</td><td>R ≤ 2</td><td>Θ(n log n)</td></tr>
@@ -106,7 +106,7 @@
 </section>
 <section class="blk reveal" id="backtracking"><div class="sh"><span class="mono">Part 4.3 · ch. 12</span><h2>Backtracking and branch and bound</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Algorithm</th><th>Problem</th><th>Guarantee</th><th>Time</th></tr></thead><tbody>
-<tr><td><a href="backtracking.html#three-coloring">3-COLOR backtracking</a></td><td>3-coloring</td><td>exact</td><td>O(n · 3<sup>n</sup>) worst case; O(n) space</td></tr>
+<tr><td><a href="backtracking.html#three-coloring">3-COLOR backtracking</a></td><td><dfn data-g="g-coloring">3-coloring</dfn></td><td>exact</td><td>O(n · 3<sup>n</sup>) worst case; O(n) space</td></tr>
 <tr><td><a href="n-queens.html#eight-queens">n-queens backtracking</a></td><td>n-queens</td><td>exact</td><td>O(n) per safety check; 8<sup>8</sup> boards vs 8! permutations</td></tr>
 <tr><td><a href="branch-and-bound.html#tsp-example">TSP branch and bound</a></td><td>TSP</td><td>exact (optimal)</td><td>O(n<sup>2</sup>) per node; best O(n<sup>3</sup>), worst O(n<sup>2</sup> · (n − 1)!)</td></tr>
 </tbody></table></div>
@@ -118,7 +118,7 @@
 <tr><td><a href="mpla.html#mpla">MPLA</a></td><td>max flow</td><td>shortest path, phases</td><td>O(n·m<sup>2</sup>)</td></tr>
 <tr><td><a href="dinic-mpm.html#blocking-flows">Dinic's</a></td><td>max flow</td><td>blocking flows</td><td>O(m·n<sup>2</sup>)</td></tr>
 <tr><td><a href="dinic-mpm.html#blocking-flows">MPM</a></td><td>max flow</td><td></td><td>O(n<sup>3</sup>)</td></tr>
-<tr><td><a href="matching-by-flow.html#bimatch1">BIMATCH1</a></td><td>bipartite matching</td><td>max flow, capacities 1</td><td>O(n<sup>3</sup>) with MPM</td></tr>
+<tr><td><a href="matching-by-flow.html#bimatch1">BIMATCH1</a></td><td><dfn data-g="g-bipartite">bipartite</dfn> matching</td><td>max flow, capacities 1</td><td>O(n<sup>3</sup>) with MPM</td></tr>
 <tr><td><a href="closing-remarks.html#bimatch2">BIMATCH2</a></td><td>bipartite matching</td><td>Hungarian trees by BFS</td><td>O(n·m) = O(n<sup>3</sup>)</td></tr>
 <tr><td><a href="closing-remarks.html#remarks">Hopcroft–Karp</a></td><td>bipartite matching</td><td></td><td>O(n<sup>2.5</sup>)</td></tr>
 <tr><td><a href="closing-remarks.html#remarks">GMatching</a></td><td>general matching</td><td></td><td>O(n·m) = O(n<sup>3</sup>)</td></tr>
@@ -126,7 +126,7 @@
 <p><b>Facts:</b> |f| = f(S, T) for every cut; |f| ≤ c(S, T); max flow = min cut; |E<sub>f</sub>| ≤ 2|E|; |M ⊕ p| = |M| + 1; M is max iff it has no augmenting path.</p>
 </section>
 <footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

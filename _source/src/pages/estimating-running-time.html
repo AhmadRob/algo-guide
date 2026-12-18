@@ -4,7 +4,7 @@
 </sec>
 <sec id="counting-iterations" t="1. Counting iterations">
 <p>Running time is often proportional to the number of passes through the loops. Find the statement executed the most, assume it costs constant time, and count how many times it runs.</p>
-<p><b>Loops become sums.</b> A loop is <b>simple</b> if its iterator increases by one. A simple loop becomes a summation: the iterator is the index, the starting value is the lower limit and the last value is the upper limit. Nested loops become nested sums. If a loop is <b>not simple</b>, introduce a new simple iterator and keep the relationship between the two.</p>
+<p><b>Loops become sums.</b> A loop is <b>simple</b> if its counter goes up by one each time. A simple loop turns straight into a sum (Σ): the loop counter becomes the sum's index, its first value is the bottom limit and its last value is the top limit. Loops inside loops become sums inside sums. If a loop is <b>not simple</b> (for example i doubles each time), invent a new counter that does go up by one, such as i = 2<sup>r</sup>, and sum over that instead.</p>
 </sec>
 <sec id="sums" t="Sums you need">
 <div class="tbl-wrap"><table><thead><tr><th>Sum</th><th>Closed form</th><th>Order</th></tr></thead><tbody>
@@ -16,7 +16,7 @@
 <tr><td>1 + 1/2 + 1/4 + …</td><td>&lt; 2</td><td>Θ(1)</td></tr>
 </tbody></table></div>
 <p><b>Pattern:</b> Σ i<sup>c</sup> is Θ(n<sup>c+1</sup>). The power goes up by one.</p>
-<p><b><g k="g-geometric-series">Geometric series</g>.</b> Each term is a constant multiple of the previous one. A doubling series is about twice its last term: 1 + 2 + 4 + … + 1024 = 2·1024 − 1, and 4 + 8 + … + 512 = 2·512 − 4 = 1020 (twice the last term minus the first). A halving series 1 + 1/2 + … + 1/32 = 2 − 1/32 never exceeds 2.</p>
+<p><b><g k="g-geometric-series">Geometric series</g>.</b> Each term is the previous one times the same number. A doubling series adds up to about twice its last term: 1 + 2 + 4 + … + 1024 = 2·1024 − 1, and 4 + 8 + … + 512 = 2·512 − 4 = 1020 (twice the last term minus the first). A halving series 1 + 1/2 + … + 1/32 = 2 − 1/32 never exceeds 2.</p>
 <div class="tip"><p><b>Key idea.</b> When the ratio is above 1, a geometric sum is Θ(its last term). When it is below 1, it is Θ(its first term): n + n/2 + n/4 + … &lt; 2n = Θ(n). This is also why the Master Theorem has three cases: the cost per level is a geometric series dominated by the first level, the last level, or neither.</p></div>
 </sec>
 <sec id="five-loops" t="Five loop examples">
@@ -26,7 +26,7 @@
 </div>
 <div class="two">
 <div class="algo"><div class="algo-h"><span class="mono">count2</span>Θ(n log n)</div><ol class="code"><li>for i ← 1 to n</li><li>    for j ← 1 to ⌊n/i⌋</li><li>        count ← count + 1</li></ol></div>
-<p>The count is Σ<sub>i</sub> ⌊n/i⌋. Since n/i − 1 &lt; ⌊n/i⌋ ≤ n/i, the sum is squeezed to about n ln n: <b>Θ(n log n)</b>.</p>
+<p>The count is Σ<sub>i</sub> ⌊n/i⌋ = n/1 + n/2 + n/3 + … Since n/i − 1 &lt; ⌊n/i⌋ ≤ n/i, the sum is close to n(1 + 1/2 + … + 1/n) ≈ n ln n: <b>Θ(n log n)</b>.</p>
 </div>
 <div class="two">
 <div class="algo"><div class="algo-h"><span class="mono">count3</span>Θ(n), n = 2<sup>k</sup></div><ol class="code"><li>i ← 1</li><li>while i ≤ n</li><li>    for j ← 1 to i</li><li>        count ← count + 1</li><li>    i ← 2i</li></ol></div>
@@ -42,15 +42,15 @@
 </div>
 </sec>
 <sec id="basic-operations" t="2. Counting a basic operation">
-<p>When counting iterations is awkward, as with merge, find a <g k="g-basic-operation">basic operation</g>: an elementary operation whose frequency is the highest, to within a constant factor. Its count gives the order of the running time.</p>
-<p><b>Merge.</b> Each element is moved from A to B once, and then all n are copied back: exactly 2n assignments, and no other operation happens more than 2n times. So assignment is the basic operation and merge is Θ(n). Comparison is not basic in general for merge (there may be only one comparison), but it is when the two halves have about equal size, as inside bottom-up merge sort.</p>
+<p>When counting loop passes is awkward, as with merge, find a <g k="g-basic-operation">basic operation</g>: the elementary operation that happens most often (up to a constant factor). Count only that one; its count gives the order of the running time.</p>
+<p><b>Merge.</b> Each element is moved from A to B once, and then all n are copied back: exactly 2n assignments, and no other operation happens more than 2n times. So assignment is the basic operation and merge is Θ(n). Comparison is not the basic operation of merge in general: if one list is very short, merge may make only one comparison. But it is basic when the two lists have about the same size, as inside bottom-up merge sort.</p>
 <p><b>Typical choices:</b> element comparisons for searching and sorting, scalar multiplication for matrix multiplication, pointer updates for linked list traversal, visiting a node for graph traversal.</p>
 <p><b>Bottom-up merge sort</b> inherits comparisons from merge. The total is between (n log n)/2 and n log n − n + 1, both Ω(n log n) and O(n log n), so it runs in Θ(n log n).</p>
 <div class="trap"><p><b>Choosing wrong: modified insertion sort.</b> If binary search finds the insertion position, comparisons total only O(n log n). But comparison is no longer the basic operation: the shifting assignments are the same as in normal insertion sort, O(n²). So the running time is O(n²), not O(n log n). Always check that your operation really has the highest frequency.</p></div>
 <p><b>When no single operation is basic,</b> bound the total of two or more. Multiplying the first k numbers of an array and adding the rest uses k multiplications plus n − k additions: n operations in total, so Θ(n).</p>
 </sec>
 <sec id="recurrences-intro" t="3. Using a recurrence">
-<p>For recursive algorithms, the running time is usually a recurrence, like T(n) = 2T(n/2) + n. We can also use recurrences for non-recursive algorithms by bounding the count of a basic operation.</p>
+<p>For a recursive algorithm, the running time is usually a recurrence: a formula for T(n) that uses T of smaller inputs, like T(n) = 2T(n/2) + n. A recurrence can also describe a loop, by counting how a basic operation's total grows from one step to the next.</p>
 <p><b>Binary search.</b> Let C(n) be the worst-case number of comparisons. Then C(n) ≤ 1 if n = 1, and C(n) ≤ C(⌊n/2⌋) + 1 if n ≥ 2. Each step halves n and adds 1, so C(n) ≤ C(1) + ⌊log n⌋ = ⌊log n⌋ + 1. So binary search runs in O(log n). <a href="recurrences.html">More on recurrences →</a></p>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

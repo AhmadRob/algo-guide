@@ -4,6 +4,7 @@
 </sec>
 <sec id="heaps" t="What a heap is">
 <p>A <g k="g-heap">heap</g> is an almost-complete binary tree: every level is full except perhaps the last, which is filled from the left. We store it in an array H[1..n] with no pointers. The root is H[1]. Node j has its children at <b>2j</b> and <b>2j + 1</b>, and its parent at <b>⌊j/2⌋</b>.</p>
+<gfig k="heaparr" cap="The same heap as a tree and as the array H[1..7]. Node 2 has its children at 4 and 5; node 6 has its parent at ⌊6/2⌋ = 3."/>
 <div class="rule"><div class="eq">key(H[⌊j/2⌋]) ≥ key(H[j])   for 2 ≤ j ≤ n</div><div class="terms"><div><b>Heap property</b>every parent is at least as large as its children</div><div><b>Root</b>H[1] holds the maximum</div><div><b>Height</b>⌊log n⌋, so every root-to-leaf path is short</div><div><b>Leaves</b>nodes ⌊n/2⌋ + 1 to n</div></div></div>
 <p>This is the <g k="g-heap-property">heap property</g> for a max-heap. A min-heap reverses the inequality. The property says nothing about siblings: the left child may be smaller or larger than the right one.</p>
 </sec>

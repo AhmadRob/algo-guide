@@ -4,14 +4,14 @@
 </sec>
 <sec id="space-complexity" t="Space complexity">
 <div class="defn"><span class="mono">Definition</span><p><g k="g-space-complexity">Space</g> is the number of memory cells (words) an algorithm needs to solve an instance, <b>excluding the space that holds the input</b>. It measures only the extra work space.</p></div>
-<p>The input is left out so that we can tell apart algorithms that use "less than" linear work space. All the definitions from time complexity (O, Ω, Θ, o) carry over to space.</p>
+<p>We leave the input out so that we can still compare algorithms that use less extra memory than the input itself (for example O(1) or O(log n)). All the definitions from time complexity (O, Ω, Θ, o) carry over to space.</p>
 <div class="rule"><div class="eq"><span><var class="r">S</var>(<var>n</var>) = <var>O</var>(<var>T</var>(<var>n</var>))</span></div><div class="terms"><div><var>S(n)</var>work space</div><div><var>T(n)</var>running time</div></div></div>
-<p>Work space can never exceed running time, because writing into each memory cell costs at least a constant amount of time.</p>
+<p>Work space can never be more than the running time: every memory cell you use must be written at least once, and each write takes time.</p>
 <p><b>Example.</b> To sort n = 2<sup>20</sup> = 1,048,576 elements, selection sort needs no extra storage, while bottom-up merge sort needs n extra cells as temporary storage.</p>
 </sec>
 <sec id="optimal-algorithms" t="Optimal algorithms">
 <div class="thm"><span class="mono">Lower bound for sorting</span><p>Any algorithm that sorts n elements using element comparisons must take <b>Ω(n log n)</b> time in the worst case.</p></div>
-<p>So no comparison-based sorting algorithm can be asymptotically faster than n log n, and any comparison-based sorting algorithm that runs in <b>O(n log n)</b> is called <g k="g-optimal-algorithm">optimal</g>. By this definition, bottom-up merge sort is optimal. We say it is optimal <b>within a multiplicative constant</b>, because another algorithm might still run in a constant fraction of its time.</p>
+<p>So no sorting algorithm that compares elements can grow slower than n log n. Any comparison-based sorting algorithm that runs in <b>O(n log n)</b> reaches this floor, and is called <g k="g-optimal-algorithm">optimal</g>. By this definition, bottom-up merge sort is optimal. We say it is optimal <b>within a multiplicative constant</b>: another algorithm might still be, say, twice as fast, but not faster in growth rate.</p>
 <div class="defn"><span class="mono">In general</span><p>If every algorithm that solves problem Π must take Ω(f(n)), then any algorithm that solves Π in O(f(n)) is an <b>optimal algorithm</b> for Π.</p></div>
 <h4>Why the definition ignores space</h4>
 <ol><li>Time is considered more precious than space, as long as the space used stays reasonable.</li><li>Most optimal algorithms use about O(n) space, so they don't differ much.</li></ol>

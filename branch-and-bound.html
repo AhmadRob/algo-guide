@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -51,7 +51,7 @@
 <tr><td>Test at a node</td><td>is it still feasible?</td><td>is it feasible, and is its bound better than U?</td></tr>
 <tr><td>Order</td><td>depth-first</td><td>FIFO, LIFO or least-cost</td></tr>
 <tr><td>Children</td><td>one at a time</td><td>all of them, when the node becomes the <dfn data-g="g-e-node">E-node</dfn></td></tr>
-<tr><td>Examples</td><td>8-queens, 3-coloring</td><td>TSP, 0/1 knapsack, job assignment</td></tr>
+<tr><td>Examples</td><td>8-queens, <dfn data-g="g-coloring">3-coloring</dfn></td><td>TSP, 0/1 knapsack, job assignment</td></tr>
 </tbody></table></div>
 <p class="ex">A <dfn data-g="g-live-node">live node</dfn> has been generated but not yet expanded. The three search orders differ only in which live node is expanded next: <b>FIFO</b> uses a queue (level by level), <b>LIFO</b> uses a stack (depth-first), and <b>least-cost (LC)</b> uses a min-heap keyed by the bound. LC usually reaches the optimum fastest, and it is the order in the book.</p>
 </section>
@@ -106,7 +106,7 @@
 <ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, §12.5 (branch and bound).</li><li>Abdullah Fahad and Ali Aljowaher, <a href="https://docs.google.com/presentation/d/1Rc_DXCXqlAH35GZSVUe86QBENqSteTFB/edit?usp=sharing"><i>Branch and Bound</i></a>, class presentation, with an <a href="https://alialjowaher.github.io/ics553-branch-and-bound-algorithm/">interactive lab</a>.</li><li>Backtracking is not covered in the ICS 553 course notes.</li></ul>
 </section>
 <nav class="pager" aria-label="Previous and next topic"><a href="n-queens.html"><span class="mono">← Previous</span><b>The n-queens problem</b></a><a class="nx" href="network-flow.html"><span class="mono">Next →</span><b>Networks, flows and cuts</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#branch-and-bound">Branch and bound</a><a href="#tsp-example">Worked example: TSP</a><a href="#complexity">Time and space</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

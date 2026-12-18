@@ -10,7 +10,7 @@
 <tr><td>Assignments</td><td>exactly 2n</td></tr>
 <tr><td>Time</td><td>Θ(n)</td></tr>
 </tbody></table></div>
-<p>Here n₁ and n₂ are the run sizes and n = n₁ + n₂. The notes write the lower bound as n₁, taking n₁ as the smaller run.</p>
+<p>Here n₁ and n₂ are the sizes of the two sorted runs, and n = n₁ + n₂. The notes call the smaller run n₁, so the fewest possible comparisons is n₁ (when the whole smaller run comes first).</p>
 <div class="tip"><p><b>Key idea:</b> merge does not sort the two lists. It assumes they are already sorted and combines them efficiently.</p></div>
 </sec>
 <sec id="try-merge" t="Try merge" noprint>

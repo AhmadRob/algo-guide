@@ -13,6 +13,7 @@
 <sec id="quickselect" t="QuickSelect (p. 346)">
 <div class="algo"><div class="algo-h"><span class="mono">qselect(A, k)</span>the k-th smallest element of A[1..n], 1 ≤ k ≤ n</div><ol class="code wrap"><li>v ← random(1, |A|); x ← A[v]   (a random pivot)</li><li>Partition A into A₁ = {a | a &lt; x}, A₂ = {a | a = x}, A₃ = {a | a &gt; x}.</li><li>If |A₁| ≥ k: return qselect(A₁, k).</li><li>Else if |A₁| + |A₂| ≥ k: return x.</li><li>Else: return qselect(A₃, k − |A₁| − |A₂|).</li></ol></div>
 <p><g k="g-quickselect">QuickSelect</g> is like randomized quicksort, but recurses into <b>one side only</b>; in the last case, the |A₁| + |A₂| smaller elements are skipped.</p>
+<gfig k="qsel" cap="Find the 6th smallest with pivot 5: |A₁| = 4 and |A₂| = 1, so 6 &gt; 5 and the search goes into A₃ for its 6 − 4 − 1 = 1st smallest."/>
 <p><b>Complexity:</b> worst case <b>Θ(n²)</b> if the pivots are very unlucky. Expected <b>Θ(n)</b>, with C(n) = 4n expected comparisons.</p>
 </sec>
 <sec id="try-quickselect" t="Try QuickSelect" noprint>

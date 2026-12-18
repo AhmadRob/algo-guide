@@ -3,7 +3,7 @@
 <ul class="why"><li><span>Merge sort, binary search, quicksort and most divide-and-conquer algorithms are analysed this way.</span></li><li><span>The Master Theorem turns many recurrences into one comparison of two exponents.</span></li></ul>
 </sec>
 <sec id="divide-and-conquer" t="Divide and conquer">
-<p>A recursive algorithm calls itself on a smaller input, so its running time is a <g k="g-recurrence">recurrence relation</g>: a formula for T(n) in terms of T on smaller inputs. First write the recurrence from the algorithm, then solve it.</p>
+<p>A recursive algorithm calls itself on a smaller input. So its running time is a <g k="g-recurrence">recurrence relation</g>: a formula for T(n) that uses T of smaller sizes. First write the recurrence from the algorithm, then solve it.</p>
 <p><g k="g-divide-and-conquer">Divide and conquer</g> has three steps: <b>divide</b> the input into p smaller parts, <b>conquer</b> by making p recursive calls (stopping at a small base size, usually 1), and <b>combine</b> the results.</p>
 </sec>
 <sec id="writing-recurrences" t="Writing a recurrence">
@@ -22,13 +22,14 @@
 <tr><td>T(n) = T(n − 1) + c</td><td>= T(n − 2) + 2c = … = c·n</td><td>Θ(n)</td></tr>
 <tr><td>T(n) = T(n − 1) + n</td><td>= n + (n − 1) + … + 1</td><td>Θ(n²)</td></tr>
 </tbody></table></div>
-<p>For merge sort, each level of the recursion costs n in total, and there are log n levels.</p>
+<p>For merge sort, each level of the recursion costs n in total, and there are log n levels:</p>
+<gfig k="rectree" cap="The recursion tree of T(n) = 2T(n/2) + n. Every level adds up to n, and there are log n levels, so T(n) = Θ(n log n)."/>
 </sec>
 <sec id="master-theorem" t="The Master Theorem">
 <div class="rule"><div class="eq"><span><var class="r">T</var>(<var>n</var>) = <var>a</var>·<var>T</var>(<var>n</var>/<var>b</var>) + <var>f</var>(<var>n</var>)</span></div><div class="terms"><div><var>a ≥ 1</var>number of subproblems</div><div><var>b &gt; 1</var>shrink factor</div><div><var>f(n)</var>work outside the calls</div></div></div>
 <p>The <g k="g-master-theorem">Master Theorem</g> compares f(n) with <b>n<sup>log<sub>b</sub> a</sup></b>:</p>
 <div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Condition</th><th>T(n)</th></tr></thead><tbody>
-<tr><td>1</td><td>f(n) is polynomially smaller than n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
+<tr><td>1</td><td>f(n) is polynomially smaller than n<sup>log<sub>b</sub> a</sup> (smaller by a factor n<sup>ε</sup>)</td><td>Θ(n<sup>log<sub>b</sub> a</sup>)</td></tr>
 <tr><td>2</td><td>f(n) is the same order as n<sup>log<sub>b</sub> a</sup></td><td>Θ(n<sup>log<sub>b</sub> a</sup> · log n)</td></tr>
 <tr><td>3</td><td>f(n) is polynomially larger, and a·f(n/b) ≤ c·f(n) for some c &lt; 1</td><td>Θ(f(n))</td></tr>
 </tbody></table></div>
@@ -53,7 +54,7 @@
 <div class="lab" data-widget="master"></div><p class="mono">Pick a preset or set a, b, k and p yourself.</p>
 </sec>
 <sec id="limits" t="When the theorem does not apply">
-<p>The theorem only works for recurrences of the form a·T(n/b) + f(n). For recurrences like T(n) = T(n − 1) + n, where the input shrinks by subtraction, use expansion instead. Quicksort's worst case, T(n) = T(n − 1) + (n − 1), is solved this way: n(n − 1)/2 = Θ(n²). <a href="quicksort.html">See quicksort →</a></p>
+<p>The theorem only works for recurrences of the form a·T(n/b) + f(n), where the input is divided. For recurrences like T(n) = T(n − 1) + n, where the input only shrinks by 1, use expansion instead. Quicksort's worst case, T(n) = T(n − 1) + (n − 1), is solved this way: n(n − 1)/2 = Θ(n²). <a href="quicksort.html">See quicksort →</a></p>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">
 <div class="mist"><div><p><b>Using the Master Theorem on T(n − 1).</b> It needs n/b with b &gt; 1. Expand instead.</p></div><div><p><b>Comparing f(n) with n<sup>a/b</sup>.</b> The exponent is log<sub>b</sub> a, not a/b.</p></div><div><p><b>Skipping the regularity check in Case 3</b> of the simple version: a·f(n/b) ≤ c·f(n) for some c &lt; 1.</p></div></div>

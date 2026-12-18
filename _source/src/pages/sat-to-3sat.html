@@ -10,7 +10,7 @@
 <tr><td>1: (x)</td><td>(x ∨ y ∨ z) ∧ (x ∨ y ∨ ¬z) ∧ (x ∨ ¬y ∨ z) ∧ (x ∨ ¬y ∨ ¬z)</td></tr>
 <tr><td>n &gt; 3: (x₁ ∨ … ∨ x<sub>n</sub>)</td><td>(x₁ ∨ x₂ ∨ z₁) ∧ (¬z₁ ∨ x₃ ∨ z₂) ∧ (¬z₂ ∨ x₄ ∨ z₃) ∧ … ∧ (¬z<sub>n−3</sub> ∨ x<sub>n−1</sub> ∨ x<sub>n</sub>)</td></tr>
 </tbody></table></div>
-<p><b>Why it works.</b> In the first two cases, z (or y and z) is either true or false, and one of the forms always holds, so the new clauses together are satisfied exactly when the original is. In the long case, if some x<sub>i</sub> is true, set the z's before it to true and the z's after it to false, and every piece is satisfied. If all x<sub>i</sub> are false, the first piece forces z₁ true, which forces z₂ true, and so on, until the last piece fails. Since 3SAT ∈ NP and SAT ∝ 3SAT, <b>3SAT is NP-complete</b>.</p>
+<p><b>Why it works.</b> <i>Short clauses:</i> the new variable z (or y and z) appears once plain and once negated, so whatever value it takes, one copy is false and drops out. What is left is the original clause, so the new clauses are true exactly when the original one is. <i>Long clauses:</i> if some x<sub>i</sub> is true, set the z's before it to true and the z's after it to false; then every piece has a true literal. If all x<sub>i</sub> are false, the first piece forces z₁ true, that forces z₂ true, and so on like dominoes, until the last piece has nothing true and fails. Since 3SAT ∈ NP and SAT ∝ 3SAT, <b>3SAT is NP-complete</b>.</p>
 <redcard id="red-3sat"/>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

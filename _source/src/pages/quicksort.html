@@ -4,7 +4,8 @@
 </sec>
 <sec id="split" t="Split">
 <pseudo k="quick"/>
-<p><g k="g-split">Split</g> uses A[low] as the <g k="g-pivot">pivot</g> x. It scans the rest with j, while i marks the boundary between elements ≤ x and elements &gt; x. Whenever A[j] ≤ x, i is increased and A[i] and A[j] are interchanged. After the scan, the pivot is exchanged with A[i], so it lands in its correct position w = i.</p>
+<p><g k="g-split">Split</g> uses the first element A[low] as the <g k="g-pivot">pivot</g> x. Pointer j walks through the rest of the array. Pointer i marks the end of the "small" zone (elements ≤ x). Whenever A[j] ≤ x, i moves one step right and A[i] and A[j] swap, so the small element joins the small zone. At the end, the pivot swaps with A[i], so it lands in its correct position w = i.</p>
+<gfig k="split" cap="Split in the middle of its scan: the pivot, the zone ≤ x up to i, the zone &gt; x up to j, and the part not seen yet."/>
 <p><b>Complexity.</b> Split makes exactly <b>n − 1 comparisons</b>, so it is Θ(n). It uses only local variables: Θ(1) space.</p>
 </sec>
 <sec id="quicksort" t="Quicksort">
@@ -20,7 +21,7 @@
 <tr><td>Best (pivot always in the middle)</td><td>T(n) = 2T(n/2) + n − 1</td><td>Θ(n log n)</td></tr>
 <tr><td>Average</td><td>C(n) = (n − 1) + (2/n) Σ<sub>i=0..n−1</sub> C(i)</td><td>≈ 2n ln n = Θ(n log n)</td></tr>
 </tbody></table></div>
-<p><b>Average case.</b> Assume distinct elements and that all permutations are equally likely. Then the pivot is equally likely to land at any position, each with probability 1/n. Splitting costs n − 1, and the two sides have sizes i and n − 1 − i; averaging over the n positions gives the recurrence above, which solves to about 2n ln n ≈ 1.39 n log₂ n.</p>
+<p><b>Average case.</b> Assume distinct elements and that every order of the input is equally likely. Then the pivot is equally likely to end at any of the n positions (probability 1/n each). Splitting costs n − 1 comparisons and leaves two sides of sizes i and n − 1 − i. Averaging over the n positions gives the recurrence above. Its solution is about 2n ln n ≈ 1.39 n log₂ n: only 39% more than the best case.</p>
 <p><b>Space.</b> Quicksort sorts in place, but its recursion stack needs O(n) space in the worst case.</p>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

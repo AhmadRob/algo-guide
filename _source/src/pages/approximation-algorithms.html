@@ -15,6 +15,7 @@
 <sec id="difference-bound" t="Difference bound">
 <div class="rule"><div class="eq"><span>|<var>A</var>(<var>I</var>) − <var>Opt</var>(<var>I</var>)| ≤ <var class="r">k</var> for every instance <var>I</var> ∈ Π</span></div><div class="terms"><div><var>A(I)</var>the algorithm's value</div><div><var>Opt(I)</var>the optimal value</div><div><var>k</var>a constant</div></div></div>
 <p>A <g k="g-difference-bound">difference bound</g>: with Opt = 20 and k = 8, an answer of 24, 27 or 28 bags is fine; 29 is not.</p>
+<gfig k="diffbound" cap="Difference bound k = 8 against ratio 1.25 for Opt = 20: both allow answers from 20 up to their limit."/>
 <h4>Planar graph coloring has k = 1</h4>
 <p>Planar graphs need at most 4 colors. So:</p>
 <div class="algo"><div class="algo-h"><span class="mono">XPColor(G)</span>planar graph coloring</div><ol class="code"><li>if G is 2-colorable then return 2</li><li>else return 4</li></ol></div>

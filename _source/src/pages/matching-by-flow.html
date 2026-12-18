@@ -8,6 +8,8 @@
 </sec>
 <sec id="bimatch1" t="Matching by network flow (§16.3)">
 <div class="algo"><div class="algo-h"><span class="mono">Algorithm 16.1</span>BIMATCH1 · input bipartite G = (X ∪ Y, E), output a maximum matching M</div><ol class="code wrap"><li>Direct all edges of G from X to Y.</li><li>Add a source s and an edge (s, x) for each x ∈ X.</li><li>Add a sink t and an edge (y, t) for each y ∈ Y.</li><li>Give every directed edge capacity c(u, v) = 1.</li><li>Find a max flow. M is the set of X → Y edges carrying one unit, so |M| = |f|.</li></ol></div>
+<gfig k="bflow" cap="BIMATCH1's network: s feeds every X vertex, every Y vertex drains into t, and every edge has capacity 1. One unit through x → y means x is matched to y."/>
+
 <p><b>Running time:</b> building M from f is O(m); finding f depends on the max-flow algorithm, O(n³) with MPM. Total <b>O(n³)</b>, with n = |X| + |Y| and m ≤ |X|·|Y|.</p>
 <div class="lab no-print" data-widget="maxflow" data-modes="mpla,ff" data-nets="bip"></div>
 </sec>

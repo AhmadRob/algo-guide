@@ -10,6 +10,7 @@
 <div class="algo"><div class="algo-h"><span class="mono">Alg.</span>Hungarian tree method</div><ol class="code wrap"><li>Let M be any matching (it could be empty).</li><li>Find an augmenting path p.</li><li>M ← M ⊕ p. By the lemma, this grows M by 1.</li><li>Repeat 2–3 until there is no augmenting path.</li><li>Return M: it is max by the theorem.</li></ol></div>
 <p>An <b>alternating path tree</b> (apt) is a rooted tree in which every root-to-leaf path is alternating with respect to M. To grow one in bipartite G = (X ∪ Y, E) with matching M:</p>
 <ol><li>Choose a free r ∈ X and add it to the tree T. Label (r, outer).</li><li>From r, add each y ∈ Y adjacent to r. Label (y, inner).</li><li>For each such y, add its matching edge (y, z) to T. Label (z, outer).</li><li>Repeat from the outer vertices until the tree cannot grow (<b>blocked</b>), or a <b>free y</b> is found. A free y means the path from r to y is an augmenting path.</li></ol>
+<gfig k="apt" cap="An alternating path tree from the free root r. Outer vertices (X) branch to all their neighbours; each inner vertex (Y) continues only along its matched edge. A free inner vertex ends an augmenting path."/>
 <div class="defn"><span class="mono">Definition</span><p>If the leaves of an apt are matched and the apt is blocked, it is a <g k="g-hungarian-tree">Hungarian tree</g>: no augmenting path starts at its root.</p></div>
 </sec>
 <sec id="example" t="Example from the notes">

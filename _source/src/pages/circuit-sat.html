@@ -4,7 +4,7 @@
 </sec>
 <sec id="circuit-sat" t="Circuit-SAT">
 <p><g k="g-circuit-sat">Circuit-SAT</g> asks whether a Boolean circuit has an input that makes its output true. It is the <b>first NP-complete problem</b>, and every other proof starts from it.</p>
-<p><b>Why everything reduces to it:</b> for every π in NP, an instance I can be hard-coded into a circuit C (the checking algorithm becomes a circuit) so that C outputs true exactly when I is a Yes instance. So π ∝ Circuit-SAT for all π ∈ NP.</p>
+<p><b>Why everything reduces to it:</b> take any problem π in NP and an instance I. π has a fast checking algorithm, and any fast algorithm can be built as a circuit of AND, OR and NOT gates. Build that checker as a circuit C with I wired in, so that its only free inputs are the witness bits. Then C can output true exactly when some witness works, that is, when I is a Yes instance. So π ∝ Circuit-SAT for every π ∈ NP.</p>
 </sec>
 <sec id="circuit-to-sat" t="Circuit-SAT ∝ SAT">
 <p>Give every wire of the circuit its own variable, write each gate as a small formula saying "output = gate(inputs)", and AND them all together with the output variable. For example, a gate w = x ∧ ¬y becomes</p>

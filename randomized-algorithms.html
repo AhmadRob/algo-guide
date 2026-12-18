@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -77,7 +77,7 @@
 <section class="blk reveal" id="string-equality"><div class="sh"><span class="mono">07</span><h2>Testing string equality (§13.11)</h2></div>
 <p class="ex">Two parties A and B each hold one long string, x and y, and must decide over a network whether x = y. Sending the whole string would be slow.</p>
 <div class="algo"><div class="algo-h"><span class="mono">String equality</span></div><ol class="code wrap"><li>A extracts a random fingerprint of x, h(x).</li><li>A sends h(x) to B.</li><li>B tests whether h(x) = h(y) and notifies A.</li><li>If h(x) ≠ h(y), output x ≠ y. Otherwise the Monte Carlo way outputs x = y.</li></ol></div>
-<p><b>A <dfn data-g="g-fingerprint">fingerprint</dfn> function:</b> let I(x) be the integer represented by the bit string x, and p a prime. Define <b>h(x) = I(x) mod p = I<sub>p</sub>(x)</b>.</p>
+<p><b>A <dfn data-g="g-fingerprint">fingerprint</dfn> function:</b> let I(x) be the integer represented by the bit string x, and p a <dfn data-g="g-prime">prime</dfn>. Define <b>h(x) = I(x) mod p = I<sub>p</sub>(x)</b>.</p>
 <ul><li>The number of bits to send is <b>O(log p)</b>: if p is not large, I<sub>p</sub>(x) is short.</li><li>If I<sub>p</sub>(x) ≠ I<sub>p</sub>(y) then x ≠ y, but the converse is not true.</li></ul>
 <div class="defn"><span class="mono">Definition</span><p class="ex">If x ≠ y and h(x) = h(y), we have a <dfn data-g="g-false-match">false match</dfn> (a failure).</p></div>
 <p class="ex">A Las Vegas version could only answer "x ≠ y"; when the fingerprints match, it would give no answer.</p>
@@ -100,7 +100,7 @@
 <ul><li>A. Abu Alrob, <a href="https://drive.google.com/file/d/1tG6G4ffgiU1owGL88WfWZtr83oL5hRbq/view?usp=sharing"><i>ICS 553 – Randomized Algorithms: The Heist Edition</i></a>, lecture of 28 Oct 2026.</li><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 13 (§13.11).</li></ul>
 </section>
 <nav class="pager" aria-label="Previous and next topic"><a href="approximation-schemes.html"><span class="mono">← Previous</span><b>Approximation schemes</b></a><a class="nx" href="quickselect.html"><span class="mono">Next →</span><b>QuickSelect</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#definition">What a randomized algorithm is</a><a href="#lv-vs-mc">Las Vegas vs Monte Carlo</a><a href="#expected-time">Average vs expected running time</a><a href="#above-median">Monte Carlo: an element above the median</a><a href="#randomized-quicksort">Randomized quicksort</a><a href="#string-equality">Testing string equality (§13.11)</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

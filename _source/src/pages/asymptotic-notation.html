@@ -3,20 +3,21 @@
 <ul class="why"><li><span>Real seconds depend on the machine, language and compiler. Growth rates do not.</span></li><li><span>For large inputs, the growth rate decides whether a program is usable at all.</span></li><li><span>Every bound in the rest of this guide is written in this notation.</span></li></ul>
 </sec>
 <sec id="time-complexity" t="Time complexity">
-<p>Time complexity describes how an algorithm's running time grows as the input size n grows. We look at the <b>growth rate</b> and ignore constant factors and lower-order terms. For example, n² log n + 10n² + n is simply of order <b>n² log n</b>, because for large n the other terms stop mattering.</p>
+<p>Time complexity says how the running time grows when the input size n grows. We keep only the <b>growth rate</b>: we drop constant factors and the smaller terms. For example, n² log n + 10n² + n is simply of order <b>n² log n</b>, because for large n the other terms stop mattering.</p>
 <p><b>Why it matters.</b> Take 2<sup>20</sup> (about a million) elements, with each comparison costing one microsecond. Bottom-up merge sort needs about <b>20 seconds</b>; selection sort needs about <b>6.4 days</b>. For small inputs the difference is invisible.</p>
-<p>An <g k="g-elementary-operation">elementary operation</g> is any step whose cost is bounded by a constant: arithmetic, comparisons and assignments on fixed-size operands. We count these instead of real time. The common growth rates, from slowest to fastest, are <b>log n, n, n log n, n², n³, 2ⁿ</b>.</p>
+<p>An <g k="g-elementary-operation">elementary operation</g> is a step that always costs at most a fixed amount: one addition, one comparison or one assignment on normal-size numbers. We count these steps instead of measuring seconds. The common growth rates, from slowest to fastest, are <b>log n, n, n log n, n², n³, 2ⁿ</b>.</p>
 </sec>
 <sec id="try-it" t="Try it" noprint>
 <div class="lab" data-widget="growth"></div><p class="mono">Drag the slider. 2ⁿ explodes even for moderate n, while n log n stays practical.</p>
 </sec>
 <sec id="o-omega-theta" t="O, Ω and Θ">
 <div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">O</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≤ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>c</var>some constant > 0</div><div><var>n₀</var>some starting point</div><div><var>O</var>think "≤"</div></div></div>
-<p><g k="g-big-o">O</g> means f grows <b>no faster</b> than g. It is only an upper bound: it does not say the running time is actually that large. Insertion sort is O(n²), but on sorted input it runs in O(n).</p>
+<p><g k="g-big-o">O</g> means f grows <b>no faster</b> than g. It is only an upper bound (a ceiling): the real running time may be much smaller. Insertion sort is O(n²), but on sorted input it runs in O(n).</p>
 <div class="rule"><div class="eq"><span><var>f</var>(<var>n</var>) = <var class="r">Ω</var>(<var>g</var>(<var>n</var>)) ⇔ <var>f</var>(<var>n</var>) ≥ <var>c</var>·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀</span></div><div class="terms"><div><var>Ω</var>think "≥"</div></div></div>
-<p><g k="g-big-omega">Ω</g> means f grows <b>at least as fast</b> as g. Also, f = Ω(g) exactly when g = O(f). Ω is used for problems too: "sorting by comparisons is Ω(n log n)" means no comparison-based sorting algorithm can beat n log n.</p>
+<p><g k="g-big-omega">Ω</g> means f grows <b>at least as fast</b> as g. It is a floor. Also, f = Ω(g) exactly when g = O(f). Ω is used for problems too: "sorting by comparisons is Ω(n log n)" means no sorting algorithm that only compares elements can beat n log n.</p>
 <div class="rule"><div class="eq"><span><var>c</var>₁·<var>g</var>(<var>n</var>) ≤ <var>f</var>(<var>n</var>) ≤ <var>c</var>₂·<var>g</var>(<var>n</var>) for all <var>n</var> ≥ <var>n</var>₀ ⇔ <var>f</var> = <var class="r">Θ</var>(<var>g</var>)</span></div><div class="terms"><div><var>Θ</var>think "="</div></div></div>
-<p><g k="g-big-theta">Θ</g> means f grows <b>at the same rate</b> as g. The key fact: <b>f = Θ(g) if and only if f = O(g) and f = Ω(g)</b>. Selection sort is Θ(n²) and bottom-up merge sort is Θ(n log n). Insertion sort has no single Θ for its overall running time, because it ranges from n to n².</p>
+<p><g k="g-big-theta">Θ</g> means f grows <b>at the same rate</b> as g: it is squeezed between two copies of g, as in the picture below. The key fact: <b>f = Θ(g) if and only if f = O(g) and f = Ω(g)</b>. Selection sort is Θ(n²) and bottom-up merge sort is Θ(n log n). Insertion sort has no single Θ for its overall running time, because it ranges from n to n².</p>
+<gfig k="theta" cap="f = Θ(g): after n₀, f stays between c₁·g and c₂·g. O keeps only the upper curve, Ω only the lower one."/>
 <h4>Worked example</h4>
 <p>Show 3n² + 5n = Θ(n²). Upper: 5n ≤ n² when n ≥ 5, so 3n² + 5n ≤ 4n². Lower: 3n² + 5n ≥ 3n². So c₁ = 3, c₂ = 4, n₀ = 5 work.</p>
 </sec>
@@ -31,9 +32,9 @@
 <p>Example: lim (n log n) / n² = lim (log n) / n = 0, so n log n = o(n²), and therefore also O(n²) but not Ω(n²).</p>
 </sec>
 <sec id="little-o-and-classes" t="Little-o and complexity classes">
-<p>"f is Θ(g)" is an equivalence relation (reflexive, symmetric, transitive). So it splits functions into <g k="g-complexity-class">complexity classes</g>: two functions are in the same class exactly when they are Θ of each other. All degree-2 polynomials belong to the class n².</p>
+<p>"f is Θ(g)" is an equivalence relation (reflexive, symmetric, transitive). So it sorts functions into groups called <g k="g-complexity-class">complexity classes</g>: two functions are in the same group exactly when they are Θ of each other. All degree-2 polynomials belong to the class n².</p>
 <div class="defn"><span class="mono">Definition</span><p>f(n) = <g k="g-little-o">o(g(n))</g> if for <b>every</b> constant c &gt; 0 there is an n₀ such that f(n) &lt; c·g(n) for all n ≥ n₀.</p></div>
-<p>Informally, f becomes insignificant next to g (think "&lt;"). Big-O needs <b>some</b> c; little-o needs <b>every</b> c. If lim f/g = 0, then f = o(g). Also <b>f = o(g) exactly when f = O(g) but g ≠ O(f)</b>. We write f ≺ g for f = o(g).</p>
+<p>In plain words: f becomes tiny next to g (think "&lt;"). Big-O needs <b>one</b> c that works; little-o needs it to work for <b>every</b> c, however small. If lim f/g = 0, then f = o(g). Also <b>f = o(g) exactly when f = O(g) but g ≠ O(f)</b>. We write f ≺ g for f = o(g).</p>
 <div class="rule"><div class="eq"><span style="font-size:.78em">1 ≺ log log n ≺ log n ≺ √n ≺ n<sup>3/4</sup> ≺ n ≺ n log n ≺ n² ≺ 2ⁿ ≺ n! ≺ 2<sup>n²</sup></span></div></div>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

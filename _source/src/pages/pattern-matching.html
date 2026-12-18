@@ -14,6 +14,7 @@
 <p>Use the <a href="randomized-algorithms.html#string-equality">fingerprints from string equality</a>: I<sub>p</sub>(x) = I(x) mod p.</p>
 <ul><li>Each window X(j) = x<sub>j</sub> x<sub>j+1</sub> … x<sub>j+m−1</sub> is tested against Y by checking <b>I<sub>p</sub>(X(j)) = I<sub>p</sub>(Y)</b>.</li><li>Computing I<sub>p</sub>(X(j+1)) from I<sub>p</sub>(X(j)) takes <b>O(1)</b>:</li></ul>
 <div class="rule"><div class="eq"><span style="font-size:.85em"><var>I<sub>p</sub></var>(<var>X</var>(<var>j</var>+1)) = 2·<var>I<sub>p</sub></var>(<var>X</var>(<var>j</var>)) − 2<sup><var>m</var></sup>·<var>x<sub>j</sub></var> + <var>x<sub>j+m</sub></var> (mod <var>p</var>)</span></div></div>
+<gfig k="window" cap="Sliding the window one step: drop the old first bit, shift, and bring in the new last bit. Only the fingerprints (mod p) are compared."/>
 <p><b>Why O(1)?</b> Moving the window one step right is three small operations on a binary number. Doubling shifts every bit one place left. The old first bit x<sub>j</sub> now sits in position m, worth 2<sup>m</sup>, so subtracting 2<sup>m</sup>·x<sub>j</sub> drops it. Adding x<sub>j+m</sub> brings in the new last bit. 2<sup>m</sup> mod p is computed once at the start.</p>
 <p>So the total expected running time is <b>O(n + m) = O(n)</b>. As with string equality, matching fingerprints can be a false match.</p>
 </sec>

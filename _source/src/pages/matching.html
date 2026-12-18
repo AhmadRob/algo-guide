@@ -31,6 +31,7 @@
 <div class="rule"><div class="eq"><span><var>A</var> ⊕ <var>B</var> = (<var>A</var> ∪ <var>B</var>) − (<var>A</var> ∩ <var>B</var>) = (<var>A</var> − <var>B</var>) ∪ (<var>B</var> − <var>A</var>)</span></div></div>
 <p>This is XOR, the <g k="g-symmetric-difference">symmetric difference</g>: keep the edges in exactly one of the two sets.</p>
 <div class="thm"><span class="mono">Lemma</span><p>Let M be a matching and p an augmenting path with respect to M. Then <b>M ⊕ p is a matching of size |M| + 1</b>.</p></div>
+<gfig k="mflip" cap="Left: M (thick) and the augmenting path p = a, b, c, g, f, e (red). Right: M ⊕ p. The two matched edges of p left M and its three unmatched edges joined, so |M| grows from 4 to 5."/>
 <p><b>Why +1:</b> p has ⌊|p|/2⌋ matched edges and one more unmatched edge. M ⊕ p swaps them: the matched edges of p leave M, the unmatched ones join it.</p>
 <p><b>Example:</b> M = {(b, c), (f, g), (i, j), (h, l)} and p = a, b, c, g, f, e. M ⊕ p drops (b, c) and (f, g) and adds (a, b), (c, g) and (e, f): M ⊕ p = {(a, b), (c, g), (e, f), (i, j), (h, l)}, so <b>|M ⊕ p| = 4 + 1 = 5</b>.</p>
 </sec>

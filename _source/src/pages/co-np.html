@@ -18,7 +18,7 @@
 </sec>
 <sec id="co-np" t="Complements and Co-NP">
 <p>The <g k="g-complement-problem">complement</g> of a decision problem π, written Co-π, is the same question with the answer flipped. <g k="g-unsat">UNSAT</g> asks whether f has <b>no</b> satisfying assignment; <g k="g-tautology">TAUTOLOGY</g> asks whether f is true under <b>every</b> assignment, such as f = (x ∧ y) ∨ (¬x ∧ y) ∨ (x ∧ ¬y) ∨ (¬x ∧ ¬y), whose four terms cover every combination.</p>
-<p>Neither is known to be in NP, because there is no known short witness. One satisfying assignment proves a SAT Yes, but proving that no assignment works seems to need all 2ⁿ of them.</p>
+<p>Neither is known to be in NP, because there is no known short witness. One satisfying assignment proves a SAT Yes. But to prove that <i>no</i> assignment works, we seem to need to check all 2ⁿ of them.</p>
 <div class="defn"><span class="mono">Definition</span><p><g k="g-co-np">Co-NP</g> is the class of problems whose complements are in NP. π is <b>Co-NP-complete</b> if π ∈ Co-NP and every π′ in Co-NP reduces to π in polynomial time.</p></div>
 <p>UNSAT is in Co-NP (its complement SAT is in NP), and so is the complement of TSP. <b>Remember:</b> in NP a <b>Yes</b> answer has a short witness; in Co-NP a <b>No</b> answer does. For UNSAT, a satisfying assignment is the short proof that the answer is No.</p>
 </sec>
@@ -32,7 +32,7 @@
 <sec id="class-picture" t="The class picture">
 <p>A problem is <g k="g-npi">NPI</g> if it is in NP but neither in P nor NP-complete: π ∈ NP \ (P ∪ NPC). The notes add that NPI is closed under complementation, so <b>NPI = (NP ∩ Co-NP) \ P</b>: the part of the overlap that lies outside P.</p>
 <figure><div data-widget="fig" data-fig="rel"></div><figcaption>P sits inside both NP and Co-NP. NPC lies in NP only, Co-NPC in Co-NP only. The overlap holds P plus NPI.</figcaption></figure>
-<p><b>Four possible worlds.</b> (a) P = NP = Co-NP; (b) P ≠ NP but NP = Co-NP; (c) NP ≠ Co-NP and P = NP ∩ Co-NP; (d) NP ≠ Co-NP and P ≠ NP ∩ Co-NP. Most researchers believe NP ≠ Co-NP, which would rule out (a) and (b), but this is unproven. In (c) and (d) one more fact is needed: a problem in NP ∩ Co-NP that is not in P cannot be NP-complete (that would give NP = Co-NP), so it must be NPI.</p>
+<p><b>Four possible worlds.</b> (a) P = NP = Co-NP; (b) P ≠ NP but NP = Co-NP; (c) NP ≠ Co-NP and P = NP ∩ Co-NP; (d) NP ≠ Co-NP and P ≠ NP ∩ Co-NP. Most researchers believe NP ≠ Co-NP, which would rule out (a) and (b), but this is unproven. In (c) and (d) one more fact is needed. Take a problem in NP ∩ Co-NP that is not in P. It cannot be NP-complete, since that would give NP = Co-NP. So it must be NPI.</p>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">
 <div class="mist"><div><p><b>Treating Co-NP as the complement of NP.</b> It is the class of complements of NP problems; P is in both.</p></div><div><p><b>Calling Knapsack polynomial because of the Θ(nC) DP.</b> C takes only log C bits, so Θ(nC) is exponential in the input size.</p></div><div><p><b>Mixing up the witnesses.</b> NP: short proof of Yes. Co-NP: short proof of No.</p></div></div>

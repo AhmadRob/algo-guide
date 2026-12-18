@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Algo.guide: Algorithms, simply. A free study guide for KFUPM ICS 553.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f7f9">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <script>try{var t=localStorage.getItem('ag-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script><script>try{if(localStorage.getItem('ag-side')==='1')document.documentElement.classList.add('side-hidden')}catch(e){}</script>
 </head>
 <body>
@@ -46,9 +46,9 @@
 <p class="ex">A <a href="heaps.html">heap</a> stores an almost-complete binary tree in A[1..n]: node j has children 2j and 2j + 1, and every parent is at least as large as its children. <b>SIFT-DOWN</b>(A, i) lets a too-small key at node i sink by interchanging it with its larger child, in at most 2⌊log n⌋ comparisons.</p>
 </section>
 <section class="blk reveal" id="makeheap"><div class="sh"><span class="mono">03</span><h2>MAKEHEAP</h2></div>
-<p class="ex"><dfn data-g="g-makeheap">MAKEHEAP</dfn> turns an arbitrary array into a heap. The nodes ⌊n/2⌋ + 1 to n are leaves, and a single leaf is already a heap. So it calls SIFT-DOWN on the remaining nodes from the bottom up: from ⌊n/2⌋ down to 1. When node i is processed, both of its subtrees are already heaps, so one SIFT-DOWN makes the subtree at i a heap.</p>
+<p class="ex"><dfn data-g="g-makeheap">MAKEHEAP</dfn> turns an arbitrary array into a heap. The nodes ⌊n/2⌋ + 1 to n are leaves, and a single <dfn data-g="g-leaf">leaf</dfn> is already a heap. So it calls SIFT-DOWN on the remaining nodes from the bottom up: from ⌊n/2⌋ down to 1. When node i is processed, both of its subtrees are already heaps, so one SIFT-DOWN makes the subtree at i a heap.</p>
 <div class="algo"><div class="algo-h"><span class="mono">Alsuwaiyel ch. 4</span>MAKEHEAP</div><div class="algo-io"><p><b>Input:</b> an array A[1..n] of n elements</p><p><b>Output:</b> A[1..n] transformed into a heap</p></div><ol class="code"><li>for i ← ⌊n/2⌋ downto 1</li><li>    SIFT-DOWN(A, i)</li><li>end for</li></ol></div>
-<p><b>Why it is Θ(n), not Θ(n log n).</b> A node at height h sinks at most h levels, at 2 comparisons each. At most about n/2<sup>h+1</sup> nodes have height h. So the total is at most Σ<sub>h≥1</sub> 2h · n/2<sup>h+1</sup> = n Σ<sub>h≥1</sub> h/2<sup>h</sup> = 2n. Most nodes are near the bottom, where sifting is cheap. Alsuwaiyel states the count C(n) of element comparisons as <b>n − 1 ≤ C(n) &lt; 4n</b>, so MAKEHEAP is Θ(n) time and Θ(1) space.</p>
+<p><b>Why it is Θ(n), not Θ(n log n).</b> Most nodes are near the bottom, and a node can only sink as far as the bottom. A node at height h sinks at most h levels, at 2 comparisons each, and only about n/2<sup>h+1</sup> nodes have height h (half the nodes are leaves, a quarter are one level up, and so on). So the total is at most Σ<sub>h≥1</sub> 2h · n/2<sup>h+1</sup> = n Σ<sub>h≥1</sub> h/2<sup>h</sup> = 2n. Alsuwaiyel states the count C(n) of element comparisons as <b>n − 1 ≤ C(n) &lt; 4n</b>, so MAKEHEAP is Θ(n) time and Θ(1) space.</p>
 <div class="lab" data-widget="sortviz" data-algo="makeheap"></div><p class="mono">Try "Reversed (already a heap)": every SIFT-DOWN stops at once, so MAKEHEAP makes few comparisons.</p>
 <div class="tip"><p><b>Another way to build a heap.</b> Inserting the n elements one by one, each with SIFT-UP, also works. But it costs O(n log n), because the many nodes near the bottom may travel all the way up.</p></div>
 </section>
@@ -90,7 +90,7 @@
 <ul><li>M. H. Alsuwaiyel, <i>Algorithms: Design Techniques and Analysis</i>, ch. 4 (heaps: SIFT-UP, SIFT-DOWN, INSERT, DELETE, MAKEHEAP, HEAPSORT).</li></ul>
 </section>
 <nav class="pager" aria-label="Previous and next topic"><a href="heaps.html"><span class="mono">← Previous</span><b>Heaps</b></a><a class="nx" href="sorting-compared.html"><span class="mono">Next →</span><b>Comparing the sorts</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 553 Algorithms and Analysis</b> taught by <b>Dr. Sultan Almuhammadi</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p><div class="links"><a href="index.html">Algo.guide</a><a href="glossary.html">Glossary</a><a href="complexities.html">Complexities</a><a href="practice.html">Practice</a><a href="ICS-553-Notes-by-Ahmed-Abu-Alrob.pdf">Notes (PDF)</a><a href="Algorithms-Cheat-Sheet.pdf">Cheat sheet (PDF)</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters" class=deep>Why it matters</a><a href="#recall">Recall: heaps</a><a href="#makeheap">MAKEHEAP</a><a href="#heapsort">HEAPSORT</a><a href="#try-it" class=deep>Try it</a><a href="#example">A worked example</a><a href="#common-mistakes">Common mistakes</a><a href="#practice" class=deep>Practice</a><a href="#check-yourself" class=deep>Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/data.en.js?v=3"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

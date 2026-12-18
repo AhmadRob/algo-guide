@@ -4,8 +4,8 @@
 </sec>
 <sec id="the-algorithm" t="The algorithm">
 <pseudo k="radix"/>
-<p><g k="g-radix-sort">Radix sort</g> works from the least significant digit (LSD). For digit j, the numbers are distributed into 10 lists L0, …, L9 by that digit, then the lists are joined from L0 to L9. This is repeated for all k digits. After sorting by the k-th digit, the numbers are fully sorted. It needs no other sorting algorithm and no recursion.</p>
-<div class="tip"><p><b>Why it works:</b> each pass keeps the order of equal digits from the previous pass (appending keeps the list order). So after pass j, the numbers are sorted by their last j digits.</p></div>
+<p><g k="g-radix-sort">Radix sort</g> works from the least significant digit (LSD). For digit j, each number goes into one of 10 lists L0, …, L9, chosen by that digit; then the lists are joined back together, L0 first and L9 last. This is repeated for all k digits. After sorting by the k-th digit, the numbers are fully sorted. It needs no other sorting algorithm and no recursion.</p>
+<div class="tip"><p><b>Why it works:</b> each pass keeps numbers with the same digit in the order the previous pass left them, because we always append to the end of a list. So after pass j, the numbers are sorted by their last j digits. Example: after the units pass 31 comes before 35; the tens pass puts both in L3 and keeps 31 first.</p></div>
 <div class="tip"><p><b>Background.</b> Radix sort was a class presentation (by Mehreen). <a href="class-presentations.html">All class presentations →</a></p></div>
 </sec>
 <sec id="complexity" t="Complexity">

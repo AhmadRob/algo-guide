@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Unicode super/subscripts to <sup>/<sub>, same rules as the build's typeset.py */
 const TS_SUP="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻ",TS_SUPV="0123456789+−=()niabcdefghjklmoprstuvwxyz",TS_SUB="₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ",TS_SUBV="0123456789+−=()aeoxhklmnpstijruv";
-const ts=h=>String(h).replace(/[ḠĒ]/g,c=>`<span class="ol">${c==="Ḡ"?"G":"E"}</span>`).replace(/(\S)\u0304/g,'<span class="ol">$1</span>')
+const ts=h=>String(h).replace(/R∞/g,"R<sub>∞</sub>").replace(/[ḠĒ]/g,c=>`<span class="ol">${c==="Ḡ"?"G":"E"}</span>`).replace(/(\S)\u0304/g,'<span class="ol">$1</span>')
   .replace(new RegExp(`[${TS_SUP}]+`,"g"),m=>"<sup>"+[...m].map(c=>TS_SUPV[TS_SUP.indexOf(c)]).join("")+"</sup>")
   .replace(new RegExp(`[${TS_SUB}]+`,"g"),m=>"<sub>"+[...m].map(c=>TS_SUBV[TS_SUB.indexOf(c)]).join("")+"</sub>");
 const MG=window.MG||{}, T=MG.t||{}, root=document.documentElement;
@@ -48,9 +48,9 @@ const GL=window.MG_GLOSS||{};
 const pop=document.createElement("div");pop.className="tip-pop";pop.setAttribute("role","tooltip");document.body.appendChild(pop);
 let popFor=null,shownAt=0,shownY=0,touchAt=0;
 const showTip=el=>{const g=GL[el.dataset.g];if(!g)return;if(popFor!==el)shownAt=Date.now();popFor=el;shownY=scrollY;
-  pop.innerHTML=`<b>${ts(esc(g.t))}</b>${ts(esc(g.d))}${g.u?` <a href="${esc(MG.base+g.u)}">${esc(T.more||"More")} →</a>`:""}`;pop.classList.add("on");
+  pop.innerHTML=`<b>${ts(esc(g.t))}</b>${ts(esc(g.d))}${g.ex?`<span class="tx"><i>Example</i>${ts(esc(g.ex))}</span>`:""}${g.f?`<span class="tf">${g.f}</span>`:""}${g.u?` <a href="${esc(MG.base+g.u)}">${esc(T.more||"More")} →</a>`:""}`;pop.classList.add("on");
   const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
-  let x=Math.min(Math.max(10,r.left+r.width/2-w/2),innerWidth-w-10),y=r.top-h-10;if(y<80)y=r.bottom+10;
+  let x=Math.min(Math.max(10,r.left+r.width/2-w/2),innerWidth-w-10),y=r.top-h-10;if(y<80)y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(8,innerHeight-h-8);
   pop.style.left=x+"px";pop.style.top=y+"px"};
 const hideTip=()=>{pop.classList.remove("on");popFor=null};
 $$("dfn[data-g]").forEach(d=>{d.tabIndex=0;d.addEventListener("mouseenter",()=>showTip(d));d.addEventListener("focus",()=>showTip(d));

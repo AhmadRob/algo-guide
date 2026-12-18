@@ -4,13 +4,15 @@
 </sec>
 <sec id="is-and-vc" t="Independent set and vertex cover">
 <p>An <g k="g-independent-set">independent set</g> is a set S of vertices with no edge between any two of them; IS asks whether one of size k exists. A <g k="g-vertex-cover">vertex cover</g> is a set of vertices that touches every edge.</p>
-<div class="thm"><span class="mono">Theorem</span><p><b>S is an independent set in G if and only if V − S is a vertex cover of G.</b></p></div>
+<div class="thm"><span class="mono">Theorem</span><p><b>S is an independent set in G if and only if V − S is a vertex cover of G.</b> Why: an edge with no end in V − S would have both ends in S, and S has no such edge.</p>
+<gfig k="iscover" cap="The same graph: the green set S has no edge inside it, so the blue rest V − S touches every edge."/></div>
 <div class="proof"><b>Reason.</b> S is independent when no edge has both ends in S, which means every edge has an end outside S, which means V − S covers every edge.</div>
 <p><b>VC ∝ IS.</b> Given (G, k) for VC, ask IS on the same graph with k′ = |V| − k. The theorem works both ways, so IS ∝ VC too. Example: with |V| = 11, S = {7, 3, 2, 8, 9, 5} has size 6, and its cover V − S = {1, 4, 6, 10, 11} has size 11 − 6 = 5.</p>
 <redcard id="red-vcis"/>
 </sec>
 <sec id="clique-to-is" t="Clique ∝ IS">
-<p>A clique in G is exactly an independent set in the <b>complement graph</b> (edges where G has none). So complement the graph and keep k.</p>
+<p>A clique in G is exactly an independent set in the <b>complement graph</b> Ḡ: the graph on the same vertices with an edge exactly where G has none. So build Ḡ and keep k.</p>
+<gfig k="complement" cap="G and its complement Ḡ. The clique {a, b, c} in G has no edges in Ḡ, so it is an independent set there."/>
 <redcard id="red-cliqueis"/>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

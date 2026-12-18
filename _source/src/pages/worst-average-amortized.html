@@ -3,16 +3,16 @@
 <ul class="why"><li><span>Insertion sort makes anywhere from n − 1 to n(n − 1)/2 comparisons on inputs of the same size. One formula cannot describe that.</span></li><li><span>Amortized analysis gives tight bounds where a naive worst-case bound is far too pessimistic.</span></li></ul>
 </sec>
 <sec id="cases" t="Why we analyse cases">
-<p>Some algorithms depend only on the input size: matrix addition and selection sort always do the same number of operations. Others, like insertion sort, also depend on the input's <b>order</b>. Since we can't write a time function of both size and form, we analyse specific cases.</p>
+<p>Some algorithms depend only on the input size: matrix addition and selection sort always do the same number of operations. Others, like insertion sort, also depend on the input's <b>order</b>. One formula of n alone cannot describe that, so we analyse chosen cases instead.</p>
 <p>For insertion sort on the n! permutations of {1..n}: a decreasing input is the <b>worst case</b>, an already sorted one the <b>best case</b>, and a random one is in between. Best-case analysis is rarely used, because it says little about real behaviour.</p>
 </sec>
 <sec id="worst-case" t="Worst-case analysis">
-<p><g k="g-worst-case">Worst-case analysis</g> takes the maximum cost over all inputs of size n. Insertion sort is Ω(n²) on some input of every size (the decreasing one) and O(n²) overall, so it is <b>Θ(n²) in the worst case</b>. Θ is preferred over O here, since it also guarantees the Ω(n²) part. Linear search is O(n) and Ω(1) overall, but Θ(n) in the worst case.</p>
-<div class="trap"><p><b>Upper and lower worst-case bounds don't always match.</b> To claim Θ(f(n)) in the worst case, you must show that for <b>every</b> n above some n₀ there is an input of size n taking Ω(f(n)). Being that slow for only infinitely many n is not enough.</p></div>
-<p><b>Example.</b> A procedure runs binary search when n is odd and linear search when n is even. It is O(n), but not Ω(n) in the worst case, because odd n never gives a slow input. We can only say it is Ω(log n), so in the worst case it is not Θ(f(n)) for any f.</p>
+<p><g k="g-worst-case">Worst-case analysis</g> takes the maximum cost over all inputs of size n. Insertion sort is Ω(n²) on some input of every size (the decreasing one) and O(n²) overall, so it is <b>Θ(n²) in the worst case</b>. Θ is better than O here, because it also tells you the Ω(n²) part: the worst case really is that slow. Linear search is O(n) and Ω(1) overall, but Θ(n) in the worst case.</p>
+<div class="trap"><p><b>Upper and lower worst-case bounds don't always match.</b> To claim Θ(f(n)) in the worst case, you must show a slow input (one taking Ω(f(n))) for <b>every</b> size n from some n₀ on. Slow inputs for only some sizes (say, only even n) are not enough.</p></div>
+<p><b>Example.</b> A procedure runs binary search when n is odd and linear search when n is even. It is O(n). But it is not Ω(n) in the worst case, because for odd n no input is slow. The best lower bound we can give is Ω(log n). Upper and lower bounds don't meet, so its worst case is not Θ of any single function.</p>
 </sec>
 <sec id="average-case" t="Average-case analysis">
-<p><g k="g-average-case">Average-case analysis</g> takes the average time over all inputs of size n. It needs an input distribution (usually uniform), and the analysis is often long.</p>
+<p><g k="g-average-case">Average-case analysis</g> takes the average time over all inputs of size n. You must first say how likely each input is (usually: all equally likely), and the working is often long.</p>
 <h4>Linear search</h4>
 <p>Assume distinct elements and that x is equally likely at any of the n positions. The average number of comparisons is</p>
 <div class="rule"><div class="eq"><span>(1/<var>n</var>) · Σ<sub><var>j</var>=1..<var>n</var></sub> <var>j</var> = (<var>n</var> + 1)/2 = <var class="r">Θ</var>(<var>n</var>)</span></div></div>
@@ -22,7 +22,7 @@
 <p>That is roughly half the worst case, but still quadratic.</p>
 </sec>
 <sec id="amortized" t="Amortized analysis">
-<p>Sometimes we can't get an exact Θ bound and have to settle for O, which can be pessimistic. If an operation is repeated many times and is usually fast but occasionally very slow, <g k="g-amortized">amortized analysis</g> is the right tool: average its cost over the whole execution.</p>
+<p>Sometimes the only easy bound is a loose O that is far too pessimistic. If an operation runs many times and is usually fast but sometimes very slow, use <g k="g-amortized">amortized analysis</g>: add up its cost over the whole run and divide by the number of operations. The rare slow steps are paid for by the many cheap ones.</p>
 <div class="tbl-wrap"><table><thead><tr><th></th><th>Average-case</th><th>Amortized</th></tr></thead><tbody>
 <tr><td>Averages over</td><td>all inputs of the same size</td><td>the operations within one run</td></tr>
 <tr><td>Needs a distribution?</td><td>yes</td><td>no</td></tr>
@@ -32,7 +32,8 @@
 <p>Process n positive integers. Append each x to a list; if x is even, delete all the odd elements right before it. One while loop can delete up to n − 1 elements, so the naive bound is O(n) per step and O(n²) total.</p>
 <p><b>Amortized:</b> there are exactly n insertions, and each element is deleted at most once, so there are between 0 and n − 1 deletions. The total is between n and 2n − 1 operations: <b>Θ(n)</b>. The while loop costs O(1) amortized.</p>
 <h4>Example 2: doubling array</h4>
-<p>Elements arrive in a stream. Start with an array of size 1; whenever it fills up, allocate one of double the size and copy everything over. For n = 2<sup>k</sup>, each element is moved O(log n) times, a loose bound of O(n log n).</p>
+<p>Elements arrive in a stream. Start with an array of size 1; whenever it fills up, allocate one of double the size and copy everything over. For n = 2<sup>k</sup>, an element can be copied up to log n times, which gives a loose bound of O(n log n).</p>
+<gfig k="doubling" cap="Array sizes 1, 2, 4, 8: each new array is filled once, so the total work is 1 + 2 + 4 + 8 = 15 = 2n − 1 for n = 8."/>
 <p><b>Amortized:</b> every entry of every new array is assigned exactly once, so the total assignments equal the sum of all array sizes: Σ 2<sup>j</sup> = 2<sup>k+1</sup> − 1 = 2n − 1 = <b>Θ(n)</b>. Each element costs Θ(1) amortized.</p>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

@@ -32,8 +32,11 @@
 </sec>
 <sec id="absolute-vs-asymptotic" t="Absolute vs asymptotic ratios">
 <div class="defn"><span class="mono">Absolute ratio</span><p>R(A) = inf{ r | R<sub>A</sub>(I) ≤ r for all instances I ∈ D(Π) }. A's solutions are within R(A)·Opt(I) for <b>all</b> instances.</p></div>
+<p><b>In plain words:</b> R(A) is the smallest promise r that holds for every instance. We write inf (<g k="g-infimum">infimum</g>) instead of min because the smallest promise might be a limit that no single value of r reaches.</p>
 <div class="defn"><span class="mono">Asymptotic ratio</span><p>R<sub>∞</sub>(A) = inf{ r ≥ 1 | for some integer N, R<sub>A</sub>(I) ≤ r for all I ∈ D(Π) with Opt(I) ≥ N }. The bound holds for instances with <b>large</b> optimal values; small ones are ignored.</p></div>
+<p><b>In plain words:</b> R<sub>∞</sub> is the best promise that holds once Opt is big enough (Opt ≥ N). A few small instances may break it.</p>
 <p><b>Example:</b> FF(I) ≤ 1.7·Opt(I) + 2. Dividing by Opt(I), the ratio is at most 1.7 + 2/Opt(I). The + 2 matters for tiny instances but fades for big ones, so FF has <g k="g-asymptotic-ratio">asymptotic ratio</g> 1.7. Small heists can go badly; big heists stay close to the plan.</p>
+<gfig k="asym" cap="FF's guarantee 1.7 + 2/Opt: high for small Opt, and closer and closer to 1.7 as Opt grows. So R = 3.7 at Opt = 1, but R<sub>∞</sub> = 1.7."/>
 <div class="tbl-wrap"><table><thead><tr><th>Opt(I)</th><th>1</th><th>2</th><th>5</th><th>10</th><th>20</th><th>30</th></tr></thead><tbody><tr><td>1.7 + 2/Opt</td><td>3.70</td><td>2.70</td><td>2.10</td><td>1.90</td><td>1.80</td><td>1.77</td></tr></tbody></table></div>
 </sec>
 <sec id="common-mistakes" t="Common mistakes">

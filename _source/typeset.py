@@ -28,6 +28,7 @@ _mark = re.compile("[✓✔✗✘]")
 
 
 def text(s):
+    s = s.replace("R∞", "R<sub>∞</sub>")
     s = _mark.sub(lambda m: '<svg class="mk {0}" viewBox="0 0 16 16" role="img" aria-label="{1}"><path d="{2}"/></svg>'.format(*MARK[m.group(0)]), s)
     s = _pre.sub(lambda m: f'<span class="ol">{PRECOMPOSED[m.group(0)]}</span>', s)
     s = _bar.sub(lambda m: f'<span class="ol">{m.group(1)}</span>', s)
