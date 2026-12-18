@@ -132,9 +132,9 @@ def matching():
 
 def perfect_matching():
     P = {"1": (30, 26), "2": (95, 26), "3": (160, 26), "a": (30, 94), "b": (95, 94), "c": (160, 94)}
-    ed = [("1", "a", "te thick h-blue"), ("1", "b", "te"), ("2", "b", "te"), ("2", "c", "te thick h-blue"), ("3", "b", "te thick h-blue")]
+    ed = [("1", "a", "te thick h-blue"), ("1", "b", "te"), ("2", "b", "te thick h-blue"), ("2", "c", "te"), ("3", "c", "te thick h-blue")]
     s = graph(P, ed, {k: "h-blue" for k in P})
-    s += T(196, 52, "1a, 2c, 3b", "lab-h h-blue", "start", 10) + T(196, 70, "every vertex matched", "lab-cap", "start", 10)
+    s += T(196, 48, "M = {1a, 2b, 3c}", "lab-h h-blue", "start", 11) + T(196, 68, "every vertex is", "lab-cap", "start", 10) + T(196, 84, "matched once", "lab-cap", "start", 10)
     return svg(310, 120, s, "A perfect matching: every vertex is matched")
 
 
